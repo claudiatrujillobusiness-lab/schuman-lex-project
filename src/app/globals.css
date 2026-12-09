@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Institutional palette: navy, white, neutral grey, discreet gold (spec §8.1). */
+@theme {
+  --color-navy-950: #10294D;
+  --color-navy-900: #1F4F8F;
+  --color-navy-800: #183F73;
+  --color-navy-700: #2B63A8;
+  --color-navy-100: #E3EDF8;
+  --color-navy-50: #F3F7FC;
+  --color-gold-600: #7A5A06;
+  --color-gold-500: #F5B800;
+  --color-gold-100: #FFF5CC;
+  --color-paper: #fbfbf9;
+  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, -apple-system, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-paper);
+  color: #1c2533;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.legal-text {
+  font-family: var(--font-serif);
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+/* Reading layout: a 740px column, Inter body text, paragraph and section spacing. */
+.reading { max-width: 740px; }
+.reading-body { font-size: 17px; line-height: 1.7; }
+.reading-body p + p { margin-top: 22px; }
+.reading-section + .reading-section { margin-top: 56px; }
+
+mark.q {
+  background: var(--color-gold-100);
+  color: inherit;
+  font-weight: 700;
+  padding: 0 1px;
+  border-radius: 2px;
+}
+
+.diff-added { background: #dcf3e3; color: #0f5a2c; text-decoration: none; }
+.diff-removed { background: #fbe1e1; color: #8a1c1c; text-decoration: line-through; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .print-break { break-before: page; }
+  a { color: inherit; text-decoration: none; }
+}
+
+
+/* Guided tour: the element the current step explains. */
+.tour-highlight {
+  outline: 3px solid var(--color-gold-500);
+  outline-offset: 6px;
+  border-radius: 8px;
+  transition: outline-color 0.2s ease;
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "id": "plf-2027",
+    "title": "Projet de loi de finances pour 2027 (PLF 2027)",
+    "stage": "Revenue part rejected in the Assemblée nationale; transmitted to the Sénat",
+    "stageDate": "November 2026",
+    "chamber": "Assemblée nationale → Sénat",
+    "summary": "The Assemblée nationale rejected the revenue part (recettes) unanimously and sent the bill to the Sénat without examining the expenditure part. The bill now depends on the Sénat and the procedure set out in the Constitution.",
+    "rating": "yellow",
+    "constitutionalPoints": [
+      {
+        "ref": "Art. 47",
+        "topic": "Parliamentary deadlines for the budget",
+        "rating": "yellow",
+        "note": "If Parliament does not decide within 70 days, the provisions may be brought into force by ordinance. The rejection of the revenue part makes the timetable tight; any use of the ordinance route would need to be checked for compliance with the organic law on finance laws (LOLF)."
+      },
+      {
+        "ref": "Art. 40",
+        "topic": "Financial admissibility of amendments",
+        "rating": "green",
+        "note": "No amendment reviewed so far raises an admissibility question under Art. 40. Re-check as amendments are tabled in the Sénat."
+      },
+      {
+        "ref": "Art. 49 (al. 3)",
+        "topic": "Adoption without vote (49.3)",
+        "rating": "green",
+        "note": "Not invoked on the reported facts. Note its availability for finance bills if the parliamentary route stalls."
+      }
+    ],
+    "euLinks": [
+      {
+        "instrument": "Stability and Growth Pact / Excessive Deficit Procedure (Council recommendations, European Semester)",
+        "stage": "Ongoing EU process, France under the excessive deficit procedure: verify current status",
+        "relation": "complementary",
+        "note": "The national budget must fit the fiscal path agreed with the EU. A rejected or delayed budget can affect that path, so the two processes interact.",
+        "verifyAt": "Council of the EU public register; European Commission economic governance pages"
+      }
+    ],
+    "sources": [
+      {
+        "label": "LCP: Budget 2027, the Assemblée rejects the revenue part unanimously",
+        "url": "https://lcp.fr/actualites/budget-2027-l-assemblee-rejette-a-l-unanimite-la-partie-recettes-le-projet-de-loi-de"
+      }
+    ],
+    "lastReviewed": "November 2026",
+    "dossierUid": "DLR5L17N54629"
+  },
+  {
+    "id": "projet-loi-logement",
+    "title": "Projet de loi « relance logement »",
+    "stage": "Examined in committee (Affaires économiques, September 2026); plenary scheduled for November 2026",
+    "stageDate": "September to November 2026",
+    "chamber": "Assemblée nationale",
+    "summary": "Government housing bill, approved in committee and scheduled for plenary debate in November 2026. The clause-level text has not yet been reviewed here, so no traffic light is assigned to individual provisions.",
+    "rating": "grey",
+    "constitutionalPoints": [
+      {
+        "ref": "Art. 34",
+        "topic": "Domain of law",
+        "rating": "grey",
+        "note": "Check whether any measure is regulatory and therefore outside the domain of statute."
+      },
+      {
+        "ref": "Constitutional objective: right to decent housing (Conseil constitutionnel, 1995)",
+        "topic": "Housing",
+        "rating": "grey",
+        "note": "Relevant if the bill restricts rents, evictions or social housing rules. Assess once the text is reviewed."
+      },
+      {
+        "ref": "Art. 17 DDHC (property) / Art. 4 DDHC (freedom of contract)",
+        "topic": "Property and contracts",
+        "rating": "grey",
+        "note": "Relevant to any measure affecting landlord property rights or contract terms, including rent caps or requisitions."
+      }
+    ],
+    "euLinks": [
+      {
+        "instrument": "Energy Performance of Buildings Directive (recast, Directive (EU) 2024/1275)",
+        "stage": "Adopted; transposition deadlines apply: verify",
+        "relation": "complementary",
+        "note": "Relevant if the bill covers building renovation or energy efficiency.",
+        "verifyAt": "EUR-Lex"
+      },
+      {
+        "instrument": "EU state-aid rules for social housing (services of general economic interest)",
+        "stage": "In force: verify current rules",
+        "relation": "none",
+        "note": "Relevant if the bill subsidises social housing providers. Assess once the text is reviewed.",
+        "verifyAt": "European Commission competition pages"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Batiactu: Projet de loi logement, plenary examination in November",
+        "url": "https://www.batiactu.com/edito/adopte-commission-projet-loi-relance-logement-examine-75430.php"
+      }
+    ],
+    "lastReviewed": "November 2026"
+  }
+]
