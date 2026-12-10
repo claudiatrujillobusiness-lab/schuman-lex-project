@@ -1,0 +1,10 @@
+{
+  "note": "EU procedures to show next to a French bill, for the same subject. Each link is a research pointer; a legal adviser confirms it before use.",
+  "bills": {
+    "PIONANR5L17B2107": {
+      "procedures": [
+        { "process_id": "2026-0286", "why": "EU KIDS Act: minimum age and age checks for social media, the same subject as the French bill on protecting minors." }
+      ]
+    }
+  }
+}

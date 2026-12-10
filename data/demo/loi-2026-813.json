@@ -1,0 +1,151 @@
+{
+  "id": "loi-2026-813",
+  "title": "Loi n° 2026-813 du 24 août 2026 visant à protéger les mineurs des risques auxquels les expose l'utilisation des réseaux sociaux",
+  "shortTitle": "Protection des mineurs sur les réseaux sociaux (loi n° 2026-813)",
+  "status": "Préparé avec la plateforme à titre de démonstration. Ce document n'a pas été relu par une personne et ne constitue pas un avis juridique.",
+  "sources": {
+    "an": {
+      "label": "Assemblée nationale, texte adopté n° 339 (texte de la CMP, 21 juillet 2026)",
+      "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0339_texte-adopte-seance",
+      "file": "data/demo/sources/an-texte-adopte-339.txt"
+    },
+    "cc": {
+      "label": "Conseil constitutionnel, décision n° 2026-911 DC du 14 août 2026",
+      "url": "https://www.conseil-constitutionnel.fr/decision/2026/2026911DC.htm",
+      "file": "data/demo/sources/cc-2026-911-dc.txt"
+    },
+    "dsa": {
+      "label": "Règlement (UE) 2022/2065 (règlement sur les services numériques, DSA), articles 28 et 93",
+      "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj/eng",
+      "file": "data/demo/sources/dsa-2022-2065-article-28.txt"
+    },
+    "kidsFaq": {
+      "label": "Commission européenne, « EU KIDS Act explained » (FAQ, en anglais)",
+      "url": "https://digital-strategy.ec.europa.eu/en/faqs/kids-act-explained",
+      "file": "data/demo/sources/eu-kids-act-faq.txt"
+    },
+    "lawTracker": {
+      "label": "Suivi législatif de l'UE (EU Law Tracker), procédure 2026/0286(COD)",
+      "url": "https://law-tracker.europa.eu/homepage?lang=en",
+      "file": "data/demo/sources/eu-law-tracker-2026-0286.txt"
+    }
+  },
+  "aim": {
+    "heading": "1. Objet du texte",
+    "summary": "La loi vise à protéger les mineurs des risques des réseaux sociaux. L'article 1er instaure une interdiction d'accès aux services de réseaux sociaux pour les moins de quinze ans. L'article 2 apporte des modifications de coordination au code pénal et à la loi de 2004 pour la confiance dans l'économie numérique. L'article 3 impose aux établissements scolaires de traiter l'usage des écrans et le caractère addictif des réseaux sociaux, et étend l'interdiction du téléphone portable des collèges aux lycées.",
+    "points": [
+      {
+        "what": "Article 1er (nouvel article 6-9 de la loi du 21 juin 2004) : interdiction d'accès pour les moins de quinze ans, avec des exceptions pour les encyclopédies en ligne, les annuaires éducatifs ou scientifiques et les plateformes de logiciels éducatifs libres. Elle s'applique à compter du 1er septembre 2026, avec une période de transition de quatre mois pour les comptes créés avant cette date.",
+        "quote": "L’accès à un service de réseaux sociaux en ligne fourni par une plateforme en ligne est interdit aux mineurs de quinze ans.",
+        "source": "an"
+      },
+      {
+        "what": "Article 3 : le projet d'école ou d'établissement doit couvrir l'usage des technologies numériques et la sensibilisation aux effets d'une exposition excessive aux écrans et au caractère addictif des réseaux sociaux.",
+        "quote": "Le projet d’école ou d’établissement comporte une partie portant sur l’utilisation des technologies numériques",
+        "source": "an"
+      }
+    ],
+    "legislatorsAim": {
+      "what": "Le Conseil constitutionnel relève l'objectif du législateur : protéger les jeunes mineurs de certaines caractéristiques des réseaux sociaux, en matière d'addiction, d'isolement et d'exposition à la pornographie, au harcèlement ou à l'escroquerie.",
+      "quote": "protéger les mineurs les plus jeunes des risques que représentent pour eux certaines fonctionnalités des services de réseaux sociaux en ligne",
+      "source": "cc",
+      "location": "considérant 10"
+    }
+  },
+  "conflicts": {
+    "heading": "2. Les points de rencontre avec les droits constitutionnels",
+    "intro": "L'analyse suit le raisonnement propre du Conseil constitutionnel sur l'article 1er. Elle ne prédit aucune décision. Les articles 2 et 3 n'ont pas été examinés par le Conseil (voir l'avertissement ci-dessous).",
+    "items": [
+      {
+        "principle": "Liberté de communication et d'expression (article 11 de la Déclaration de 1789 ; article 34 de la Constitution)",
+        "engaged": "Oui. Le Conseil lit la liberté de communication comme incluant l'accès aux services de communication en ligne ; toute restriction doit être nécessaire, adaptée et proportionnée.",
+        "quote": "ce droit implique la liberté d'accéder à ces services et de s'y exprimer.",
+        "source": "cc",
+        "location": "considérant 6"
+      },
+      {
+        "principle": "Champ de l'interdiction",
+        "engaged": "L'interdiction s'applique à toute plateforme permettant aux utilisateurs de se connecter, de communiquer et de partager des contenus, sans condition tenant aux fonctionnalités, aux contenus ou aux dangers présentés par le service.",
+        "quote": "l'interdiction d'accéder à ces services n'est soumise à aucune condition tenant aux fonctionnalités ou aux contenus proposés, aux dangers auxquels ils exposent",
+        "source": "cc",
+        "location": "considérant 11"
+      },
+      {
+        "principle": "Proportionnalité",
+        "engaged": "Le Conseil relève que l'interdiction ne répond pas à des risques établis, car elle peut s'appliquer à des services dont les risques pour les mineurs ne sont pas établis.",
+        "quote": "dont les risques pour la santé et la sécurité des mineurs, tenant notamment à leur contenu ou à leur mode de fonctionnement, ne sont pas établis.",
+        "source": "cc",
+        "location": "considérant 13"
+      },
+      {
+        "principle": "Autorité parentale et intérêt supérieur de l'enfant",
+        "engaged": "La loi ne prévoit aucune voie permettant aux parents de lever ou de limiter l'interdiction, et aucune appréciation individuelle du risque n'est faite.",
+        "quote": "ne donne lieu à aucune appréciation particulière du risque pour le mineur",
+        "source": "cc",
+        "location": "considérant 16"
+      },
+      {
+        "principle": "Droit au respect de la vie privée (article 2 de la Déclaration de 1789)",
+        "engaged": "Parce que l'interdiction vise tous les mineurs, chaque utilisateur, y compris les majeurs, devrait prouver son âge avant d'accéder à ces services, et la loi ne prévoit ni conditions ni garanties pour cette preuve.",
+        "quote": "toute personne, même majeure, fasse la preuve de son âge avant d'y accéder.",
+        "source": "cc",
+        "location": "considérant 20"
+      }
+    ],
+    "notExamined": "Le Conseil ne s'est pas prononcé sur les autres griefs soulevés par les députés, comme l'incompétence négative, le champ imprécis et les sanctions, ni sur l'accessibilité et l'intelligibilité de la loi (considérants 3, 5 et 22)."
+  },
+  "warning": {
+    "heading": "3. Avertissement : le Conseil constitutionnel s'est déjà prononcé sur l'article 1er",
+    "verdict": {
+      "text": "L'article 1er est contraire à la Constitution. Le Conseil s'est prononcé le 14 août 2026, après l'adoption du texte par l'Assemblée le 21 juillet 2026.",
+      "quote": "L'article 1er de la loi visant à protéger les mineurs des risques auxquels les expose l'utilisation des réseaux sociaux est contraire à la Constitution.",
+      "source": "cc",
+      "location": "dispositif"
+    },
+    "reasons": [
+      {
+        "text": "Une interdiction générale prive les mineurs d'accès à de nombreux services en ligne sans tenir compte de la situation de l'enfant ni des risques propres à chaque service. Elle n'est donc ni adaptée, ni nécessaire, ni proportionnée.",
+        "quote": "les dispositions contestées portent à cette liberté une atteinte qui n'est pas adaptée, nécessaire et proportionnée à l'objectif poursuivi.",
+        "source": "cc",
+        "location": "considérant 18"
+      },
+      {
+        "text": "L'objectif est légitime : la protection des mineurs et la prévention des atteintes à l'ordre public peuvent justifier de limiter l'accès à certains services. Le problème tient à l'étendue de la mesure.",
+        "quote": "De tels objectifs sont de nature à justifier que le législateur limite la liberté d'accès de mineurs à ces services.",
+        "source": "cc",
+        "location": "considérant 10"
+      }
+    ],
+    "limits": "Le Conseil n'a examiné que l'article 1er (considérant 23). Il ne s'est pas prononcé sur les articles 2 et 3, et cela ne signifie pas qu'ils sont conformes à la Constitution. Le texte adopté par l'Assemblée (texte adopté n° 339) est la version antérieure à la décision. Le texte promulgué, publié au Journal officiel du 25 août 2026, doit être vérifié avant toute conclusion."
+  },
+  "euParallels": {
+    "heading": "4. Parallèles au niveau de l'Union européenne",
+    "intro": "Deux instruments européens sont pertinents : l'un en vigueur et l'autre au stade de proposition. La recherche dans le suivi législatif de l'UE avec les mots « minors » et « age verification » n'a donné aucune procédure ; « KIDS Act » en a donné une.",
+    "items": [
+      {
+        "instrument": "Règlement (UE) 2022/2065, règlement sur les services numériques (DSA), article 28",
+        "status": "En vigueur. Applicable depuis le 17 février 2024 (article 93, paragraphe 2).",
+        "content": "Les plateformes accessibles aux mineurs doivent mettre en place des mesures « appropriées et proportionnées » pour leur vie privée, leur sécurité et leur protection. La publicité fondée sur le profilage des mineurs est interdite lorsque la plateforme sait que l'utilisateur est mineur. Les plateformes ne sont pas tenues de collecter davantage de données pour savoir si un utilisateur est mineur. La Commission peut publier des lignes directrices.",
+        "quote": "Providers of online platforms accessible to minors shall put in place appropriate and proportionate measures to ensure a high level of privacy, safety, and security of minors, on their service.",
+        "source": "dsa",
+        "comparison": "Fondé sur des mesures. Il ne fixe ni âge minimal ni interdiction de type national. La question de savoir si des limites d'âge nationales peuvent coexister avec le DSA relève d'un spécialiste du droit de l'UE ; elle n'est pas évaluée ici.",
+        "location": "Article 28(1)"
+      },
+      {
+        "instrument": "Acte européen « KIDS Act », procédure 2026/0286(COD)",
+        "status": "Proposition en première lecture (commencée le 17/09/2026). Non adoptée. Son statut doit être revérifié avant toute utilisation.",
+        "content": "Selon la FAQ de la Commission, la proposition interdit les comptes de réseaux sociaux aux moins de 13 ans, autorise les comptes supervisés par un parent à 13 et 14 ans, et autorise les comptes indépendants à partir de 15 ans. Elle exige une vérification certifiée de l'âge et précise que l'âge déclaré ne suffit pas.",
+        "quote": "It prohibits social media accounts under 13",
+        "source": "kidsFaq",
+        "comparison": "Seuils différents. La loi française interdit l'accès avant 15 ans sans voie parentale ; la proposition européenne fixe 13 ans comme plancher absolu et prévoit une voie parentale de 13 à 15 ans. Les deux exigent une vérification de l'âge.",
+        "location": "FAQ, section « The age rules » (en anglais)"
+      }
+    ]
+  },
+  "reviewNotes": [
+    "Ce document n'a pas été relu par une personne.",
+    "Reste à confirmer : le texte promulgué (Journal officiel du 25 août 2026) par rapport au texte adopté, hors article 1er.",
+    "Reste à confirmer : le statut et le texte des lignes directrices de la Commission sur l'article 28, non trouvés lors de cette recherche.",
+    "Recommandé avant tout usage institutionnel : l'avis d'un spécialiste du droit de l'UE sur le rapport entre l'article 28 du DSA et les limites d'âge nationales."
+  ]
+}
