@@ -123,7 +123,7 @@ async function open(): Promise<Db> {
 
 type TricoteusesFile = {
   records: {
-    document_id: string; dossier_id: string; dossier_number: string | null; dossier_title: string | null; procedure: string | null;
+    document_uid: string; dossier_uid: string; dossier_number: string | null; dossier_title: string | null; procedure: string | null;
     dossier_status: string | null; deposited_on: string | null; last_act_on: string | null; dossier_url: string;
     senat_signet?: string | null; senat_url?: string | null; steps: unknown[]; fetched_at: string;
   }[];
@@ -245,8 +245,8 @@ export async function seed(d: Db) {
   const q = (sql: string, ...args: Arg[]) => S.push({ sql, args });
 
   const src = "INSERT OR IGNORE INTO sources (id, name, institution, jurisdiction, base_url, integration, status, notes) VALUES (?,?,?,?,?,?,?,?)";
-  q(src, "an-opendata", "Assemble©e nationale – Open Data", "Assemble©e nationale", "FR", "https://www.assemblee-nationale.fr/dyn/opendata/", "JSON metadata + raw text per document", "connected", "Bills, proposals and adopted texts. Import by URL or UID.");
-  q(src, "cc-bloc", "Conseil constitutionnel – Bloc de constitutionnalité", "Conseil constitutionnel", "FR", "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/", "HTML connector (scripts/ingest-corpus.mjs)", "connected", "Constitution 1958, DDHC 1789, Préambule 1946, Charte de l\'environnement 2004.");
+  q(src, "an-opendata", "Assemblée nationale – Open Data", "Assemblée nationale", "FR", "https://www.assemblee-nationale.fr/dyn/opendata/", "JSON metadata + raw text per document", "connected", "Bills, proposals and adopted texts. Import by URL or UID.");
+  q(src, "cc-bloc", "Conseil constitutionnel – Bloc de constitutionnalité", "Conseil constitutionnel", "FR", "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/", "HTML connector (scripts/ingest-corpus.mjs)", "connected", "Constitution 1958, DDHC 1789, Préambule 1946, Charte de l'environnement 2004.");
   q(src, "cc-decisions", "Conseil constitutionnel – Décisions", "Conseil constitutionnel", "FR", "https://www.conseil-constitutionnel.fr/decisions", "HTML connector (scripts/ingest-decisions.mjs)", "connected", "Prototype: curated landmark decisions. Production: CONSTIT open dataset (data.gouv.fr).");
   q(src, "legifrance", "Légifrance (PISTE API)", "DILA", "FR", "https://piste.gouv.fr", "OAuth API – requires registration", "planned", "Consolidated codes and laws. Needs PISTE credentials (store in a secret manager).");
   q(src, "demo", "Demonstration material", "Schuman Lex", "FR", null, "Generated", "connected", "Clearly labelled illustrative versions used to demonstrate version comparison.");
@@ -316,7 +316,7 @@ function demoAmendment(b: AnText): AnText {
     text: a.text
       .replace(/vingt.quatre heures/, "quarante‑huit heures")
       .replace(/ La durée totale cumulée[^.]*\./, "")
-      .concat("\n + La décision d’interruption peut faire l’objet d’un recours devant le juge administratif, qui statue dans un délai de quarante‑huit heures. »"),
+      .concat("\n« La décision d’interruption peut faire l’objet d’un recours devant le juge administratif, qui statue dans un délai de quarante‑huit heures. »"),
   }));
   const full = articles.map((a) => `${a.label}\n${a.text}`).join("\n");
   return { ...b, articles, full_text: full, checksum: sha256(full), stage: null };

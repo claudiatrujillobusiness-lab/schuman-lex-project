@@ -28,10 +28,10 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log
+.pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
-.envo
+.env*
 !.env.example
 
 # vercel
@@ -39,7 +39,7 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-Env.d.ts
+next-env.d.ts
 
 # Schuman Lex runtime database (rebuilt from data/corpus + data/seed on first start)
 /data/*.db

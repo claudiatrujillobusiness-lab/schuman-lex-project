@@ -84,7 +84,7 @@ function LegislativeSteps({ record, lang = "fr" }: { record: TricoteusesRecord |
       )}
       {record.steps.length === 0 ? <p className="text-slate-600">Aucune étape législative enregistrée.</p> : (
         <details open={record.steps.length <= 20} className="mb-1">
-        <summary className="mb-2 cursor-pointer text-xs font-medium text-navy-900">{record.steps.length} étapes législatives (Assemblièe nationale et Sénat)</summary>
+        <summary className="mb-2 cursor-pointer text-xs font-medium text-navy-900">{record.steps.length} étapes législatives (Assemblée nationale et Sénat)</summary>
         <ol className="space-y-2">
           {record.steps.map((s, i) => (
             <li key={`${s.uid}-${i}`} className="grid gap-1 md:grid-cols-[7rem_4rem_1fr]">
@@ -94,7 +94,7 @@ function LegislativeSteps({ record, lang = "fr" }: { record: TricoteusesRecord |
                 {s.label}
                 {s.conseil && (
                   <span className="block text-xs text-slate-600">
-                    Décision de Conseil constitutionnel n° {s.conseil.number}{s.conseil.decision ? `: : ${s.conseil.decision}` : ""}
+                    Décision du Conseil constitutionnel n° {s.conseil.number}{s.conseil.decision ? `: ${s.conseil.decision}` : ""}
                     {s.conseil.url && <> · <a className="text-navy-700 underline" href={s.conseil.url} target="_blank" rel="noreferrer">texte de la décision ↗</a></>}
                   </span>
                 )}
@@ -178,29 +178,29 @@ async function Dossier({ params, searchParams }: PageProps<"/dossiers/[id]">) {
                       className={`rounded-md border px-3 py-1.5 text-xs ${v.id === selected?.id ? "border-navy-700 bg-navy-50 text-navy-900" : "border-slate-200 text-slate-600 hover:border-navy-700/30"}`}>
                       <span className="font-semibold">V{v.version_number}</span> · {v.label}
                       {v.is_demo ? <span className="ml-1 text-amber-700">({t(lang, "demo")})</span> : null}
-                      <span className="block text-[11px] text-slate-400">{t(lang, "collected")} {formatDateTime(v.collected_at)} ·`sha256 {v.checksum.slice(0, 10)}…</span>
+                      <span className="block text-[11px] text-slate-400">{t(lang, "collected")} {formatDateTime(v.collected_at)} · sha256 {v.checksum.slice(0, 10)}…</span>
                     </Link>
                   ))}
                 </div>
-                {selected?.is_demo ? <p className="mt-2 text-xs text-amber-800">{t(lang, "This version is an illustrative, fictitious amendment created to demonstrate version comparison. It is not an official Assemblièe nationale text.")}</p> : null}
+                {selected?.is_demo ? <p className="mt-2 text-xs text-amber-800">{t(lang, "This version is an illustrative, fictitious amendment created to demonstrate version comparison. It is not an official Assemblée nationale text.")}</p> : null}
               </div>
               <p className="px-5 pt-3 text-xs text-slate-500">
                 {t(lang, "Bill light = the worst light among its articles' latest analyses; an unanalysed article makes it yellow at best.")}
                 {t(lang, "AI-generated results, published without a human approval step.")}
               </p>
-              {selected && verdict.analyzed < verdict.total && can.analyse(user.role) && (
+              {selected && verdict.analysed < verdict.total && can.analyse(user.role) && (
                 <div className="px-5 pb-3"><ScreenForm versionId={selected.id} dossierId={dossier.id} remaining={verdict.total - verdict.analysed} lang={lang} /></div>
               )}
               <ul data-tour="articles" className="divide-y divide-slate-100">
                 {provisions.map((p) => (
                   <li key={p.id}>
-                    <Link href={`/provisions/${p.id}} className="grid gap-2 px-5 py-3 hover:bg-navy-50/40 md:grid-cols-[8rem_minmax(0,1fr)] md:items-start">
+                    <Link href={`/provisions/${p.id}`} className="grid gap-2 px-5 py-3 hover:bg-navy-50/40 md:grid-cols-[8rem_minmax(0,1fr)] md:items-start">
                       <span className="font-serif font-semibold text-navy-900">{p.label}</span>
                       <span className="text-sm leading-relaxed text-slate-600">{p.text}</span>
-                      <span className="flex flex-wrap gap-1.5 md:col-start-2"><ClassificationBadge value={p.last_class } lang={lang} />
+                      <span className="flex flex-wrap gap-1.5 md:col-start-2"><ClassificationBadge value={p.last_class} lang={lang} />
                         {!p.last_class && p.triage_score !== null && (
                           <span title={(JSON.parse(p.triage_signals ?? "[]") as string[]).join("; ") || t(lang, "No rights-related signal")}>
-                            <Badge tone={p.triage_score >= FLAG_SCORE ? "gold" : "grey"}>{p.triage_score >= FLAG_SCORE ? `${t(lang, "Triage")} ${p.triage_score} : t(lang, "Not flagged")}</Badge>
+                            <Badge tone={p.triage_score >= FLAG_SCORE ? "gold" : "grey"}>{p.triage_score >= FLAG_SCORE ? `${t(lang, "Triage")} ${p.triage_score}` : t(lang, "Not flagged")}</Badge>
                           </span>
                         )}</span>
                     </Link>

@@ -13,7 +13,7 @@ function Quote({ text, source, location }: { text: string; source: Src; location
       « {text} »
       <footer className="mt-1 font-sans not-italic text-[12.5px] text-slate-500">
         <a href={s.url} target="_blank" rel="noreferrer" className="text-navy-800 hover:underline">{s.label}</a>
-        {location ? ` » ${location}` : ""}
+        {location ? ` · ${location}` : ""}
       </footer>
     </blockquote>
   );
@@ -113,6 +113,7 @@ export default function DemoPage() {
             {demo.reviewNotes.map((n) => <li key={n}>{n}</li>)}
           </ul>
         </Card>
+
         <Card>
           <CardHeader title="Sources" subtitle="Consultées le 22 novembre 2026" />
           <ul className="space-y-1 px-5 py-4 text-sm">
