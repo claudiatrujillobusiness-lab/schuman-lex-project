@@ -12,6 +12,7 @@ import { documentInScope, SCOPE_FROM, SCOPE_TO } from "@/lib/scope";
 import { fetchProcedure, processIdOf, summarise } from "@/lib/connectors/ep.mjs";
 import { EU_FROM, EU_TO } from "@/lib/scope-dates";
 import { can, currentUser, WORKSPACE_USER } from "@/lib/session";
+import { runSync, type SyncResult } from "@/lib/sync";
 import { isPublicDemo, READ_ONLY_MESSAGE } from "@/lib/mode";
 import { assertAccess } from "@/lib/access";
 import { asLang, LANG_COOKIE } from "@/lib/lang";
@@ -156,6 +157,25 @@ export async function continueScreening(_: ActionState, formData: FormData): Pro
     : r.flagged === 0 ? " No article was flagged by the free triage."
     : "";
   return { ok: `${done} of ${r.total} articles screened (${r.analysedNow} new).${why}` };
+}
+
+/** Manual trigger of the scheduled corpus sync (refresh, new bills, continued screening). */
+export async function runSyncNow(): Promise<ActionState> {
+  const denied = await gate();
+  if (denied) return denied;
+  const user = await currentUser();
+  if (!can.importTexts(user.role)) return { error: "Sync is not available." };
+  let r: SyncResult;
+  try {
+    r = await runSync(user.id);
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : String(e) };
+  }
+  revalidatePath("/admin");
+  if (r.stopped === "disabled") return { error: "La synchronisation automatique est désactivée (SYNC_ENABLED=0)." };
+  if (r.stopped === "already_running") return { error: "Une synchronisation est déjà en cours." };
+  const errs = r.errors.length > 0 ? ` ${r.errors.length} erreur(s) — voir la page Administration.` : "";
+  return { ok: `Synchronisation terminée : ${r.imported} nouveau(x) texte(s) importé(s), ${r.refreshed} texte(s) suivi(s) vérifié(s) dont ${r.refreshedNewVersions} nouvelle(s) version(s), ${r.analysed} article(s) analysé(s).${errs}` };
 }
 
 const REVIEW_STATUSES = new Set(["approved", "changes_required", "rejected"]);
