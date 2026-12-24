@@ -52,8 +52,8 @@ note for a legal adviser, not a legal opinion.
 
 ## 3. Known bugs and risks
 
-1. ~~Launch configuration~~ Resolved: the `.claude` dev artifact (which pointed to the missing
-   `/monitor` route) has been deleted. Use `http://localhost:3000/` instead.
+1. ~~Launch configuration~~ Resolved: a stale dev launch artifact pointing to the missing
+   `/monitor` route has been deleted. Use `http://localhost:3000/` instead.
 2. **Error text names the wrong variables.** `src/lib/db.ts` (line 112) tells you to set
    `SCHUMAN_TURSO_URL` and `SCHUMAN_TURSO_TOKEN` on Vercel. The code also accepts `TURSO_DATABASE_URL`
    and `TURSO_AUTH_TOKEN`, so the setup works either way. The message should be reworded.

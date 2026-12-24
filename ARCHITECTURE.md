@@ -13,7 +13,7 @@ accounts see [HANDOVER.md](HANDOVER.md).
 | Fonts | Inter (interface and body), Source Serif 4 (headings, quotations) via `next/font/google` | `src/app/layout.tsx` |
 | Database (local) | `node:sqlite` on `data/schuman-lex.db` (git-ignored) | `src/lib/db.ts` |
 | Database (online) | Turso (hosted SQLite) through `@libsql/client` | `src/lib/db.ts` |
-| AI | Anthropic SDK (`@anthropic-ai/sdk`), default model `claude-opus-5-5` | `src/lib/analysis/claude.ts` |
+| AI | Mistral chat-completions API (plain `fetch`), default model `mistral-large-latest` | `src/lib/analysis/mistral.ts` |
 | Validation | Zod 4 (AI output schema) | `src/lib/analysis/schema.ts` |
 | Hosting | Vercel (two projects), region `cdg1` | `vercel.json` |
 
@@ -63,7 +63,7 @@ src/
       screen.ts           Batch AI screening of in-scope provisions (AI_SCREEN_SCOPE, AI_SCREEN_BATCH)
       run.ts              Orchestrates one analysis: retrieve, reason, verify, store
       pack.ts             Source pack: the only text the AI is allowed to use
-      claude.ts           Claude call and prompt (LEX_MODEL, LEX_EFFORT, LEX_BRIEF)
+      mistral.ts          Mistral API call and prompt (LEX_MODEL, LEX_BRIEF)
       schema.ts           Zod schema for the AI output
       verify.ts           Deterministic checks: quotations verbatim, references traceable
       citations.ts        Citation extraction used by verify.ts
@@ -88,7 +88,6 @@ data/
   schuman-lex.db          Local working database (git-ignored, created at run time)
 scripts/                  Ingest, snapshot, verification and maintenance scripts (see section 6)
 docs/translation-tracker.md   English-to-French status (dated 1 Dec 2026, partly out of date)
-.claude/launch.json       Local dev-server configuration for the preview tool
 ```
 
 ## 3. Data flow
@@ -105,7 +104,7 @@ are flagged. Triage results are stored in `triage_results`.
 1. **Retrieve** (`retrieval.ts`): explicit citations in the text, legal concepts (`concepts.ts`),
    and French full-text search (FTS5) over the constitution and decision paragraphs. The trace is stored.
 2. **Pack** (`pack.ts`): the article, the explanatory memorandum, the retrieved passages. Stored with the analysis.
-3. **Reason** (`claude.ts`): Claude returns a note validated by `schema.ts`. Without an AI key,
+3. **Reason** (`mistral.ts`): Mistral returns a note validated by `schema.ts`. Without an AI key,
    `heuristic.ts` produces a rule-based note that cannot weigh safeguards.
 4. **Verify** (`verify.ts`, `citations.ts`): a finding is dropped if its constitutional reference
    is not in the pack, if a quotation is not verbatim in the supplied text, or if its prose cites a
