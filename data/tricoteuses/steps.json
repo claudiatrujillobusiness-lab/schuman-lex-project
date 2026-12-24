@@ -1,0 +1,1440 @@
+{
+  "source": "Tricoteuses Parlement API",
+  "source_url": "https://parlement.tricoteuses.fr/docs",
+  "licence": "Etalab 2.0",
+  "generated_at": "2026-11-28T20:04:59.851Z",
+  "records": [
+    {
+      "document_uid": "PIONANR5L17B3461",
+      "dossier_uid": "DLR5L17N55242",
+      "dossier_title": "Encadrer l'interruption des réseaux sociaux pendant l'état d'urgence",
+      "dossier_number": "5242",
+      "procedure": "Proposition de loi ordinaire",
+      "dossier_status": "1ère lecture en commission",
+      "deposited_on": "2026-11-10",
+      "last_act_on": "2026-11-10",
+      "dossier_url": "https://parlement.tricoteuses.fr/dossiers/DLR5L17N55242",
+      "senat_signet": null,
+      "senat_url": null,
+      "steps": [
+        {
+          "uid": "L17-AN1-55242-AN1-PO838901",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "1ère lecture",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234851DI-AN1-DEPOT-PO838901",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "1er dépôt d'une initiative.",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234852CF-AN1-COM-FOND-PO59051",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "Travaux de la commission saisie au fond",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234852CFS-AN1-COM-FOND-SAISIE-PO59051",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "Renvoi en commission au fond",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-AN1-COM-55242-AN1-COM-PO838901",
+          "date": null,
+          "chamber": "AN",
+          "label": "Travaux des commissions",
+          "adoption": null,
+          "conseil": null
+        }
+      ],
+      "fetched_at": "2026-11-28T20:04:59.254Z"
+    },
+    {
+      "document_uid": "PIONANR5L17B3463",
+      "dossier_uid": "DLR5L17N55244",
+      "dossier_title": "Renforcer les sanctions contre la dissimulation volontaire dans l'espace public et lors des manifestations",
+      "dossier_number": "5244",
+      "procedure": "Proposition de loi ordinaire",
+      "dossier_status": "1ère lecture en commission",
+      "deposited_on": "2026-11-10",
+      "last_act_on": "2026-11-10",
+      "dossier_url": "https://parlement.tricoteuses.fr/dossiers/DLR5L17N55244",
+      "senat_signet": null,
+      "senat_url": null,
+      "steps": [
+        {
+          "uid": "L17-AN1-55244-AN1-PO838901",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "1ère lecture",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234855DI-AN1-DEPOT-PO838901",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "1er dépôt d'une initiative.",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234856CF-AN1-COM-FOND-PO59051",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "Travaux de la commission saisie au fond",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234856CFS-AN1-COM-FOND-SAISIE-PO59051",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "Renvoi en commission au fond",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-AN1-COM-55244-AN1-COM-PO838901",
+          "date": null,
+          "chamber": "AN",
+          "label": "Travaux des commissions",
+          "adoption": null,
+          "conseil": null
+        }
+      ],
+      "fetched_at": "2026-11-28T20:04:59.381Z"
+    },
+    {
+      "document_uid": "PIONANR5L17B3456",
+      "dossier_uid": "DLR5L17N55237",
+      "dossier_title": "Ne plus séparer les frères et sœurs de l'aide sociale à l'enfance",
+      "dossier_number": "5237",
+      "procedure": "Proposition de loi ordinaire",
+      "dossier_status": "1ère lecture en commission",
+      "deposited_on": "2026-11-10",
+      "last_act_on": "2026-11-10",
+      "dossier_url": "https://parlement.tricoteuses.fr/dossiers/DLR5L17N55237",
+      "senat_signet": null,
+      "senat_url": null,
+      "steps": [
+        {
+          "uid": "L17-AN1-55237-AN1-PO838901",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "1ère lecture",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234841DI-AN1-DEPOT-PO838901",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "1er dépôt d'une initiative.",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234842CF-AN1-COM-FOND-PO420120",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "Travaux de la commission saisie au fond",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234842CFS-AN1-COM-FOND-SAISIE-PO420120",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "Renvoi en commission au fond",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-AN1-COM-55237-AN1-COM-PO838901",
+          "date": null,
+          "chamber": "AN",
+          "label": "Travaux des commissions",
+          "adoption": null,
+          "conseil": null
+        }
+      ],
+      "fetched_at": "2026-11-28T20:04:59.558Z"
+    },
+    {
+      "document_uid": "PIONANR5L17B3454",
+      "dossier_uid": "DLR5L17N55235",
+      "dossier_title": "Rendre effective l’interdiction de création de nouveaux aéroports et d’extension des aéroports existants",
+      "dossier_number": "5235",
+      "procedure": "Proposition de loi ordinaire",
+      "dossier_status": "1ère lecture en commission",
+      "deposited_on": "2026-11-10",
+      "last_act_on": "2026-11-10",
+      "dossier_url": "https://parlement.tricoteuses.fr/dossiers/DLR5L17N55235",
+      "senat_signet": null,
+      "senat_url": null,
+      "steps": [
+        {
+          "uid": "L17-AN1-55235-AN1-PO838901",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "1ère lecture",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234837DI-AN1-DEPOT-PO838901",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "1er dépôt d'une initiative.",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234838CF-AN1-COM-FOND-PO419865",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "Travaux de la commission saisie au fond",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234838CFS-AN1-COM-FOND-SAISIE-PO419865",
+          "date": "2026-11-10",
+          "chamber": "AN",
+          "label": "Renvoi en commission au fond",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-AN1-COM-55235-AN1-COM-PO838901",
+          "date": null,
+          "chamber": "AN",
+          "label": "Travaux des commissions",
+          "adoption": null,
+          "conseil": null
+        }
+      ],
+      "fetched_at": "2026-11-28T20:04:59.665Z"
+    },
+    {
+      "document_uid": "PRJLANR5L17B3210",
+      "dossier_uid": "DLR5L17N54629",
+      "dossier_title": "Projet de loi de finances pour 2027",
+      "dossier_number": "4629",
+      "procedure": "Projet de loi de finances de l'année",
+      "dossier_status": "1ère lecture en séance publique",
+      "deposited_on": "2026-10-01",
+      "last_act_on": "2026-11-20",
+      "dossier_url": "https://parlement.tricoteuses.fr/dossiers/DLR5L17N54629",
+      "senat_signet": "pjlf2027",
+      "senat_url": "http://www.senat.fr/dossier-legislatif/pjlf2027.html",
+      "steps": [
+        {
+          "uid": "L17-VD233893CF-AN1-COM-FOND-PO59048",
+          "date": "2025-10-02",
+          "chamber": "AN",
+          "label": "Travaux de la commission saisie au fond",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232972-AN1-COM-FOND-NOMIN-PO59048",
+          "date": "2025-10-02",
+          "chamber": "AN",
+          "label": "Nomination de rapporteur",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232976CA-AN1-COM-AVIS-PO59047",
+          "date": "2026-06-10",
+          "chamber": "AN",
+          "label": "Travaux d'une commission saisie pour avis",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233900-AN1-COM-AVIS-NOMIN-PO59047",
+          "date": "2026-06-10",
+          "chamber": "AN",
+          "label": "Nomination de rapporteur budgétaire",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37809-AN1-COM-AVIS-REUNION-PO59047",
+          "date": "2026-06-10",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232977CA-AN1-COM-AVIS-PO59046",
+          "date": "2026-06-10",
+          "chamber": "AN",
+          "label": "Travaux d'une commission saisie pour avis",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233909-AN1-COM-AVIS-NOMIN-PO59046",
+          "date": "2026-06-10",
+          "chamber": "AN",
+          "label": "Nomination de rapporteur budgétaire",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37807-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-06-10",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232978CA-AN1-COM-AVIS-PO59051",
+          "date": "2026-06-17",
+          "chamber": "AN",
+          "label": "Travaux d'une commission saisie pour avis",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233042-AN1-COM-AVIS-NOMIN-PO59051",
+          "date": "2026-06-17",
+          "chamber": "AN",
+          "label": "Nomination de rapporteur budgétaire",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232979CA-AN1-COM-AVIS-PO419865",
+          "date": "2026-06-17",
+          "chamber": "AN",
+          "label": "Travaux d'une commission saisie pour avis",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233065-AN1-COM-AVIS-NOMIN-PO419865",
+          "date": "2026-06-17",
+          "chamber": "AN",
+          "label": "Nomination de rapporteur budgétaire",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233050-AN1-COM-AVIS-NOMIN-PO59051",
+          "date": "2026-06-22",
+          "chamber": "AN",
+          "label": "Nomination de rapporteur budgétaire",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232974CA-AN1-COM-AVIS-PO419604",
+          "date": "2026-06-24",
+          "chamber": "AN",
+          "label": "Travaux d'une commission saisie pour avis",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232985-AN1-COM-AVIS-NOMIN-PO419604",
+          "date": "2026-06-24",
+          "chamber": "AN",
+          "label": "Nomination de rapporteur budgétaire",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232975CA-AN1-COM-AVIS-PO419610",
+          "date": "2026-06-24",
+          "chamber": "AN",
+          "label": "Travaux d'une commission saisie pour avis",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233041-AN1-COM-AVIS-NOMIN-PO419610",
+          "date": "2026-06-24",
+          "chamber": "AN",
+          "label": "Nomination de rapporteur budgétaire",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232973CA-AN1-COM-AVIS-PO420120",
+          "date": "2026-07-07",
+          "chamber": "AN",
+          "label": "Travaux d'une commission saisie pour avis",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232973CAS-AN1-COM-AVIS-SAISIE-PO420120",
+          "date": "2026-07-07",
+          "chamber": "AN",
+          "label": "Saisine pour avis d'une commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232974CAS-AN1-COM-AVIS-SAISIE-PO419604",
+          "date": "2026-07-07",
+          "chamber": "AN",
+          "label": "Saisine pour avis d'une commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232975CAS-AN1-COM-AVIS-SAISIE-PO419610",
+          "date": "2026-07-07",
+          "chamber": "AN",
+          "label": "Saisine pour avis d'une commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232976CAS-AN1-COM-AVIS-SAISIE-PO59047",
+          "date": "2026-07-07",
+          "chamber": "AN",
+          "label": "Saisine pour avis d'une commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232977CAS-AN1-COM-AVIS-SAISIE-PO59046",
+          "date": "2026-07-07",
+          "chamber": "AN",
+          "label": "Saisine pour avis d'une commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232978CAS-AN1-COM-AVIS-SAISIE-PO59051",
+          "date": "2026-07-07",
+          "chamber": "AN",
+          "label": "Saisine pour avis d'une commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD232979CAS-AN1-COM-AVIS-SAISIE-PO419865",
+          "date": "2026-07-07",
+          "chamber": "AN",
+          "label": "Saisine pour avis d'une commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233102-AN1-COM-FOND-NOMIN-PO59048",
+          "date": "2026-07-08",
+          "chamber": "AN",
+          "label": "Nomination de rapporteur budgétaire",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37588-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-07-08",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233105-AN1-COM-AVIS-NOMIN-PO420120",
+          "date": "2026-07-08",
+          "chamber": "AN",
+          "label": "Nomination de rapporteur budgétaire",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233913-AN1-COM-AVIS-NOMIN-PO59046",
+          "date": "2026-09-30",
+          "chamber": "AN",
+          "label": "Nomination de rapporteur budgétaire",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37808-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-09-30",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-AN1-54629-AN1-PO838901",
+          "date": "2026-10-01",
+          "chamber": "AN",
+          "label": "1ère lecture",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233892DI-AN1-DEPOT-PO838901",
+          "date": "2026-10-01",
+          "chamber": "AN",
+          "label": "1er dépôt d'une initiative.",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233893CFS-AN1-COM-FOND-SAISIE-PO59048",
+          "date": "2026-10-01",
+          "chamber": "AN",
+          "label": "Renvoi en commission au fond",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37831-AN1-COM-AVIS-REUNION-PO59047",
+          "date": "2026-10-06",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37896-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-07",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37897-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-07",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37898-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-07",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37832-AN1-COM-AVIS-REUNION-PO59047",
+          "date": "2026-10-07",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234094-AN1-COM-AVIS-RAPPORT-PO59047",
+          "date": "2026-10-07",
+          "chamber": "AN",
+          "label": "Dépôt de rapport",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37815-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-10-07",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37816-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-10-07",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37817-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-10-07",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37902-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-08",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37903-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-08",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37905-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-08",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37818-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-10-08",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37819-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-10-08",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37820-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-10-08",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37904-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-09",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37899-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-09",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234144-AN1-COM-FOND-RAPPORT-PO59048",
+          "date": "2026-10-10",
+          "chamber": "AN",
+          "label": "Dépôt de rapport",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37906-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-13",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37794-AN1-COM-AVIS-REUNION-PO419610",
+          "date": "2026-10-13",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37795-AN1-COM-AVIS-REUNION-PO419610",
+          "date": "2026-10-13",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37789-AN1-COM-AVIS-REUNION-PO419865",
+          "date": "2026-10-13",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-AN1-DEBATS-54629-AN1-DEBATS-PO838901",
+          "date": "2026-10-13",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53236-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-13",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53239-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-13",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37828-AN1-COM-AVIS-REUNION-PO419604",
+          "date": "2026-10-14",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37796-AN1-COM-AVIS-REUNION-PO419610",
+          "date": "2026-10-14",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37797-AN1-COM-AVIS-REUNION-PO419610",
+          "date": "2026-10-14",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234270-AN1-COM-AVIS-RAPPORT-PO419610",
+          "date": "2026-10-14",
+          "chamber": "AN",
+          "label": "Dépôt de rapport",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37810-AN1-COM-AVIS-REUNION-PO59047",
+          "date": "2026-10-14",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37821-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-10-14",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37822-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-10-14",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37823-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-10-14",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37824-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-10-14",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37791-AN1-COM-AVIS-REUNION-PO419865",
+          "date": "2026-10-14",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37792-AN1-COM-AVIS-REUNION-PO419865",
+          "date": "2026-10-14",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53240-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-14",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53241-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-14",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234315-AN1-COM-AVIS-RAPPORT-PO419604",
+          "date": "2026-10-15",
+          "chamber": "AN",
+          "label": "Dépôt de rapport",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37799-AN1-COM-AVIS-REUNION-PO419610",
+          "date": "2026-10-15",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37825-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-10-15",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37826-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-10-15",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37827-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-10-15",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37793-AN1-COM-AVIS-REUNION-PO419865",
+          "date": "2026-10-15",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234332-AN1-COM-AVIS-RAPPORT-PO419865",
+          "date": "2026-10-15",
+          "chamber": "AN",
+          "label": "Dépôt de rapport",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53242-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-15",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53243-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-15",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53244-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-15",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53245-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-16",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53246-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-16",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53247-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-16",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37929-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-19",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37800-AN1-COM-AVIS-REUNION-PO419610",
+          "date": "2026-10-19",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53271-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-19",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53272-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-19",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234415-AN1-COM-FOND-NOMIN-PO59048",
+          "date": "2026-10-20",
+          "chamber": "AN",
+          "label": "Nomination de rapporteur budgétaire",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37912-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-20",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37940-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-20",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37913-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-20",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37829-AN1-COM-AVIS-REUNION-PO419604",
+          "date": "2026-10-20",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37802-AN1-COM-AVIS-REUNION-PO419610",
+          "date": "2026-10-20",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37835-AN1-COM-AVIS-REUNION-PO59047",
+          "date": "2026-10-20",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37910-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-21",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37914-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-21",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37915-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-21",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37830-AN1-COM-AVIS-REUNION-PO419604",
+          "date": "2026-10-21",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37805-AN1-COM-AVIS-REUNION-PO419610",
+          "date": "2026-10-21",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37811-AN1-COM-AVIS-REUNION-PO59047",
+          "date": "2026-10-21",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37813-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-10-21",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37814-AN1-COM-AVIS-REUNION-PO59046",
+          "date": "2026-10-21",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37916-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-22",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37917-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-22",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37918-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-22",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37833-AN1-COM-AVIS-REUNION-PO419604",
+          "date": "2026-10-22",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234469-AN1-COM-AVIS-RAPPORT-PO59046",
+          "date": "2026-10-22",
+          "chamber": "AN",
+          "label": "Dépôt de rapport",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234465-AN1-COM-AVIS-RAPPORT-PO59051",
+          "date": "2026-10-22",
+          "chamber": "AN",
+          "label": "Dépôt de rapport",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37919-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-23",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37920-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-23",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37781-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-26",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37972-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-26",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37782-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-26",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37783-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-26",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37885-AN1-COM-AVIS-REUNION-PO420120",
+          "date": "2026-10-27",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53435-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-27",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53436-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-27",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37784-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-28",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37888-AN1-COM-AVIS-REUNION-PO420120",
+          "date": "2026-10-28",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234579-AN1-COM-AVIS-RAPPORT-PO420120",
+          "date": "2026-10-28",
+          "chamber": "AN",
+          "label": "Dépôt de rapport",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37812-AN1-COM-AVIS-REUNION-PO59047",
+          "date": "2026-10-28",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53437-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-28",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53438-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-28",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37779-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-29",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37780-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-10-29",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53439-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-30",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53440-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-30",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53441-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-10-30",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53445-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-11-02",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53446-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-11-02",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53447-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-11-02",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37886-AN1-COM-AVIS-REUNION-PO420120",
+          "date": "2026-11-03",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53570-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-11-03",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53573-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-11-03",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37933-AN1-COM-FOND-REUNION-PO59048",
+          "date": "2026-11-04",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37889-AN1-COM-AVIS-REUNION-PO420120",
+          "date": "2026-11-04",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233079R37887-AN1-COM-AVIS-REUNION-PO420120",
+          "date": "2026-11-04",
+          "chamber": "AN",
+          "label": "Réunion de commission",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53574-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-11-04",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD233824S53575-AN1-DEBATS-SEANCE-PO838901",
+          "date": "2026-11-04",
+          "chamber": "AN",
+          "label": "Discussion en séance publique",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234747DEC-AN1-DEBATS-DEC-PO838901",
+          "date": "2026-11-04",
+          "chamber": "AN",
+          "label": "Décision",
+          "adoption": false,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234988DIN-SN1-DEPOT-PO78718",
+          "date": "2026-11-19",
+          "chamber": "SN",
+          "label": "Dépôt d'une initiative en navette",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-SN1-54629-SN1-PO78718",
+          "date": "2026-11-19",
+          "chamber": "SN",
+          "label": "1ère lecture",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234989CF-SN1-COM-FOND-PO211494",
+          "date": "2026-11-19",
+          "chamber": "SN",
+          "label": "Travaux de la commission saisie au fond",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234989CFS-SN1-COM-FOND-SAISIE-PO211494",
+          "date": "2026-11-19",
+          "chamber": "SN",
+          "label": "Renvoi en commission au fond",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD235051-SN1-COM-FOND-RAPPORT-PO211494",
+          "date": "2026-11-19",
+          "chamber": "SN",
+          "label": "Dépôt de rapport",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-AN1-COM-54629-AN1-COM-PO838901",
+          "date": null,
+          "chamber": "AN",
+          "label": "Travaux des commissions",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-SN1-COM-54629-SN1-COM-PO78718",
+          "date": null,
+          "chamber": "SN",
+          "label": "Travaux des commissions",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD235002-SN1-COM-FOND-NOMIN-PO211494",
+          "date": null,
+          "chamber": "SN",
+          "label": "Nomination de rapporteur",
+          "adoption": null,
+          "conseil": null
+        }
+      ],
+      "fetched_at": "2026-11-28T20:04:59.851Z"
+    }
+  ]
+}
