@@ -1,0 +1,168 @@
+import "server-only";
+import { audit, db, logIngestion, storeText, type AnText, type Arg } from "./db";
+import { fetchBillText } from "./connectors/bills.mjs";
+import { fetchAnText } from "./connectors/an.mjs";
+import { BILL_TYPE_CODES, getJson } from "./connectors/tricoteuses.mjs";
+import { screenVersion } from "./analysis/screen";
+import { documentInScope } from "./scope";
+
+// Scheduled sync of the legislative corpus: refresh the texts already followed,
+// discover the bills newly deposited at the Assemblée nationale, and resume the
+// automatic constitutional screen where it stopped (daily AI limit, batch size).
+// Reuses the same connectors and the same screen pipeline as a manual import, so
+// the AI daily budget applies to the sync exactly as to a human click.
+
+const num = (v: string | undefined, fallback: number) => (Number(v ?? fallback) || fallback);
+
+export const SYNC_ENABLED = (process.env.SYNC_ENABLED ?? "1") !== "0";
+export const SYNC_MAX_IMPORTS = Math.max(1, num(process.env.SYNC_MAX_IMPORTS, 5));
+export const SYNC_DISCOVER = Math.max(1, num(process.env.SYNC_DISCOVER, 25));
+export const SYNC_LOOKBACK_DAYS = Math.max(1, num(process.env.SYNC_LOOKBACK_DAYS, 7));
+export const SYNC_SCREEN_VERSIONS = Math.max(0, num(process.env.SYNC_SCREEN_VERSIONS, 3));
+export const SYNC_REFRESH_LIMIT = 20;
+
+export type SyncResult = {
+  stopped: "ok" | "disabled" | "already_running";
+  refreshed: number;
+  refreshedNewVersions: number;
+  discovered: number;
+  imported: number;
+  screensRun: number;
+  analysed: number;
+  errors: string[];
+};
+
+let running = false;
+
+type DiscoveredDoc = { uid: string; dateDepot?: string | null };
+
+async function discoverNewDocuments(): Promise<DiscoveredDoc[]> {
+  const params = {
+    chambre: ["AN"],
+    typeCode: BILL_TYPE_CODES,
+    perPage: SYNC_DISCOVER,
+    select: ["uid", "dateDepot", "denominationStructurelle", "numNotice", "provenance"],
+  };
+  try {
+    const body = (await getJson("/documents/json", { ...params, sort: "-dateDepot" })) as { data?: DiscoveredDoc[] };
+    return body.data ?? [];
+  } catch {
+    // The API may not support the sort parameter; the listing without it is still usable.
+    const body = (await getJson("/documents/json", params)) as { data?: DiscoveredDoc[] };
+    return body.data ?? [];
+  }
+}
+
+export async function runSync(actorId: string): Promise<SyncResult> {
+  const result: SyncResult = {
+    stopped: "ok", refreshed: 0, refreshedNewVersions: 0, discovered: 0,
+    imported: 0, screensRun: 0, analysed: 0, errors: [],
+  };
+  if (!SYNC_ENABLED) {
+    result.stopped = "disabled";
+    return result;
+  }
+  if (running) {
+    result.stopped = "already_running";
+    return result;
+  }
+  running = true;
+  const conn = await db();
+  try {
+    // Phase 1: re-fetch the followed texts; an unchanged checksum stores nothing,
+    // a changed text stores a new immutable version and is screened again.
+    const followed = await conn.all<{ id: number; uid: string; source_id: string | null }>(
+      `SELECT id, uid, source_id FROM legal_documents
+       WHERE uid IS NOT NULL AND source_id IN ('an-opendata', 'senat')
+       ORDER BY created_at DESC LIMIT ?`, SYNC_REFRESH_LIMIT);
+    for (const doc of followed) {
+      try {
+        const fetched = (await fetchBillText(doc.uid)) as { text: AnText; sourceId: string };
+        const stored = await storeText(fetched.text, {
+          sourceId: fetched.sourceId || doc.source_id || "an-opendata",
+          versionLabel: `${fetched.text.stage ?? "Texte officiel"} (mis à jour)`,
+          actorId,
+        });
+        result.refreshed++;
+        if (stored.created) {
+          result.refreshedNewVersions++;
+          result.screensRun++;
+          const screen = await screenVersion(stored.versionId, actorId);
+          result.analysed += screen.analysedNow;
+          if (screen.stopped === "daily_limit" || screen.stopped === "no_ai_engine") break;
+        }
+      } catch (e) {
+        result.errors.push(`refresh ${doc.uid}: ${e instanceof Error ? e.message : String(e)}`);
+      }
+    }
+
+    // Phase 2: bills newly deposited at the Assemblée nationale (projets et
+    // propositions de loi), within the look-back window, not yet in the corpus.
+    try {
+      const docs = await discoverNewDocuments();
+      const cutoff = new Date(Date.now() - SYNC_LOOKBACK_DAYS * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      const recent = docs.filter((d) => d.uid && d.dateDepot && d.dateDepot.slice(0, 10) >= cutoff);
+      result.discovered = recent.length;
+      const known = await conn.all<{ uid: string }>(
+        `SELECT uid FROM legal_documents WHERE uid IN (${recent.map(() => "?").join(",") || "NULL"})`,
+        ...(recent.map((d) => d.uid) as Arg[]));
+      const knownUids = new Set(known.map((k) => k.uid));
+      for (const doc of recent) {
+        if (result.imported >= SYNC_MAX_IMPORTS) break;
+        if (knownUids.has(doc.uid)) continue;
+        try {
+          const text = (await fetchAnText(doc.uid)) as unknown as AnText;
+          const stored = await storeText(text, { sourceId: "an-opendata", actorId });
+          if (stored.created) {
+            result.imported++;
+            result.screensRun++;
+            const screen = await screenVersion(stored.versionId, actorId);
+            result.analysed += screen.analysedNow;
+            if (screen.stopped === "daily_limit" || screen.stopped === "no_ai_engine") break;
+          }
+        } catch (e) {
+          result.errors.push(`import ${doc.uid}: ${e instanceof Error ? e.message : String(e)}`);
+        }
+      }
+    } catch (e) {
+      result.errors.push(`discover: ${e instanceof Error ? e.message : String(e)}`);
+    }
+
+    // Phase 3: resume the automatic screen for the latest versions that still have
+    // unscreened articles; screenVersion skips what is already analysed and stops
+    // on the daily AI limit, so repeated runs converge without overspending.
+    if (SYNC_SCREEN_VERSIONS > 0) {
+      const candidates = await conn.all<{ id: number }>(
+        `SELECT v.id FROM document_versions v
+         JOIN legal_documents d ON d.id = v.document_id
+         WHERE v.is_demo = 0 AND d.uid IS NOT NULL
+           AND EXISTS (
+             SELECT 1 FROM legal_provisions p
+             WHERE p.version_id = v.id
+               AND NOT EXISTS (SELECT 1 FROM legal_analyses a WHERE a.provision_id = p.id)
+           )
+         ORDER BY v.collected_at DESC LIMIT 12`);
+      for (const candidate of candidates) {
+        if (result.screensRun >= SYNC_SCREEN_VERSIONS) break;
+        if (!(await documentInScope(candidate.id))) continue;
+        try {
+          const screen = await screenVersion(candidate.id, actorId);
+          if (screen.stopped === "out_of_scope") continue;
+          result.screensRun++;
+          result.analysed += screen.analysedNow;
+          if (screen.stopped === "daily_limit" || screen.stopped === "no_ai_engine") break;
+        } catch (e) {
+          result.errors.push(`screen ${candidate.id}: ${e instanceof Error ? e.message : String(e)}`);
+        }
+      }
+    }
+  } finally {
+    running = false;
+  }
+
+  const summary = `sync: imported=${result.imported} refreshed=${result.refreshedNewVersions} screens=${result.screensRun} analysed=${result.analysed} errors=${result.errors.length}`;
+  const status = result.errors.length > 0 && result.imported === 0 && result.refreshedNewVersions === 0 && result.screensRun === 0 ? "failed" : "succeeded";
+  await logIngestion("an-opendata", status, result.imported, summary);
+  await audit(conn, actorId, "sync.run", "sources", null, { ...result, status, summary });
+  return result;
+}

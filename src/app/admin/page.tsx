@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { db, sha256 } from "@/lib/db";
 import { Badge, Card, CardHeader, Loading, PageHeader } from "@/components/ui";
+import { SyncForm } from "@/components/forms";
+import { SYNC_ENABLED } from "@/lib/sync";
 import { formatDateTime } from "@/lib/text";
 import { isPublicDemo } from "@/lib/mode";
 import { claudeConfigured } from "@/lib/analysis/claude";
@@ -24,6 +26,8 @@ async function Admin() {
   const conn = await db();
   const sources = await conn.all<{ id: string; name: string; institution: string; jurisdiction: string; base_url: string | null; integration: string; status: string; notes: string }>("SELECT * FROM sources ORDER BY CASE status WHEN 'connected' THEN 0 WHEN 'planned' THEN 1 ELSE 2 END, jurisdiction");
   const jobs = await conn.all<{ id: number; source_id: string; started_at: string; status: string; items: number; message: string }>("SELECT * FROM ingestion_jobs ORDER BY id DESC LIMIT 15");
+  const syncJobs = await conn.all<{ id: number; started_at: string; status: string; items: number; message: string }>("SELECT * FROM ingestion_jobs WHERE message LIKE 'sync:%' ORDER BY id DESC LIMIT 5");
+  const syncEnabled = SYNC_ENABLED;
   const runs = await conn.all<{ id: number; analysis_id: number | null; engine: string; model: string | null; status: string; input_tokens: number | null; output_tokens: number | null; duration_ms: number; error: string | null; created_at: string }>("SELECT * FROM model_runs ORDER BY id DESC LIMIT 15");
   const log = await conn.all<{ id: number; at: string; actor_id: string | null; action: string; entity: string | null; entity_id: string | null; details: string | null; prev_hash: string | null; hash: string; display_name: string | null }>("SELECT l.*, u.display_name FROM audit_logs l LEFT JOIN users u ON u.id = l.actor_id ORDER BY l.id");
   // Recompute the hash chain to detect tampering.
@@ -46,6 +50,33 @@ async function Admin() {
           <div><dt className="text-xs text-slate-500">Authentification</dt><dd>{isPublicDemo() ? <><Badge tone="green">Démonstration publique en lecture seule</Badge> – aucun compte ; toute modification désactivée</> : <><Badge tone="blue">Secret link</Badge> – anyone with the link can use the workspace; no accounts</>}</dd></div>
         </dl>
       </Card>
+      {!isPublicDemo() && (
+      <Card>
+        <CardHeader title="Synchronisation" subtitle="Mise à jour quotidienne des textes suivis et import des nouveaux textes déposés à l'Assemblée nationale" />
+        <div className="space-y-4 px-5 py-4">
+          <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+            <Badge tone={syncEnabled ? "green" : "red"}>{syncEnabled ? "Active" : "Désactivée (SYNC_ENABLED=0)"}</Badge>
+            <span className="text-xs">Cron Vercel : quotidien à 5 h UTC sur /api/sync — nécessite CRON_SECRET sur Vercel.</span>
+          </div>
+          <SyncForm />
+          {syncJobs.length > 0 && (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <tbody className="divide-y divide-slate-100">
+                  {syncJobs.map((j) => (
+                    <tr key={j.id}>
+                      <td className="px-1 py-2 text-xs text-slate-500">{formatDateTime(j.started_at)}</td>
+                      <td className="px-1 py-2"><Badge tone={tone(j.status)}>{j.status}</Badge></td>
+                      <td className="px-1 py-2 text-xs text-slate-600">{j.message}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </Card>
+      )}
       <Card>
         <CardHeader title="Sources de données juridiques" subtitle="Champ de juridiction dès le départ : FR aujourd'hui, UE / CA / AU dans des phases ultérieures" />
         <div className="overflow-x-auto">
