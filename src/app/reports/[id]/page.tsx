@@ -73,7 +73,7 @@ async function Report({ params }: PageProps<"/reports/[id]">) {
             <p className="legal-text mt-1 border-l-2 border-slate-200 pl-3 text-sm text-slate-700">{provision.text}</p>
             {!detail ? <p className="mt-2 text-sm italic text-slate-500">Non analysé{approvedOnly ? " / aucune analyse validée" : ""}.</p> : (
               <div className="mt-3 space-y-2 text-sm">
-                <div className="flex flex-wrap gap-1.5"><ClassificationBadge value={detail.analysis.overall_classification} /><StatusBadge value={detail.analysis.status} /><span className="text-xs text-slate-500">Analyse n° {detail.analysis.id} · {detail.analysis.engine === "claude" ? "AI" : detail.analysis.engine}</span></div>
+                <div className="flex flex-wrap gap-1.5"><ClassificationBadge value={detail.analysis.overall_classification} /><StatusBadge value={detail.analysis.status} /><span className="text-xs text-slate-500">Analyse n° {detail.analysis.id} · {detail.analysis.engine === "rule-based" ? detail.analysis.engine : "AI"}</span></div>
                 <p className="text-slate-800">{detail.analysis.summary}</p>
                 {detail.findings.filter((f) => f.verification_status !== "failed").map((f) => (
                   <div key={f.id} className="rounded border border-slate-200 p-3">

@@ -102,7 +102,7 @@ export function AnalyseForm({ provisionId, engine, lang = "fr" }: { provisionId:
     <form action={action} className="space-y-3">
       <input type="hidden" name="provisionId" value={provisionId} />
       <div className="flex flex-wrap items-center gap-3">
-        <Submit pending={engine === "claude" ? t(lang, "Analysing (retrieval, reasoning, verification)… up to a few minutes") : t(lang, "Analysing…")}>{t(lang, "Analyse constitutionnelle")}</Submit>
+        <Submit pending={engine !== "rule-based" ? t(lang, "Analysing (retrieval, reasoning, verification)… up to a few minutes") : t(lang, "Analysing…")}>{t(lang, "Analyse constitutionnelle")}</Submit>
         <label className="flex items-center gap-1.5 text-sm text-slate-600">
           {t(lang, "Language")}
           <select name="language" defaultValue={lang} className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm">

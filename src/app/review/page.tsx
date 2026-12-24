@@ -40,7 +40,7 @@ async function Queue() {
                 </td>
                 <td className="px-3 py-3"><ClassificationBadge value={r.overall_classification} /></td>
                 <td className="px-3 py-3"><StatusBadge value={r.status} /></td>
-                <td className="px-3 py-3 text-slate-600">{r.engine === "claude" ? "IA" : "règles"}</td>
+                <td className="px-3 py-3 text-slate-600">{r.engine === "rule-based" ? "règles" : "IA"}</td>
                 <td className="px-3 py-3 text-xs text-slate-500">{formatDateTime(r.created_at)}</td>
               </tr>
             ))}

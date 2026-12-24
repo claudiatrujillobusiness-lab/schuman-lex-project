@@ -1,6 +1,5 @@
 import "server-only";
-import Anthropic from "@anthropic-ai/sdk";
-import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { z } from "zod";
 import { AnalysisOutputSchema, type AnalysisOutput } from "./schema";
 import type { SourcePack } from "./pack";
 
@@ -8,11 +7,12 @@ import type { SourcePack } from "./pack";
 // strictly in the retrieved sources. Model choice is configurable so the
 // platform is not tied to a single model (spec §6.8).
 
-export const CLAUDE_MODEL = process.env.LEX_MODEL || "claude-opus-5-5";
-const EFFORT = (process.env.LEX_EFFORT || "high") as "low" | "medium" | "high" | "xhigh" | "max";
+export const MISTRAL_MODEL = process.env.LEX_MODEL || "mistral-large-latest";
+const MISTRAL_API = "https://api.mistral.ai/v1/chat/completions";
+const MAX_TOKENS = 16000;
 
-export function claudeConfigured(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN || process.env.LEX_USE_CLAUDE === "1");
+export function mistralConfigured(): boolean {
+  return Boolean(process.env.MISTRAL_API_KEY);
 }
 
 const SYSTEM = `You are a research assistant to the legal advisers of the French Assemblée nationale. You screen a single provision of a bill against the French "bloc de constitutionnalité" and produce a structured, evidence-linked research note for a qualified lawyer to check.
@@ -39,11 +39,26 @@ Grounding rules — the supplied material is the only legal source you may use:
 - Do not predict how the Constitutional Council would decide and never state that a provision is unconstitutional.
 - Only report references that are genuinely engaged; omit weak candidates. Order findings by importance.`;
 
+/** Mistral strict mode rejects extra keywords and wants every object closed. */
+function strictSchema(schema: z.ZodType): Record<string, unknown> {
+  const walk = (node: unknown): unknown => {
+    if (Array.isArray(node)) return node.map(walk);
+    if (!node || typeof node !== "object") return node;
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(node as Record<string, unknown>)) {
+      if (k === "$schema") continue;
+      out[k] = walk(v);
+    }
+    if (out.type === "object" && out.properties) out.additionalProperties = false;
+    return out;
+  };
+  return walk(z.toJSONSchema(schema)) as Record<string, unknown>;
+}
+
 /** The request is built from the source pack only — nothing else reaches the model. */
-export async function reasonWithClaude(input: {
+export async function reasonWithMistral(input: {
   pack: SourcePack; conceptLabels: string[]; language: "en" | "fr";
 }): Promise<{ output: AnalysisOutput; model: string; inputTokens: number; outputTokens: number }> {
-  const client = new Anthropic();
   const { pack } = input;
   const refs = pack.references
     .map((r) => `<reference id="${r.id}" label="${r.label}" instrument="${r.instrument}">\n${r.text}\n</reference>`).join("\n");
@@ -70,18 +85,52 @@ Concepts detected by the retrieval step: ${input.conceptLabels.join("; ") || "no
 
 Write the research note for the provision above. Write all prose fields in ${input.language === "fr" ? "French" : "English"}; keep quotations in the original French.${process.env.LEX_BRIEF === "1" ? " Keep the note short: at most three findings, each prose field at most two sentences, and at most two quotations per finding." : ""}`;
 
-  const res = await client.beta.messages.parse({
-    model: CLAUDE_MODEL,
-    max_tokens: 16000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
-    thinking: { type: "adaptive" },
-    output_config: { effort: EFFORT, format: betaZodOutputFormat(AnalysisOutputSchema) },
-    system: SYSTEM,
-    messages: [{ role: "user", content: user }],
+  const res = await fetch(MISTRAL_API, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.MISTRAL_API_KEY}`,
+    },
+    body: JSON.stringify({
+      model: MISTRAL_MODEL,
+      max_tokens: MAX_TOKENS,
+      messages: [
+        { role: "system", content: SYSTEM },
+        { role: "user", content: user },
+      ],
+      response_format: {
+        type: "json_schema",
+        json_schema: { name: "analysis_output", strict: true, schema: strictSchema(AnalysisOutputSchema) },
+      },
+    }),
+    signal: AbortSignal.timeout(600_000),
   });
-  if (res.stop_reason === "refusal") throw new Error(`The model declined this request (${res.stop_details?.category ?? "no category"}).`);
-  if (res.stop_reason === "max_tokens") throw new Error("The model's answer was cut off (max_tokens).");
-  if (!res.parsed_output) throw new Error("The model's answer did not match the required schema.");
-  return { output: res.parsed_output, model: res.model, inputTokens: res.usage.input_tokens, outputTokens: res.usage.output_tokens };
+  if (!res.ok) {
+    const detail = (await res.text()).slice(0, 300);
+    throw new Error(`Mistral API error ${res.status}: ${detail}`);
+  }
+  const body = (await res.json()) as {
+    model: string;
+    choices: { finish_reason: string; message: { content: string | null } }[];
+    usage?: { prompt_tokens: number; completion_tokens: number };
+  };
+  const choice = body.choices?.[0];
+  if (!choice) throw new Error("The Mistral API returned no answer.");
+  if (choice.finish_reason === "length" || choice.finish_reason === "model_length") throw new Error("The model's answer was cut off (max_tokens).");
+  if (choice.finish_reason === "error") throw new Error("The model declined this request or failed (finish_reason=error).");
+  if (!choice.message?.content) throw new Error("The model's answer was empty.");
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(choice.message.content);
+  } catch {
+    throw new Error("The model's answer was not valid JSON.");
+  }
+  const check = AnalysisOutputSchema.safeParse(parsed);
+  if (!check.success) throw new Error(`The model's answer did not match the required schema: ${check.error.issues[0]?.message ?? "unknown"}`);
+  return {
+    output: check.data,
+    model: body.model,
+    inputTokens: body.usage?.prompt_tokens ?? 0,
+    outputTokens: body.usage?.completion_tokens ?? 0,
+  };
 }

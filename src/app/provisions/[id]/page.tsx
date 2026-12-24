@@ -8,7 +8,7 @@ import { AnalyseForm, ReviewForm } from "@/components/forms";
 import { sentenceParagraphs } from "@/lib/text";
 import { formatDateTime } from "@/lib/text";
 import { can, currentUser } from "@/lib/session";
-import { claudeConfigured } from "@/lib/analysis/claude";
+import { mistralConfigured } from "@/lib/analysis/mistral";
 import type { SourcePack } from "@/lib/analysis/pack";
 
 // Analyses can take minutes; Vercel's default function limit is shorter. Applies to the Server Actions on this page.
@@ -33,7 +33,7 @@ async function Provision({ params, searchParams }: PageProps<"/provisions/[id]">
   const visible = can.seeDrafts(user.role) ? all : all.filter((a) => a.status === "approved" || a.status === "screened");
   const selectedId = Number(sp.analysis) || visible[0]?.id;
   const detail = selectedId && visible.some((a) => a.id === selectedId) ? await getAnalysis(selectedId) : null;
-  const engine = claudeConfigured() ? "claude" : "rule-based";
+  const engine = mistralConfigured() ? "mistral" : "rule-based";
 
   return (
     <>
@@ -63,7 +63,7 @@ async function Provision({ params, searchParams }: PageProps<"/provisions/[id]">
           </div>
           {can.analyse(user.role) && (
             <Card>
-              <CardHeader title={visible.length ? "Relancer une analyse" : "Analyser cet article"} subtitle={engine === "claude" ? "Recherche → raisonnement par IA → vérification automatique des citations" : "Mode par règles : raisonnement par IA non configuré"} />
+              <CardHeader title={visible.length ? "Relancer une analyse" : "Analyser cet article"} subtitle={engine !== "rule-based" ? "Recherche → raisonnement par IA → vérification automatique des citations" : "Mode par règles : raisonnement par IA non configuré"} />
               <div className="p-5"><AnalyseForm provisionId={p.id} engine={engine} /></div>
             </Card>
           )}
@@ -74,7 +74,7 @@ async function Provision({ params, searchParams }: PageProps<"/provisions/[id]">
                 {visible.map((a) => (
                   <li key={a.id}>
                     <Link href={`/provisions/${p.id}?analysis=${a.id}`} className={`flex flex-wrap items-center justify-between gap-2 px-5 py-2.5 ${a.id === selectedId ? "bg-navy-50" : "hover:bg-slate-50"}`}>
-                      <span className="text-slate-700">n° {a.id} · {formatDateTime(a.created_at)} · {a.engine === "claude" ? "IA" : "règles"}</span>
+                      <span className="text-slate-700">n° {a.id} · {formatDateTime(a.created_at)} · {a.engine === "rule-based" ? "règles" : "IA"}</span>
                       <span className="flex gap-1.5"><ClassificationBadge value={a.overall_classification} /><StatusBadge value={a.status} /></span>
                     </Link>
                   </li>
@@ -167,7 +167,7 @@ function AnalysisView({ detail, canReview }: { detail: NonNullable<Awaited<Retur
             </div>
           </details>
           {runs.length > 0 && (
-            <p className="text-xs text-slate-500">Exécutions : {runs.map((r) => `${r.engine === "claude" ? "IA" : r.engine} – ${r.status}, ${Math.round(r.duration_ms / 1000)} s${r.input_tokens ? `, ${r.input_tokens}+${r.output_tokens} jetons` : ""}${r.error ? ` – ${r.error}` : ""}`).join(" · ")}</p>
+            <p className="text-xs text-slate-500">Exécutions : {runs.map((r) => `${r.engine === "rule-based" ? r.engine : "IA"} – ${r.status}, ${Math.round(r.duration_ms / 1000)} s${r.input_tokens ? `, ${r.input_tokens}+${r.output_tokens} jetons` : ""}${r.error ? ` – ${r.error}` : ""}`).join(" · ")}</p>
           )}
         </div>
       </Card>

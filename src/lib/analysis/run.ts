@@ -2,7 +2,7 @@ import "server-only";
 import { audit, db, now } from "../db";
 import { SEVERITY, type Classification } from "../concepts";
 import { retrieve } from "../retrieval";
-import { claudeConfigured, CLAUDE_MODEL, reasonWithClaude } from "./claude";
+import { mistralConfigured, MISTRAL_MODEL, reasonWithMistral } from "./mistral";
 import { reasonHeuristically } from "./heuristic";
 import type { AnalysisOutput } from "./schema";
 import { checkAnalysisProse, verify } from "./verify";
@@ -35,7 +35,7 @@ export async function runAnalysis(provisionId: number, actorId: string, language
   let tokens = { input: null as number | null, output: null as number | null };
   const extraLimitations: string[] = [];
 
-  let useAi = claudeConfigured();
+  let useAi = mistralConfigured();
   if (opts.aiOnly && !useAi) return null;
   if (useAi) {
     const slot = await reserveAiSlot();
@@ -48,9 +48,9 @@ export async function runAnalysis(provisionId: number, actorId: string, language
 
   if (useAi) {
     try {
-      const r = await reasonWithClaude({ pack, conceptLabels: retrieval.concepts.map((c) => c.label), language });
+      const r = await reasonWithMistral({ pack, conceptLabels: retrieval.concepts.map((c) => c.label), language });
       output = r.output;
-      engine = "claude";
+      engine = "mistral";
       model = r.model;
       tokens = { input: r.inputTokens, output: r.outputTokens };
       await conn.run("INSERT INTO model_runs (provision_id, engine, model, status, input_tokens, output_tokens, duration_ms, created_at) VALUES (?,?,?,?,?,?,?,?)",
@@ -58,7 +58,7 @@ export async function runAnalysis(provisionId: number, actorId: string, language
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
       await conn.run("INSERT INTO model_runs (provision_id, engine, model, status, duration_ms, error, created_at) VALUES (?,?,?,?,?,?,?)",
-        prov.id, "claude", CLAUDE_MODEL, "failed", Date.now() - started, msg.slice(0, 500), now());
+        prov.id, "mistral", MISTRAL_MODEL, "failed", Date.now() - started, msg.slice(0, 500), now());
       if (opts.aiOnly) throw new Error(msg);
       output = reasonHeuristically({ provisionText: prov.text, retrieval, language });
       extraLimitations.push(`The AI engine failed (${msg.slice(0, 160)}); the rule-based analysis is shown instead.`);

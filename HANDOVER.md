@@ -19,7 +19,7 @@ note for a legal adviser, not a legal opinion.
   and the Charte de l'environnement, from conseil-constitutionnel.fr.
 - **Conseil constitutionnel decisions.** A curated set of 16 landmark decisions with full text, outcome and topics.
 - **Triage and analysis.** A free keyword triage flags provisions; an analysis retrieves
-  constitutional passages, builds a source pack, reasons (Claude, or a rule-based fallback
+  constitutional passages, builds a source pack, reasons (Mistral, or a rule-based fallback
   without a key), verifies every quotation and reference, and stores the result.
 - **Verdicts.** Each provision gets green, yellow or red, as defined by the project owner on 23 November 2026.
 - **Review.** A legal-adviser role approves, requests changes or rejects. The AI never sets an approved status.
@@ -43,7 +43,7 @@ note for a legal adviser, not a legal opinion.
 |---|---|---|
 | Légifrance connector | Not built | Planned through PISTE. No code. The PISTE account exists, but the application subscription was not verified. Légifrance data in the Tricoteuses MCP ends 31 July 2026, so later decisions would be missing even after the connector exists. |
 | Full Conseil constitutionnel dataset | Not built | Decisions are a curated list of 16. The production plan was the full CONSTIT dataset (data.gouv.fr). |
-| Conseil lookups through the Tricoteuses MCP | Not switched | Agreed for Claude Code work only. The app still scrapes conseil-constitutionnel.fr and does not call the MCP (it needs a per-person OAuth sign-in). |
+| Conseil lookups through the Tricoteuses MCP | Not switched | Dev-tool only (per-person OAuth). The app still scrapes conseil-constitutionnel.fr and does not call the MCP (it needs a per-person OAuth sign-in). |
 | Senate bulk ingest | Paused | `scripts/ingest-senat.mjs` is paused by decision. Senate texts come on request. |
 | Constitutionality Monitor page | Not routed | `src/lib/monitor.ts` and `src/components/monitor-list.tsx` are from an earlier page. Nothing imports `monitor-list.tsx`, and no route serves it. Delete or rebuild. |
 | EU cross-checks | Keyword-based | Matching is by keyword, and the EU links are manual. The page says so. |
@@ -52,14 +52,14 @@ note for a legal adviser, not a legal opinion.
 
 ## 3. Known bugs and risks
 
-1. **Launch configuration points to a missing route.** `.claude/launch.json` opens
-   `http://localhost:3000/monitor`, which does not exist. Use `http://localhost:3000/` instead.
+1. ~~Launch configuration~~ Resolved: the `.claude` dev artifact (which pointed to the missing
+   `/monitor` route) has been deleted. Use `http://localhost:3000/` instead.
 2. **Error text names the wrong variables.** `src/lib/db.ts` (line 112) tells you to set
    `SCHUMAN_TURSO_URL` and `SCHUMAN_TURSO_TOKEN` on Vercel. The code also accepts `TURSO_DATABASE_URL`
    and `TURSO_AUTH_TOKEN`, so the setup works either way. The message should be reworded.
 3. **Launchd job still loaded.** `~/Library/LaunchAgents/com.schumanlex.rerun-french.plist` runs
    `scripts/run-rerun-french.sh` every day at 09:00 on the developer's Mac. Its work (French re-runs) is
-   done, so it should be removed. It is machine-specific: the script hard-codes the local folder path.
+   done, so it should be removed. (The script itself no longer hard-codes a machine-specific path.)
    Removal needs the owner's confirmation.
 4. **Analysis of the public demo may lag the workspace.** Commits 7f3ddd8 and 5a249a3 (typography)
    were pushed, but whether the live `schuman-lex-demo` deployment shows them was not checked.
@@ -69,7 +69,7 @@ note for a legal adviser, not a legal opinion.
 6. **Workspace link gives full edit rights.** Anyone with the `ACCESS_KEY` link can import,
    analyse and approve. Changing `ACCESS_KEY` in Vercel and redeploying invalidates old links and cookies.
 7. **Cost control depends on one variable.** `DAILY_AI_LIMIT` (default 30) is per UTC day, shared by
-   everyone. Setting it too high, or leaving `ANTHROPIC_API_KEY` set on the public demo project, costs money.
+   everyone. Setting it too high, or leaving `MISTRAL_API_KEY` set on the public demo project, costs money.
 8. **Hard-coded paths.** `scripts/run-rerun-french.sh` and the launchd plist contain the local path
    `/Users/claudiatrujillo/...`. Any script that refers to a local backup or scratch folder must be changed before running elsewhere.
 9. **Dead or stale files.** `src/components/monitor-list.tsx`, `src/lib/monitor.ts`, `data/monitor/`
@@ -99,7 +99,7 @@ note for a legal adviser, not a legal opinion.
 
 | Service | Used for | Needed to run? | Where the credential lives |
 |---|---|---|---|
-| **Anthropic API** | AI reasoning and screening | Optional (rule-based fallback without it) | `ANTHROPIC_API_KEY` in Vercel workspace settings and `.env.local` |
+| **Mistral API** | AI reasoning and screening | Optional (rule-based fallback without it) | `MISTRAL_API_KEY` in Vercel workspace settings and `.env.local` |
 | **Vercel** | Hosting: `schuman-lex` (workspace) and `schuman-lex-demo` (public) | For deployment | Vercel dashboard. Hobby plan is for non-commercial use only; Pro is needed for paid work |
 | **Turso** | Online database for the workspace (EU region) | Only for the online workspace | `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` in Vercel and `.env.local` |
 | **GitHub** | Source repository, private (`claudiatrujillobusiness-lab/schuman-lex`) | For deployment | GitHub account |
@@ -111,9 +111,9 @@ note for a legal adviser, not a legal opinion.
 | European Parliament Open Data API v2 | EU procedures | For EU ingest | No key |
 | Google Fonts (via `next/font`) | Inter and Source Serif 4, fetched at build time | For build | No key |
 | PISTE (Légifrance) | Not used by the app yet | No | Developer account only; no credentials in the repo |
-| Tricoteuses MCP (`mcp.code4code.eu`) | Development use in Claude Code only | No | Per-person OAuth in the developer's Claude Code, not in the app |
+| Tricoteuses MCP (`mcp.code4code.eu`) | Development use only | No | Per-person OAuth in a developer MCP client, not in the app |
 
-Developer tools: Node.js 22.13 or later; Claude Code CLI (installed globally with npm).
+Developer tools: Node.js 22.13 or later.
 
 ## 6. Vercel setup
 
@@ -123,7 +123,7 @@ Two projects, both linked to the same private repository. Project names are `sch
 **`schuman-lex` (workspace)** environment variable names:
 - `ACCESS_KEY`: secret link key. Generate with `openssl rand -base64 32`.
 - `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`: or the `SCHUMAN_TURSO_URL` and `SCHUMAN_TURSO_TOKEN` pair.
-- `ANTHROPIC_API_KEY`: optional.
+- `MISTRAL_API_KEY`: optional.
 - `DAILY_AI_LIMIT`: optional, default 30.
 - Optional tuning: `LEX_MODEL`, `LEX_EFFORT`, `LEX_BRIEF`, `AI_SCREEN_SCOPE`, `AI_SCREEN_BATCH`.
 
@@ -131,7 +131,7 @@ Open the link once as `https://<project>.vercel.app/?key=<ACCESS_KEY>`. The firs
 database and loads the corpus and bills. Then share the link.
 
 **`schuman-lex-demo` (public)** environment variable names:
-- `SCHUMAN_PUBLIC_DEMO=1` only. Do not add `ANTHROPIC_API_KEY`, `ACCESS_KEY` or Turso variables.
+- `SCHUMAN_PUBLIC_DEMO=1` only. Do not add `MISTRAL_API_KEY`, `ACCESS_KEY` or Turso variables.
 - Build and run use the committed snapshot `data/public/schuman-lex-public.db`.
 
 Check on each deployment that the demo shows no import, analysis or review controls.
@@ -160,10 +160,10 @@ Check on each deployment that the demo shows no import, analysis or review contr
 
 ## 9. Migration notes
 
-- The AI step is isolated. Replacing Claude with another model means changing `src/lib/analysis/claude.ts`
+- The AI step is isolated. Replacing the model means changing `src/lib/analysis/mistral.ts`
   (request and prompt), keeping the output contract in `schema.ts`, and re-running `test:grounding`.
   Verification (`verify.ts`) does not depend on the model and should not change.
-- The database is plain SQLite, with a Turso option. Nothing depends on Claude Code, the Tricoteuses
+- The database is plain SQLite, with a Turso option. Nothing depends on an external AI dev tool, the Tricoteuses
   MCP or the developer's Mac, except the launchd job and the hard-coded paths in section 3.
 - Keep the English-to-French tables in `src/lib/fr.ts` when changing interface strings.
 - Keep the repository private. Check that `.env.local` is absent from any archive before sharing it.
