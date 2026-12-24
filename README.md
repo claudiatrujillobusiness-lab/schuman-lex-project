@@ -104,6 +104,26 @@ Moulineuse (`https://mcp.code4code.eu/mcp`, the Tricoteuses MCP server) needs an
 per person, so the app does not call it; use it from an MCP client to explore the data. Calling it
 from the server would need a Code4Code service account (`client_credentials`) kept in env vars.
 
+### Automatic sync of new bills
+
+Every day a Vercel cron calls `GET /api/sync` (see `vercel.json`, 5 h UTC), which runs
+`src/lib/sync.ts`:
+
+1. it re-fetches the followed texts (Assemblée nationale and Sénat); an unchanged checksum
+   stores nothing, a changed text becomes a new immutable version;
+2. it lists the bills newly deposited at the Assemblée nationale (projets et propositions,
+   deposit date within the last 7 days) and imports up to 5 that are not yet in the corpus;
+3. it resumes the automatic constitutional screen where it stopped, within the daily AI budget.
+
+Every step reuses the same connectors and the same `screenVersion` pipeline as a manual import,
+so the AI daily limit applies identically. Each run is logged in `ingestion_jobs` and the audit
+log; the admin page shows the last runs and a **Lancer la synchronisation maintenant** button.
+
+To activate it, set `CRON_SECRET` on Vercel (the cron sends it as a Bearer token) and optionally
+tune `SYNC_ENABLED`, `SYNC_MAX_IMPORTS`, `SYNC_DISCOVER`, `SYNC_LOOKBACK_DAYS`,
+`SYNC_SCREEN_VERSIONS` — see [.env.example](.env.example). Senate texts stay **on request only**;
+the sync never bulk-imports them.
+
 ### Turn on AI reasoning (Mistral)
 
 Without a key the app runs a rule-based engine that flags provisions but cannot weigh

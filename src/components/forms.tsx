@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
-import { analyse, continueScreening, importFromAN, pasteText, review, type ActionState } from "@/app/actions";
+import { analyse, continueScreening, importFromAN, pasteText, review, runSyncNow, type ActionState } from "@/app/actions";
 import { t, type Lang } from "@/lib/lang";
 
 const input = "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-navy-700/15";
@@ -80,6 +80,18 @@ export function ScreenForm({ versionId, dossierId, remaining, lang = "fr" }: { v
       <p className="text-xs text-slate-500">{remaining} {t(lang, "article(s) not yet screened. The screen runs automatically when a text is stored; use this to resume it after the daily AI limit.")}</p>
       <Message state={state} />
       <Submit pending={t(lang, "Screening…")} variant="secondary">{t(lang, "Continue screening")}</Submit>
+    </form>
+  );
+}
+
+/** Manual trigger of the scheduled sync (admin page). */
+export function SyncForm() {
+  const [state, action] = useActionState(runSyncNow, null);
+  return (
+    <form action={action} className="space-y-2">
+      <p className="text-xs text-slate-500">Met à jour les textes suivis, importe les nouveaux textes déposés à l'Assemblée nationale et reprend le criblage automatique. Un cron Vercel exécute le même parcours chaque jour à 5 h UTC.</p>
+      <Message state={state} />
+      <Submit pending="Synchronisation en cours…">Lancer la synchronisation maintenant</Submit>
     </form>
   );
 }
