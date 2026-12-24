@@ -7,7 +7,7 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-source-serif", display: "swap", weight: ["400", "600"], style: ["normal", "italic"] });
-import { claudeConfigured } from "@/lib/analysis/claude";
+import { mistralConfigured } from "@/lib/analysis/mistral";
 import { aiUsageToday } from "@/lib/analysis/quota";
 import { isPublicDemo } from "@/lib/mode";
 import { GuidedTour } from "@/components/tour";
@@ -26,13 +26,13 @@ export const metadata: Metadata = {
 async function SessionBar() {
   await connection();
   if (isPublicDemo()) return null;
-  const ai = claudeConfigured();
+  const ai = mistralConfigured();
   const aiUse = ai ? await aiUsageToday() : null;
   return (
     <div className="flex flex-wrap items-center gap-3">
       <span title={ai ? "AI reasoning enabled" : "AI reasoning not configured"}
         className={`hidden rounded-full px-2.5 py-1 text-xs font-medium md:inline ${ai ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-900"}`}>
-        {ai ? `AI engine: Claude · ${aiUse!.used}/${aiUse!.limit} today` : "AI engine off – rule-based mode"}
+        {ai ? `AI engine: Mistral · ${aiUse!.used}/${aiUse!.limit} today` : "AI engine off – rule-based mode"}
       </span>
     </div>
   );

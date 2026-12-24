@@ -57,9 +57,9 @@ exit with an error if a quotation does not match word for word.
 **Deploy (Vercel, two projects, both from the same private GitHub repository):**
 
 - `schuman-lex`: the online workspace. Needs `ACCESS_KEY`, `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`;
-  optional `ANTHROPIC_API_KEY`, `DAILY_AI_LIMIT`. Without `ACCESS_KEY` the app is open to anyone.
+  optional `MISTRAL_API_KEY`, `DAILY_AI_LIMIT`. Without `ACCESS_KEY` the app is open to anyone.
 - `schuman-lex-demo`: the public read-only site. Needs `SCHUMAN_PUBLIC_DEMO=1` only. Do not add
-  `ANTHROPIC_API_KEY` or Turso variables to it. It serves the committed snapshot.
+  `MISTRAL_API_KEY` or Turso variables to it. It serves the committed snapshot.
 
 The demo project deploys automatically from `main`. Check the Git settings of `schuman-lex` in Vercel
 before relying on that for the workspace. The demo content changes only when
@@ -101,21 +101,20 @@ or UID, or checking it for a new version. Search lists Assemblée nationale bill
 `scripts/ingest-senat.mjs` is paused.
 
 Moulineuse (`https://mcp.code4code.eu/mcp`, the Tricoteuses MCP server) needs an OAuth sign-in
-per person, so the app does not call it; use it from Claude Code to explore the data. Calling it
+per person, so the app does not call it; use it from an MCP client to explore the data. Calling it
 from the server would need a Code4Code service account (`client_credentials`) kept in env vars.
 
-### Turn on AI reasoning (Claude)
+### Turn on AI reasoning (Mistral)
 
 Without a key the app runs a rule-based engine that flags provisions but cannot weigh
-safeguards. To use Claude:
+safeguards. To use Mistral:
 
 ```bash
-cp .env.example .env.local   # then put your ANTHROPIC_API_KEY in .env.local
+cp .env.example .env.local   # then put your MISTRAL_API_KEY in .env.local
 ```
 
-`.env.local` is git-ignored — never commit it. Defaults: model `claude-opus-5-5`, effort
-`high`, server-side fallback enabled if the model declines a request (`LEX_MODEL`,
-`LEX_EFFORT` to override).
+`.env.local` is git-ignored — never commit it. Default model `mistral-large-latest`
+(`LEX_MODEL` to override).
 
 ### Refresh the source snapshots
 
@@ -132,7 +131,7 @@ npm run db:reset             # then restart to rebuild the database
 1. **Retrieve** (`src/lib/retrieval.ts`): explicit citations + a legal-concept taxonomy
    (`src/lib/concepts.ts`, spec §7.2) + French full-text search (SQLite FTS5) over the
    constitution and decision paragraphs. The trace is stored and shown.
-2. **Reason** (`src/lib/analysis/claude.ts`): Claude receives only a *source pack*
+2. **Reason** (`src/lib/analysis/mistral.ts`): Mistral receives only a *source pack*
    (`pack.ts`): the article, the explanatory memorandum, the retrieved constitutional
    articles and decision passages. It is told to use nothing else and must return a
    schema-validated note (`schema.ts`). The pack is stored with each analysis and shown
@@ -174,7 +173,7 @@ AI run records and the internal activity log are removed, and the snapshot is da
 4. Commit the snapshot and push to a **private** GitHub repository (check first that
    no `.env*` file other than `.env.example` is included).
 5. On Vercel: import the repository, add the environment variable
-   `SCHUMAN_PUBLIC_DEMO=1` (do **not** add `ANTHROPIC_API_KEY`), Node.js 22.x or 24.x,
+   `SCHUMAN_PUBLIC_DEMO=1` (do **not** add `MISTRAL_API_KEY`), Node.js 22.x or 24.x,
    deploy. `vercel.json` pins the functions to Paris (`cdg1`).
 6. To update the public site: approve more analyses → step 2 → commit → push.
 
@@ -198,7 +197,8 @@ the database lives in **Turso** (free tier, EU region).
    **Environment Variables** add:
    - `ACCESS_KEY` — the key from step 3
    - `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` — from step 2
-   - `ANTHROPIC_API_KEY` — optional; without it analyses use the rule-based engine
+   - `MISTRAL_API_KEY` — optional; without it analyses use the rule-based engine
+   - `CRON_SECRET` — required for the daily sync cron (see vercel.json)
    - `DAILY_AI_LIMIT` — optional, default 30 paid analyses per day for everyone
 5. Deploy. Open `https://<your-project>.vercel.app/?key=<ACCESS_KEY>` once. The app
    creates the database and loads the constitutional texts, decisions and bills
@@ -215,7 +215,7 @@ the database lives in **Turso** (free tier, EU region).
 
 **Limits to know**
 - Anyone with the link has full edit rights, including approving analyses.
-- The Anthropic and Turso keys live only in Vercel's environment settings.
+- The Mistral and Turso keys live only in Vercel's environment settings.
 - The app refuses to start on Vercel without `TURSO_DATABASE_URL`, so it cannot
   silently save to temporary storage.
 

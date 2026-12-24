@@ -18,7 +18,6 @@
     "demo:start": "SCHUMAN_PUBLIC_DEMO=1 next start"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.8.0",
     "@libsql/client": "^0.18.0",
     "next": "16.4.6",
     "react": "19.3.0",

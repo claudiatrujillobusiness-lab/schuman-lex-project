@@ -1,7 +1,7 @@
 import "server-only";
 import { audit, db } from "../db";
 import { runAnalysis } from "./run";
-import { claudeConfigured } from "./claude";
+import { mistralConfigured } from "./mistral";
 import { FLAG_SCORE, triageVersion } from "./triage";
 import { documentInScope } from "../scope";
 
@@ -55,7 +55,7 @@ export async function screenVersion(versionId: number, actorId: string, language
   };
   if (flagged.length === 0) {
     // nothing flagged by triage: nothing to send to the AI
-  } else if (!claudeConfigured()) {
+  } else if (!mistralConfigured()) {
     result.stopped = "no_ai_engine";
   } else {
     let consecutiveFailures = 0;

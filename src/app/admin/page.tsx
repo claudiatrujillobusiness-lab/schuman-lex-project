@@ -4,7 +4,7 @@ import { db, sha256 } from "@/lib/db";
 import { Badge, Card, CardHeader, Loading, PageHeader } from "@/components/ui";
 import { formatDateTime } from "@/lib/text";
 import { isPublicDemo } from "@/lib/mode";
-import { claudeConfigured } from "@/lib/analysis/claude";
+import { mistralConfigured } from "@/lib/analysis/mistral";
 
 export const metadata = { title: "Administration" };
 
@@ -40,7 +40,7 @@ async function Admin() {
       <Card>
         <CardHeader title="Configuration" />
         <dl className="grid gap-x-8 gap-y-2 px-5 py-4 text-sm sm:grid-cols-2">
-          <div><dt className="text-xs text-slate-500">Moteur de raisonnement</dt><dd>{claudeConfigured() ? "IA, avec repli côté serveur en cas de refus" : "Par règles (IA non configurée)"}</dd></div>
+          <div><dt className="text-xs text-slate-500">Moteur de raisonnement</dt><dd>{mistralConfigured() ? "IA (Mistral)" : "Par règles (IA non configurée)"}</dd></div>
           <div><dt className="text-xs text-slate-500">Vérification</dt><dd>Contrôle déterministe des citations mot pour mot par rapport aux textes officiels enregistrés</dd></div>
           <div><dt className="text-xs text-slate-500">Classement des données</dt><dd>Textes officiels publics uniquement (prototype). Aucun document parlementaire confidentiel.</dd></div>
           <div><dt className="text-xs text-slate-500">Authentification</dt><dd>{isPublicDemo() ? <><Badge tone="green">Démonstration publique en lecture seule</Badge> – aucun compte ; toute modification désactivée</> : <><Badge tone="blue">Secret link</Badge> – anyone with the link can use the workspace; no accounts</>}</dd></div>
@@ -74,7 +74,7 @@ async function Admin() {
           <CardHeader title="Exécutions d'IA" subtitle="Traçabilité de chaque analyse" />
           {runs.length === 0 ? <p className="px-5 py-4 text-sm text-slate-500">Aucune exécution d'IA pour l'instant.</p> : (
             <ul className="divide-y divide-slate-100 text-sm">
-              {runs.map((r) => <li key={r.id} className="px-5 py-2.5"><div className="flex justify-between gap-2"><span>{r.engine === "claude" ? "AI" : r.engine} {r.analysis_id && `· analyse n° ${r.analysis_id}`}</span><Badge tone={tone(r.status)}>{r.status}</Badge></div><p className="text-xs text-slate-500">{formatDateTime(r.created_at)} · {Math.round(r.duration_ms / 1000)} s{r.input_tokens ? ` » ${r.input_tokens} in / ${r.output_tokens} out tokens` : ""}{r.error ? ` » ${r.error}` : ""}</p></li>)}
+              {runs.map((r) => <li key={r.id} className="px-5 py-2.5"><div className="flex justify-between gap-2"><span>{r.engine === "rule-based" ? r.engine : "AI"} {r.analysis_id && `· analyse n° ${r.analysis_id}`}</span><Badge tone={tone(r.status)}>{r.status}</Badge></div><p className="text-xs text-slate-500">{formatDateTime(r.created_at)} · {Math.round(r.duration_ms / 1000)} s{r.input_tokens ? ` » ${r.input_tokens} in / ${r.output_tokens} out tokens` : ""}{r.error ? ` » ${r.error}` : ""}</p></li>)}
             </ul>
           )}
         </Card>
