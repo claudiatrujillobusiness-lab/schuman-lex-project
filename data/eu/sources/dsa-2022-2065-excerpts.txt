@@ -1,0 +1,16 @@
+Regulation (EU) 2022/2065 (Digital Services Act), Official Journal L 277, 27.10.2022
+Source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065
+Excerpts read on 23 November 2026. Copied from the EUR-Lex HTML text.
+
+Article 8
+No general monitoring or active fact-finding obligations
+
+No general obligation to monitor the information which providers of intermediary services transmit or store, nor actively to seek facts or circumstances indicating illegal activity shall be imposed on those providers.
+
+Article 9
+Orders to act against illegal content
+
+1.   Upon the receipt of an order to act against one or more specific items of illegal content, issued by the relevant national judicial or administrative authorities, on the basis of the applicable Union law or national law in compliance with Union law, providers of intermediary services shall inform the authority issuing the order, or any other authority specified in the order, of any effect given to the order without undue delay, specifying if and when effect was given to the order.
+
+Article 51(3) (Digital Services Coordinators: powers), point (b). The introductory words of paragraph 3 are omitted here; they set the conditions that all other powers must be exhausted and that the infringement is causing serious harm.
+(b) where the Digital Services Coordinator considers that a provider of intermediary services has not sufficiently complied with the requirements referred to in point (a), that the infringement has not been remedied or is continuing and is causing serious harm, and that that infringement entails a criminal offence involving a threat to the life or safety of persons, to request that the competent judicial authority of its Member State order the temporary restriction of access of recipients to the service concerned by the infringement or, only where that is not technically feasible, to the online interface of the provider of intermediary services on which the infringement takes place.

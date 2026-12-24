@@ -1,0 +1,73 @@
+{
+  "source": "Tricoteuses Parlement API (Sénat data)",
+  "source_url": "https://parlement.tricoteuses.fr/senat",
+  "licence": "Etalab 2.0",
+  "generated_at": "2026-11-28T19:58:06.505Z",
+  "tracks": [
+    {
+      "dossier_uid": "DLR5L17N54629",
+      "senat_signet": "pjlf2027",
+      "senat_url": "http://www.senat.fr/dossier-legislatif/pjlf2027.html",
+      "dossier_status": "1ère lecture en séance publique",
+      "steps": [
+        {
+          "uid": "L17-VD234988DIN-SN1-DEPOT-PO78718",
+          "date": "2026-11-19",
+          "chamber": "SN",
+          "label": "Dépôt d'une initiative en navette",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-SN1-54629-SN1-PO78718",
+          "date": "2026-11-19",
+          "chamber": "SN",
+          "label": "1ère lecture",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234989CF-SN1-COM-FOND-PO211494",
+          "date": "2026-11-19",
+          "chamber": "SN",
+          "label": "Travaux de la commission saisie au fond",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD234989CFS-SN1-COM-FOND-SAISIE-PO211494",
+          "date": "2026-11-19",
+          "chamber": "SN",
+          "label": "Renvoi en commission au fond",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD235051-SN1-COM-FOND-RAPPORT-PO211494",
+          "date": "2026-11-19",
+          "chamber": "SN",
+          "label": "Dépôt de rapport",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-SN1-COM-54629-SN1-COM-PO78718",
+          "date": null,
+          "chamber": "SN",
+          "label": "Travaux des commissions",
+          "adoption": null,
+          "conseil": null
+        },
+        {
+          "uid": "L17-VD235002-SN1-COM-FOND-NOMIN-PO211494",
+          "date": null,
+          "chamber": "SN",
+          "label": "Nomination de rapporteur",
+          "adoption": null,
+          "conseil": null
+        }
+      ],
+      "fetched_at": "2026-11-28T19:58:06.498Z"
+    }
+  ]
+}

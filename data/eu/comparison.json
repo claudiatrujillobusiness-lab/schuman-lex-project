@@ -1,0 +1,102 @@
+{
+  "reviewed": "23 November 2026",
+  "method": "Each bill is compared with EU law at three stages: (1) EU instruments adopted and in force; (2) EU legislation under discussion in the European Parliament or the Council; (3) Commission proposals or policy work still being prepared. Only quotations checked word for word against the official EUR-Lex texts in data/eu/official are shown as quotations. Items marked as leads were found in secondary sources only and have not been checked against the official text.",
+  "bills": {
+    "PIONANR5L17B3461": {
+      "label": "n° 3461, state of emergency and interruption of social networks",
+      "in_force": [
+        {
+          "instrument": "Regulation (EU) 2022/2065, Digital Services Act, Article 8",
+          "status": "In force; applies to all intermediary services in the EU",
+          "quote": "No general obligation to monitor the information which providers of intermediary services transmit or store, nor actively to seek facts or circumstances indicating illegal activity shall be imposed on those providers.",
+          "source": "data/eu/official/32022R2065.txt",
+          "location": "Article 8",
+          "comparison": "Article 8 limits what can be imposed on platforms in general. It does not address a government order to suspend a service."
+        },
+        {
+          "instrument": "Regulation (EU) 2022/2065, Digital Services Act, Article 9(1)",
+          "status": "In force",
+          "quote": "Upon the receipt of an order to act against one or more specific items of illegal content, issued by the relevant national judicial or administrative authorities",
+          "source": "data/eu/official/32022R2065.txt",
+          "location": "Article 9(1)",
+          "comparison": "Article 9 covers orders against specific items of illegal content. The French text orders the interruption of a whole service's communication functions in designated zones. Whether that fits within Article 9 is a question for an EU law specialist."
+        },
+        {
+          "instrument": "Regulation (EU) 2022/2065, Digital Services Act, Article 51(3)(b)",
+          "status": "In force",
+          "quote": "to request that the competent judicial authority of its Member State order the temporary restriction of access of recipients to the service concerned by the infringement",
+          "source": "data/eu/official/32022R2065.txt",
+          "location": "Article 51(3)(b)",
+          "comparison": "The DSA provides a temporary access restriction only when a judicial authority orders it, after a Digital Services Coordinator has asked for it. It applies only where all other powers have been exhausted and the infringement entails a criminal offence threatening life or safety. The French text is an order by the Minister of the Interior, with no judicial order and no link to a DSA infringement. The two routes are different, which is a possible tension for a legal specialist to assess."
+        }
+      ],
+      "procedure": [],
+      "proposal": [],
+      "leads": [
+        "A DSA incidents and crisis protocol is reported to be in preparation by the Commission and the European Board for Digital Services (secondary source: Commission and press coverage, February 2026). Its status and legal basis are not verified."
+      ]
+    },
+    "PIONANR5L17B3463": {
+      "label": "n° 3463, sanctions for face concealment in public and at demonstrations",
+      "in_force": [],
+      "procedure": [],
+      "proposal": [],
+      "leads": [],
+      "note": "No EU instrument on face concealment in public spaces was identified. The EU instruments found on minors and online services (KIDS Act, Digital Fairness Act) do not cover public-space rules."
+    },
+    "PIONANR5L17B3456": {
+      "label": "n° 3456, not separating siblings in child welfare care",
+      "in_force": [
+        {
+          "instrument": "Council Recommendation (EU) 2021/1004, European Child Guarantee",
+          "status": "Adopted 14 June 2021. A Recommendation, which is not binding.",
+          "quote": "The objective of this Recommendation is to prevent and combat social exclusion by guaranteeing the access of children in need to a set of key services",
+          "source": "data/eu/official/32021H1004.txt",
+          "location": "Recital (15)",
+          "comparison": "The Recommendation addresses child poverty and social exclusion. The text read does not mention placement, separation or siblings. No binding EU rule on separating siblings in care was identified."
+        }
+      ],
+      "procedure": [],
+      "proposal": [
+        {
+          "instrument": "Commission Communication COM(2026) 539, Breaking the cycle of child poverty: strengthening the European Child Guarantee",
+          "status": "2026 Commission policy document. It is not legislation and proposes no rule on siblings.",
+          "quote": "All categories of children in need will be considered, including those in alternative care.",
+          "source": "data/eu/official/52026DC0539.txt",
+          "location": "Communication text (section not checked)",
+          "comparison": "The Communication states that more than 700,000 children are in alternative care in the EU, and that nearly 40% of them remain in residential institutions. The French bill concerns how such children are placed. The Communication does not set rules for that."
+        }
+      ],
+      "leads": [
+        "Eurochild, a children's rights network, says deinstitutionalisation is absent from the 2026 European Semester country-specific recommendations (secondary source, not checked against the official text)."
+      ]
+    },
+    "PIONANR5L17B3454": {
+      "label": "n° 3454, ban on new airports and airport extensions",
+      "in_force": [
+        {
+          "instrument": "Regulation (EU) No 598/2014, noise-related operating restrictions at Union airports",
+          "status": "In force. Applies only to Member States with an airport over 50,000 civil aircraft movements a year, and only where a noise-related restriction is being considered.",
+          "quote": "Noise-related operating restrictions should be introduced only when other Balanced Approach measures are not sufficient to attain the specific noise abatement objectives.",
+          "source": "data/eu/official/32014R0598.txt",
+          "location": "Recital (9)",
+          "comparison": "The Regulation covers noise-related restrictions only. The French ban's exceptions refer to health, security and defence, not noise, so the Regulation does not directly govern it on the text read. Any noise-based restriction at the same airports would fall under its procedure."
+        },
+        {
+          "instrument": "Regulation (EU) No 598/2014, Article 4(1), right of appeal",
+          "status": "In force",
+          "quote": "Member States shall ensure the right to appeal against operating restrictions adopted pursuant to this Regulation before an appeal body other than the authority that adopted the contested restriction",
+          "source": "data/eu/official/32014R0598.txt",
+          "location": "Article 4(1)",
+          "comparison": "Where the Regulation applies, it requires an appeal to a body other than the authority that adopted the restriction. The French text on this point was not compared."
+        }
+      ],
+      "procedure": [],
+      "proposal": [],
+      "leads": [
+        "The Commission opened a call for contributions on 27 August 2026 to evaluate Regulation 598/2014, open until 19 November 2026. This is an evaluation, not a proposal to amend it (secondary source: CMS legal update).",
+        "The Commission reportedly found in February 2026 that Ireland breached Regulation 598/2014 at Dublin Airport (secondary source: press coverage). Not checked against the official text."
+      ]
+    }
+  }
+}

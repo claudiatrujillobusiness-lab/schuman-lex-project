@@ -1,0 +1,43 @@
+{
+  "source": "EUR-Lex (Publications Office Cellar REST API)",
+  "source_url": "https://publications.europa.eu/resource/celex/",
+  "licence": "Commission Decision 2011/833/EU: reuse with source acknowledged",
+  "documents": [
+    {
+      "celex": "32022R2065",
+      "file": "data/eu/official/32022R2065.txt",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R2065",
+      "format": "application/xhtml+xml",
+      "sha256": "11b119a7d45f3a10cd41714061f9d907839ef5d1634e41774490f00b95856bbf",
+      "characters": 415115,
+      "fetched_at": "2026-11-28T20:02:08.153Z"
+    },
+    {
+      "celex": "32014R0598",
+      "file": "data/eu/official/32014R0598.txt",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0598",
+      "format": "application/xhtml+xml",
+      "sha256": "78bf5088953216f693552e76d6ed3d16047fd5c42853862ed2ca3b6d26278665",
+      "characters": 42909,
+      "fetched_at": "2026-11-28T20:02:08.371Z"
+    },
+    {
+      "celex": "32021H1004",
+      "file": "data/eu/official/32021H1004.txt",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021H1004",
+      "format": "application/xhtml+xml",
+      "sha256": "1b52f0a2f9a4a93225fc899cb1ca9715b53195e7b98dbdf0a92758b9070a6c48",
+      "characters": 38518,
+      "fetched_at": "2026-11-28T20:02:08.608Z"
+    },
+    {
+      "celex": "52026DC0539",
+      "file": "data/eu/official/52026DC0539.txt",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0539",
+      "format": "text/html",
+      "sha256": "f3b5e2fc87fb1e7daf987b884378580ec6105bc2ef8d983f1177e08289beae72",
+      "characters": 50627,
+      "fetched_at": "2026-11-28T20:02:08.897Z"
+    }
+  ]
+}

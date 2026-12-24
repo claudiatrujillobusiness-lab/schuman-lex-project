@@ -1,0 +1,78 @@
+/* Constitutionality Monitor: the look of the standalone monitor page, scoped to .monitor
+   so it does not change the rest of Schuman Lex. */
+.monitor {
+  --m-bg: #f6f5f1; --m-surface: #ffffff; --m-ink: #1d1d1b; --m-muted: #5f5f5a; --m-line: #dcdad2;
+  --m-green: #2e7d4f; --m-yellow: #c99a06; --m-red: #b3261e; --m-grey: #8a8a85;
+  --m-accent: #1f3a5f;
+  background: var(--m-bg);
+  color: var(--m-ink);
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  line-height: 1.55;
+  border-radius: 12px;
+  padding: 1.5rem 1.25rem 2rem;
+}
+@media (prefers-color-scheme: dark) {
+  .monitor:not([data-theme="light"]) {
+    --m-bg: #161614; --m-surface: #211f1c; --m-ink: #ecebe6; --m-muted: #a9a79e; --m-line: #3a3833;
+    --m-accent: #9db7d9; color-scheme: dark;
+  }
+}
+.monitor[data-theme="dark"] {
+  --m-bg: #161614; --m-surface: #211f1c; --m-ink: #ecebe6; --m-muted: #a9a79e; --m-line: #3a3833;
+  --m-accent: #9db7d9; color-scheme: dark;
+}
+
+.monitor * { box-sizing: border-box; }
+.monitor h1 { font-size: clamp(1.5rem, 4vw, 2.1rem); margin: 0 0 .4rem; color: var(--m-accent); }
+.monitor .m-sub { color: var(--m-muted); margin: 0; }
+.monitor a { color: var(--m-accent); }
+
+.monitor .m-notice {
+  border-left: 4px solid var(--m-yellow); background: var(--m-surface);
+  padding: .9rem 1.1rem; border-radius: 6px; margin: 1rem 0 1.5rem; font-size: .95rem;
+}
+.monitor .m-legend { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 1rem 0 1.5rem; }
+.monitor .m-legend div { background: var(--m-surface); border: 1px solid var(--m-line); border-radius: 8px; padding: .7rem .9rem; font-size: .9rem; }
+
+.monitor .m-controls { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.monitor .m-controls input, .monitor .m-controls select {
+  font: inherit; padding: .55rem .7rem; border: 1px solid var(--m-line); border-radius: 6px;
+  background: var(--m-surface); color: var(--m-ink); flex: 1 1 200px;
+}
+.monitor .m-tally { font-size: .9rem; color: var(--m-muted); margin: .2rem 0 1rem; }
+
+.monitor .m-card {
+  background: var(--m-surface); border: 1px solid var(--m-line); border-radius: 10px;
+  margin-bottom: .9rem; overflow: hidden;
+}
+.monitor .m-card-head {
+  width: 100%; text-align: left; background: none; border: 0; color: var(--m-ink); cursor: pointer;
+  font: inherit; padding: 1rem 1.1rem; display: flex; gap: .9rem; align-items: flex-start;
+}
+.monitor .m-card-head:focus-visible { outline: 2px solid var(--m-accent); outline-offset: -2px; }
+.monitor .m-light { width: 16px; height: 16px; border-radius: 50%; flex: 0 0 16px; margin-top: .3rem; background: var(--m-grey); }
+.monitor .m-title { font-weight: bold; font-size: 1.05rem; }
+.monitor .m-meta { color: var(--m-muted); font-size: .88rem; }
+.monitor .m-body { padding: 0 1.1rem 1.2rem 2.2rem; border-top: 1px solid var(--m-line); }
+.monitor .m-body h3 { font-size: .95rem; margin: 1.1rem 0 .4rem; color: var(--m-accent); text-transform: uppercase; letter-spacing: .04em; }
+.monitor table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.monitor th, .monitor td { text-align: left; vertical-align: top; padding: .5rem .45rem; border-bottom: 1px solid var(--m-line); }
+.monitor th { color: var(--m-muted); font-weight: normal; font-size: .82rem; }
+.monitor .m-pill { display: inline-block; font-size: .75rem; padding: .1rem .5rem; border-radius: 999px; color: #fff; background: var(--m-grey); white-space: nowrap; }
+.monitor .m-empty { color: var(--m-muted); font-style: italic; }
+
+.monitor .m-green { background: var(--m-green); }
+.monitor .m-yellow { background: var(--m-yellow); }
+.monitor .m-red { background: var(--m-red); }
+.monitor .m-grey { background: var(--m-grey); }
+
+.monitor .m-details {
+  margin-top: 2rem; background: var(--m-surface); border: 1px solid var(--m-line); border-radius: 8px; padding: .8rem 1rem;
+}
+.monitor .m-details pre { overflow-x: auto; font-size: .82rem; background: var(--m-bg); padding: .8rem; border-radius: 6px; }
+.monitor .m-footer { margin-top: 1.5rem; color: var(--m-muted); font-size: .85rem; }
+
+@media (max-width: 560px) {
+  .monitor .m-body { padding-left: 1.1rem; }
+  .monitor th, .monitor td { font-size: .82rem; }
+}
