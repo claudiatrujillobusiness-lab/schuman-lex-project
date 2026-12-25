@@ -18,7 +18,7 @@ import { Nav, NavLinks } from "@/components/nav";
 
 export const metadata: Metadata = {
   title: { default: "Schuman Lex", template: "%s · Schuman Lex" },
-  description: "Parliamentary constitutional intelligence – independent prototype",
+  description: "Intelligence constitutionnelle parlementaire – prototype indépendant",
   // The public demo is for people given the link; keep it out of search engines.
   ...(isPublicDemo() ? { robots: { index: false, follow: false } } : {}),
 };
@@ -30,9 +30,9 @@ async function SessionBar() {
   const aiUse = ai ? await aiUsageToday() : null;
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span title={ai ? "AI reasoning enabled" : "AI reasoning not configured"}
+      <span title={ai ? "Raisonnement IA activé" : "Raisonnement IA non configuré"}
         className={`hidden rounded-full px-2.5 py-1 text-xs font-medium md:inline ${ai ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-900"}`}>
-        {ai ? `AI engine: Mistral · ${aiUse!.used}/${aiUse!.limit} today` : "AI engine off – rule-based mode"}
+        {ai ? `Moteur IA : Mistral · ${aiUse!.used}/${aiUse!.limit} aujourd’hui` : "Moteur IA désactivé – mode par règles"}
       </span>
     </div>
   );

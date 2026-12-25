@@ -9,14 +9,14 @@ export const maxDuration = 300;
 
 async function handle(req: Request) {
   if (isPublicDemo()) {
-    return Response.json({ error: "Sync is disabled on the public demo." }, { status: 403 });
+    return Response.json({ error: "La synchronisation est désactivée sur la démonstration publique." }, { status: 403 });
   }
   const secret = process.env.CRON_SECRET;
   const authorized = Boolean(secret) && req.headers.get("authorization") === `Bearer ${secret}`;
   if (!authorized) {
     const user = await currentUser();
     if (!(can.importTexts(user.role) && user.role === "workspace")) {
-      return Response.json({ error: "Unauthorized." }, { status: 401 });
+      return Response.json({ error: "Accès non autorisé." }, { status: 401 });
     }
   }
   const result = await runSync("u-workspace");

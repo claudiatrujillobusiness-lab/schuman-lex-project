@@ -21,7 +21,7 @@ export function proxy(request: NextRequest) {
   if (sameSecret(cookie, tokenFor(key))) return NextResponse.next();
 
   return new NextResponse(
-    `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Schuman Lex</title>
+    `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Schuman Lex</title>
 <body style="font-family:system-ui,sans-serif;background:#fbfbf9;color:#1c2533;display:grid;place-items:center;min-height:100vh;margin:0">
 <main style="max-width:28rem;padding:2rem;text-align:center"><h1 style="font-family:Georgia,serif;color:#3070B2">Schuman Lex</h1>
 <p>Cet espace de travail est privé. Ouvrez le lien qui vous a été envoyé pour continuer.</p></main></body></html>`,

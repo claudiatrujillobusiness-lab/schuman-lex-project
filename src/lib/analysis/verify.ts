@@ -46,19 +46,19 @@ export function verify(output: AnalysisOutput, pack: SourcePack): VerifiedFindin
       const base = { source_id: e.source_id, quotation: e.quotation, location: e.location };
       if (e.source_id === "PROVISION") {
         const ok = isExactExcerpt(e.quotation, pack.provision.text);
-        return { ...base, source_kind: "provision", verified: ok, note: ok ? null : "Quotation not found verbatim in the provision." };
+        return { ...base, source_kind: "provision", verified: ok, note: ok ? null : "Citation introuvable mot pour mot dans la disposition examinée." };
       }
       const r = refs.get(e.source_id);
       if (r) {
         const ok = isExactExcerpt(e.quotation, r.text);
-        return { ...base, source_kind: "constitution", verified: ok, note: ok ? null : "Quotation not found verbatim in the supplied constitutional text." };
+        return { ...base, source_kind: "constitution", verified: ok, note: ok ? null : "Citation introuvable mot pour mot dans le texte constitutionnel fourni." };
       }
       const d = decisions.get(normalizeDecisionId(e.source_id));
       if (d) {
         const ok = d.passages.some((p) => isExactExcerpt(e.quotation, p));
-        return { ...base, source_id: d.id, source_kind: "decision", verified: ok, note: ok ? null : "Quotation not found verbatim in the decision passages supplied." };
+        return { ...base, source_id: d.id, source_kind: "decision", verified: ok, note: ok ? null : "Citation introuvable mot pour mot dans les passages de décision fournis." };
       }
-      return { ...base, source_kind: "unknown", verified: false, note: "Source was not among the sources supplied." };
+      return { ...base, source_kind: "unknown", verified: false, note: "Source absente des sources fournies." };
     });
 
     const bad = checked.filter((c) => !c.verified).length;
