@@ -20,7 +20,7 @@ import { cookies } from "next/headers";
 
 export type ActionState = { error?: string; ok?: string } | null;
 
-const DENIED = { error: "This link does not give access. Open the link you were sent." };
+const DENIED = { error: "Ce lien ne donne pas accès. Ouvrez le lien qui vous a été envoyé." };
 
 async function gate(): Promise<ActionState> {
   if (isPublicDemo()) return { error: READ_ONLY_MESSAGE };
@@ -33,16 +33,16 @@ export async function importFromAN(_: ActionState, formData: FormData): Promise<
   const denied = await gate();
   if (denied) return denied;
   const user = await currentUser();
-  if (!can.importTexts(user.role)) return { error: "Importing is not available." };
+  if (!can.importTexts(user.role)) return { error: "L'import n'est pas disponible." };
   const input = String(formData.get("source") ?? "").trim();
-  if (!input) return { error: "Paste an assemblee-nationale.fr or senat.fr text URL, or a document UID." };
+  if (!input) return { error: "Collez une URL de texte assemblee-nationale.fr ou senat.fr, ou un UID de document." };
   let dossierId: number;
   let sourceId: string = SOURCE_OF_CHAMBER.AN;
   try {
     const fetched = (await fetchBillText(input)) as { text: AnText; sourceId: string };
     sourceId = fetched.sourceId;
     const text = fetched.text;
-    if (!text.articles.length) return { error: "The text was fetched but no articles could be identified." };
+    if (!text.articles.length) return { error: "Le texte a été récupéré mais aucun article n'a pu être identifié." };
     const r = await storeText(text, { sourceId, actorId: user.id });
     await logIngestion(sourceId, "succeeded", text.articles.length, `${text.uid}${r.created ? "" : " (unchanged)"}`);
     dossierId = r.dossierId;
@@ -72,7 +72,7 @@ export async function checkForUpdates(formData: FormData) {
   const official = await conn.get<{ checksum: string }>("SELECT checksum FROM document_versions WHERE document_id = ? AND is_demo = 0 ORDER BY version_number DESC LIMIT 1", docId);
   const changed = official?.checksum !== text.checksum;
   if (changed) {
-    const r = await storeText(text, { sourceId: doc.source_id, actorId: user.id, versionLabel: `${text.stage ?? "Official text"} (updated)` });
+    const r = await storeText(text, { sourceId: doc.source_id, actorId: user.id, versionLabel: `${text.stage ?? "Texte officiel"} (mis à jour)` });
     const versionId = r.versionId;
     after(() => screenVersion(versionId, user.id).catch(() => undefined));
   }
@@ -89,26 +89,26 @@ export async function pasteText(_: ActionState, formData: FormData): Promise<Act
   const title = String(formData.get("title") ?? "").trim();
   const documentId = Number(formData.get("documentId") || 0);
   const label = String(formData.get("label") ?? "").trim();
-  if (body.length < 30) return { error: "Paste the full text, including headings such as « Article 1er »." };
+  if (body.length < 30) return { error: "Collez le texte intégral, avec les intitulés tels que « Article 1er »." };
   const articles = splitArticles(body);
-  if (!articles.length) return { error: "No articles found. Each article must start on its own line with « Article 1er », « Article 2 », « Article unique »…" };
+  if (!articles.length) return { error: "Aucun article trouvé. Chaque article doit commencer sur sa propre ligne par « Article 1er », « Article 2 », « Article unique »…" };
   let base: { uid: string; title: string; document_type: string; dossier_ref: string | null } | undefined;
   const conn = await db();
   if (documentId) {
     base = await conn.get<{ uid: string; title: string; document_type: string; dossier_ref: string | null }>(
       `SELECT d.uid, d.title, d.document_type, ld.dossier_ref FROM legal_documents d JOIN legislative_dossiers ld ON ld.id = d.dossier_id WHERE d.id = ?`, documentId);
-    if (!base) return { error: "Document not found." };
+    if (!base) return { error: "Document introuvable." };
   } else if (!title) {
-    return { error: "Give the text a title." };
+    return { error: "Donnez un titre au texte." };
   }
   const checksum = sha256(body);
   const text: AnText = {
     uid: base?.uid ?? `LOCAL-${checksum.slice(0, 10).toUpperCase()}`,
-    document_type: base?.document_type ?? "Working text (pasted)",
+    document_type: base?.document_type ?? "Texte de travail (collé)",
     title: base?.title ?? title, short_title: base ? undefined : title, dossier_ref: base?.dossier_ref ?? null,
     date_depot: new Date().toISOString().slice(0, 10), checksum, memorandum: memorandumOf(`\n${body}`), articles, full_text: body,
   };
-  const r = await storeText(text, { sourceId: "demo", actorId: user.id, versionLabel: label || (base ? "Pasted version" : "Pasted working text") });
+  const r = await storeText(text, { sourceId: "demo", actorId: user.id, versionLabel: label || (base ? "Version collée" : "Texte de travail collé") });
   const versionId = r.versionId;
   after(() => screenVersion(versionId, user.id).catch(() => undefined));
   revalidatePath("/", "layout");
@@ -119,7 +119,7 @@ export async function analyse(_: ActionState, formData: FormData): Promise<Actio
   const denied = await gate();
   if (denied) return denied;
   const user = await currentUser();
-  if (!can.analyse(user.role)) return { error: "Analysing is not available." };
+  if (!can.analyse(user.role)) return { error: "L'analyse n'est pas disponible." };
   const provisionId = Number(formData.get("provisionId"));
   const language = formData.get("language") === "en" ? "en" : "fr";
   let id: number | null;
@@ -128,7 +128,7 @@ export async function analyse(_: ActionState, formData: FormData): Promise<Actio
   } catch (e) {
     return { error: e instanceof Error ? e.message : String(e) };
   }
-  if (id === null) return { error: "The analysis could not be run." };
+  if (id === null) return { error: "L'analyse n'a pas pu être lancée." };
   revalidatePath("/", "layout");
   redirect(`/provisions/${provisionId}?analysis=${id}`);
 }
@@ -138,7 +138,7 @@ export async function continueScreening(_: ActionState, formData: FormData): Pro
   const denied = await gate();
   if (denied) return denied;
   const user = await currentUser();
-  if (!can.analyse(user.role)) return { error: "Analysing is not available." };
+  if (!can.analyse(user.role)) return { error: "L'analyse n'est pas disponible." };
   const versionId = Number(formData.get("versionId"));
   const dossierId = Number(formData.get("dossierId"));
   let r: ScreenResult;
@@ -149,14 +149,14 @@ export async function continueScreening(_: ActionState, formData: FormData): Pro
   }
   revalidatePath(`/dossiers/${dossierId}`);
   const done = r.analysedBefore + r.analysedNow;
-  const why = r.stopped === "daily_limit" ? " The daily AI limit was reached; the rest will be screened on the next run."
-    : r.stopped === "out_of_scope" ? ` This text is outside the screening scope (${SCOPE_FROM} to ${SCOPE_TO}), so it is not screened.`
-    : r.stopped === "batch_complete" ? " This batch is done; press Continue screening for the next flagged articles."
-    : r.stopped === "no_ai_engine" ? " The AI engine is not configured."
-    : r.stopped === "repeated_failures" ? " The AI calls kept failing; try again later."
-    : r.flagged === 0 ? " No article was flagged by the free triage."
+  const why = r.stopped === "daily_limit" ? " La limite quotidienne d'IA a été atteinte ; le reste sera examiné au prochain passage."
+    : r.stopped === "out_of_scope" ? ` Ce texte est hors du périmètre de criblage (${SCOPE_FROM} au ${SCOPE_TO}) : il n'est pas examiné.`
+    : r.stopped === "batch_complete" ? " Ce lot est terminé ; relancez « Poursuivre le criblage » pour les articles suivants."
+    : r.stopped === "no_ai_engine" ? " Le moteur d'IA n'est pas configuré."
+    : r.stopped === "repeated_failures" ? " Les appels IA ont échoué à répétition ; réessayez plus tard."
+    : r.flagged === 0 ? " Aucun article n'a été signalé par le triage libre."
     : "";
-  return { ok: `${done} of ${r.total} articles screened (${r.analysedNow} new).${why}` };
+  return { ok: `${done} articles sur ${r.total} criblés (${r.analysedNow} nouveau(x)).${why}` };
 }
 
 /** Manual trigger of the scheduled corpus sync (refresh, new bills, continued screening). */
@@ -164,7 +164,7 @@ export async function runSyncNow(): Promise<ActionState> {
   const denied = await gate();
   if (denied) return denied;
   const user = await currentUser();
-  if (!can.importTexts(user.role)) return { error: "Sync is not available." };
+  if (!can.importTexts(user.role)) return { error: "La synchronisation n'est pas disponible." };
   let r: SyncResult;
   try {
     r = await runSync(user.id);
@@ -184,18 +184,18 @@ export async function review(_: ActionState, formData: FormData): Promise<Action
   const denied = await gate();
   if (denied) return denied;
   const user = await currentUser();
-  if (!can.review(user.role)) return { error: "Reviewing is not available." };
+  if (!can.review(user.role)) return { error: "La relecture n'est pas disponible." };
   const analysisId = Number(formData.get("analysisId"));
   const decision = String(formData.get("decision") ?? "");
   const comments = String(formData.get("comments") ?? "").trim();
   const reviewerName = String(formData.get("reviewerName") ?? "").trim().slice(0, 80);
-  if (!reviewerName) return { error: "Enter your name: it is recorded with the review." };
-  if (!REVIEW_STATUSES.has(decision)) return { error: "Choose a review outcome." };
-  if (decision !== "approved" && !comments) return { error: "Explain what needs to change or why the analysis is rejected." };
+  if (!reviewerName) return { error: "Indiquez votre nom : il est enregistré avec la relecture." };
+  if (!REVIEW_STATUSES.has(decision)) return { error: "Choisissez une décision de relecture." };
+  if (decision !== "approved" && !comments) return { error: "Expliquez ce qui doit changer ou pourquoi l'analyse est rejetée." };
   const conn = await db();
   const a = await conn.get<{ status: string; provision_id: number }>("SELECT status, provision_id FROM legal_analyses WHERE id = ?", analysisId);
-  if (!a) return { error: "Analysis not found." };
-  if (decision === "approved" && a.status === "verification_failed") return { error: "An analysis that failed citation verification cannot be validated." };
+  if (!a) return { error: "Analyse introuvable." };
+  if (decision === "approved" && a.status === "verification_failed") return { error: "Une analyse dont la vérification des citations a échoué ne peut pas être validée." };
   await conn.tx(async (t) => {
     await t.run("INSERT INTO human_reviews (analysis_id, reviewer_id, reviewer_name, review_status, comments, reviewed_at) VALUES (?,?,?,?,?,?)",
       analysisId, WORKSPACE_USER.id, reviewerName, decision, comments || null, now());
@@ -203,7 +203,7 @@ export async function review(_: ActionState, formData: FormData): Promise<Action
     await audit(t, reviewerName, `analysis.review.${decision}`, "legal_analysis", analysisId, { reviewer: reviewerName, comments: comments || undefined });
   });
   revalidatePath("/", "layout");
-  return { ok: "Review recorded." };
+  return { ok: "Relecture enregistrée." };
 }
 
 /**

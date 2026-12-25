@@ -20,12 +20,12 @@ const INSTRUMENTS: { re: string; refPrefix: string; packRe: string }[] = [
 // accepted only if the same source also appears in the pack (e.g. quoted in
 // the bill's explanatory memorandum or in a Council decision).
 const EXTERNAL: { label: string; mention: RegExp; inPack: string[] }[] = [
-  { label: "European Convention on Human Rights", mention: /\b(echr|cedh|european convention|convention europeenne)\b/, inPack: ["convention europeenne", "cedh"] },
-  { label: "European Court of Human Rights", mention: /\b(ecthr|european court of human rights|cour europeenne des droits)\b/, inPack: ["cour europeenne des droits"] },
-  { label: "EU Court of Justice", mention: /\b(cjeu|cjue|court of justice|cour de justice)\b/, inPack: ["cour de justice"] },
-  { label: "EU Charter of Fundamental Rights", mention: /\b(charter of fundamental rights|charte des droits fondamentaux)\b/, inPack: ["charte des droits fondamentaux"] },
-  { label: "GDPR", mention: /\b(gdpr|rgpd|general data protection regulation|reglement general sur la protection des donnees)\b/, inPack: ["reglement general sur la protection", "rgpd", "2016/679"] },
-  { label: "EU directive or regulation", mention: /\b(directive|regulation \(eu\)|reglement \(ue\)|ai act)\b/, inPack: ["directive", "reglement (ue)", "reglement europeen"] },
+  { label: "Convention européenne des droits de l’homme", mention: /\b(echr|cedh|european convention|convention europeenne)\b/, inPack: ["convention europeenne", "cedh"] },
+  { label: "Cour européenne des droits de l’homme", mention: /\b(ecthr|european court of human rights|cour europeenne des droits)\b/, inPack: ["cour europeenne des droits"] },
+  { label: "Cour de justice de l’UE", mention: /\b(cjeu|cjue|court of justice|cour de justice)\b/, inPack: ["cour de justice"] },
+  { label: "Charte des droits fondamentaux de l’UE", mention: /\b(charter of fundamental rights|charte des droits fondamentaux)\b/, inPack: ["charte des droits fondamentaux"] },
+  { label: "RGPD", mention: /\b(gdpr|rgpd|general data protection regulation|reglement general sur la protection des donnees)\b/, inPack: ["reglement general sur la protection", "rgpd", "2016/679"] },
+  { label: "Directive ou règlement de l’UE", mention: /\b(directive|regulation \(eu\)|reglement \(ue\)|ai act)\b/, inPack: ["directive", "reglement (ue)", "reglement europeen"] },
   { label: "Conseil d'État", mention: /\b(conseil d'etat|council of state)\b/, inPack: ["conseil d'etat"] },
   { label: "Cour de cassation", mention: /\b(cour de cassation|court of cassation)\b/, inPack: ["cour de cassation"] },
 ];
@@ -82,7 +82,7 @@ export function unresolvedCitations(text: string, pack: SourcePack): UnresolvedC
   // 5. Courts, treaties, EU law
   for (const e of EXTERNAL) {
     const hit = t.match(e.mention);
-    if (hit && !e.inPack.some((p) => corpus.includes(p))) add(hit[0], `${e.label} is not part of the sources supplied`);
+    if (hit && !e.inPack.some((p) => corpus.includes(p))) add(hit[0], `${e.label} ne fait pas partie des sources fournies`);
   }
   return out;
 }
