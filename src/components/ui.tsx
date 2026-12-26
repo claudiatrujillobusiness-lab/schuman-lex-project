@@ -49,15 +49,15 @@ export function VerificationBadge({ value, lang = "fr" }: { value: string; lang?
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-lg border border-slate-200 bg-white shadow-[0_1px_2px_rgba(48,112,178,0.06)] ${className}`}>{children}</section>;
+  return <section className={`rounded-xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(16,41,77,0.04),0_8px_24px_-16px_rgba(16,41,77,0.10)] ${className}`}>{children}</section>;
 }
 
 export function CardHeader({ title, action, subtitle }: { title: ReactNode; action?: ReactNode; subtitle?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 px-5 py-3.5">
       <div>
-        <h2 className="font-serif text-[26px] font-semibold leading-tight text-navy-900">{title}</h2>
-        {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
+        <h2 className="font-serif text-[24px] font-bold leading-tight tracking-tight text-navy-900">{title}</h2>
+        {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -69,7 +69,7 @@ export function PageHeader({ eyebrow, title, children, actions }: { eyebrow?: Re
     <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0 max-w-3xl">
         {eyebrow && <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-600">{eyebrow}</p>}
-        <h1 className="font-serif text-[30px] leading-[1.2] text-navy-900 sm:text-[34px]">{title}</h1>
+        <h1 className="font-serif text-[30px] font-bold leading-[1.2] text-navy-900 sm:text-[34px]">{title}</h1>
         {children && <div className="mt-2 text-sm text-slate-600">{children}</div>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -90,18 +90,18 @@ export function Stat({ label, value, hint, href }: { label: string; value: React
 
 export function ButtonLink({ href, children, variant = "secondary", external }: { href: string; children: ReactNode; variant?: "primary" | "secondary"; external?: boolean }) {
   const cls = variant === "primary"
-    ? "bg-navy-900 text-white hover:bg-navy-800"
-    : "border border-slate-300 bg-white text-navy-900 hover:border-navy-700/40 hover:bg-navy-50";
+    ? "bg-navy-900 text-white shadow-sm hover:bg-navy-800"
+    : "border border-slate-300 bg-white text-navy-900 shadow-sm hover:border-navy-700/40 hover:bg-navy-50";
   return (
     <Link href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}
-      className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium ${cls}`}>
+      className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${cls}`}>
       {children}
     </Link>
   );
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <div className="rounded-md border border-dashed border-slate-300 bg-slate-50/60 px-4 py-6 text-center text-sm text-slate-500">{children}</div>;
+  return <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50/60 px-4 py-6 text-center text-sm text-slate-500">{children}</div>;
 }
 
 export function Loading({ label = "Loading…" }: { label?: string }) {

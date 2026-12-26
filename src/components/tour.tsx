@@ -137,7 +137,7 @@ export function GuidedTour() {
         className="fixed bottom-4 right-4 z-50 w-[min(26rem,calc(100vw-2rem))] rounded-lg border border-gold-500/50 bg-white p-5 shadow-2xl no-print">
         <button type="button" onClick={finish} aria-label="Fermer la visite guidée"
           className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full text-lg leading-none text-slate-400 transition hover:bg-navy-50 hover:text-navy-900">×</button>
-        <h2 className="font-serif text-lg text-navy-900">Visite guidée</h2>
+        <h2 className="font-serif text-lg font-bold text-navy-900">Visite guidée</h2>
         <p lang="fr" className="mt-2 text-sm text-slate-700">Suivez une analyse réelle, étape par étape. Aucune nouvelle analyse n&apos;est lancée.</p>
                 <div className="mt-4 flex justify-end gap-2">
           <button type="button" onClick={finish} className="rounded-md border border-slate-300 px-3 py-1.5 text-sm text-navy-900 hover:bg-navy-50">Passer</button>
@@ -159,7 +159,7 @@ export function GuidedTour() {
         <button type="button" onClick={finish} aria-label="Fermer la visite guidée"
           className="flex h-6 w-6 items-center justify-center rounded-full text-base leading-none text-slate-400 transition hover:bg-navy-50 hover:text-navy-900">×</button>
       </div>
-      <h2 className="mt-2 font-serif text-lg text-navy-900">
+      <h2 className="mt-2 font-serif text-lg font-bold text-navy-900">
         {s.title}
       </h2>
       <p lang="fr" className="mt-2 text-sm text-slate-700">{s.fr}</p>
