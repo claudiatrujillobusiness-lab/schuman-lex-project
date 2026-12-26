@@ -134,7 +134,7 @@ async function ensureTricoteuses(d: Db) {
   const file = (await import("../../data/tricoteuses/steps.json")).default as TricoteusesFile;
   await d.run("INSERT OR IGNORE INTO sources (id, name, institution, jurisdiction, base_url, integration, status, notes) VALUES (?,?,?,?,?,?,?,?)",
     "tricoteuses", "Tricoteuses – Parlement API", "Tricoteuses (LegiWatch)", "FR", "https://parlement.tricoteuses.fr/docs",
-    "REST API, Etalab 2.0", "connected", "Procedural history of each bill: dossier status and legislative steps, including Conseil constitutionnel decisions recorded on a step.");
+    "REST API, Etalab 2.0", "connected", "Historique procédural de chaque texte : statut du dossier et étapes législatives, y compris les décisions du Conseil constitutionnel enregistrées à une étape.");
   for (const r of file.records) {
     await d.run(`INSERT OR REPLACE INTO tricoteuses_records (document_uid, dossier_uid, dossier_number, dossier_title, procedure, dossier_status, deposited_on, last_act_on, dossier_url, senat_signet, senat_url, steps, fetched_at)
       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
@@ -157,7 +157,7 @@ async function migrate(d: Db) {
   await d.run("INSERT OR IGNORE INTO sources (id, name, institution, jurisdiction, base_url, integration, status, notes) VALUES (?,?,?,?,?,?,?,?)",
     "senat", "Sénat – Textes législatifs", "Sénat", "FR", "https://www.senat.fr/leg/",
     "Document record from the Tricoteuses Parlement API + official HTML text", "connected",
-    "Senate projets et propositions de loi. Import by senat.fr text URL or Senate document UID.");
+    "Projets et propositions de loi du Sénat. Import par URL senat.fr ou UID de document du Sénat.");
 }
 
 export async function audit(t: Exec, actorId: string | null, action: string, entity: string | null, entityId: string | number | null, details?: unknown) {
@@ -249,7 +249,7 @@ export async function seed(d: Db) {
   q(src, "cc-bloc", "Conseil constitutionnel – Bloc de constitutionnalité", "Conseil constitutionnel", "FR", "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/", "HTML connector (scripts/ingest-corpus.mjs)", "connected", "Constitution 1958, DDHC 1789, Préambule 1946, Charte de l'environnement 2004.");
   q(src, "cc-decisions", "Conseil constitutionnel – Décisions", "Conseil constitutionnel", "FR", "https://www.conseil-constitutionnel.fr/decisions", "HTML connector (scripts/ingest-decisions.mjs)", "connected", "Prototype: curated landmark decisions. Production: CONSTIT open dataset (data.gouv.fr).");
   q(src, "legifrance", "Légifrance (PISTE API)", "DILA", "FR", "https://piste.gouv.fr", "OAuth API – requires registration", "planned", "Consolidated codes and laws. Needs PISTE credentials (store in a secret manager).");
-  q(src, "demo", "Demonstration material", "Schuman Lex", "FR", null, "Generated", "connected", "Clearly labelled illustrative versions used to demonstrate version comparison.");
+  q(src, "demo", "Demonstration material", "Schuman Lex", "FR", null, "Generated", "connected", "Versions illustratives clairement signalées, utilisées pour démontrer la comparaison de versions.");
   q(src, "eurlex", "EUR-Lex", "Publications Office of the EU", "EU", "https://eur-lex.europa.eu", "SPARQL / web services", "future", "Phase 2.");
   q(src, "ca-justice", "Justice Laws (Canada)", "Department of Justice Canada", "CA", "https://laws-lois.justice.gc.ca", "XML repository", "future", "Phase 4.");
   q(src, "au-legislation", "Federal Register of Legislation", "Australian Government", "AU", "https://www.legislation.gov.au", "REST API", "future", "Phase 4.");
@@ -299,7 +299,7 @@ export async function seed(d: Db) {
       source, at, at, "succeeded", items, message, source, at);
   job("cc-bloc", bloc.generated_at, refs, `${bloc.instruments.length} instruments`);
   job("cc-decisions", dec.generated_at, dec.decisions.length, "Landmark decisions");
-  job("an-opendata", bills.generated_at, bills.bills.length, "Seed snapshot of recently tabled texts");
+  job("an-opendata", bills.generated_at, bills.bills.length, "Instantané initial des textes récemment déposés");
   const details = JSON.stringify({ at: t0 });
   q("INSERT OR IGNORE INTO audit_logs (id, at, actor_id, action, entity, entity_id, details, prev_hash, hash) VALUES (1,?,?,?,?,?,?,?,?)",
     t0, null, "system.seeded", null, null, details, null, sha256(["", t0, "", "system.seeded", "", "", details].join("|")));

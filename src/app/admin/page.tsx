@@ -47,7 +47,7 @@ async function Admin() {
           <div><dt className="text-xs text-slate-500">Moteur de raisonnement</dt><dd>{mistralConfigured() ? "IA (Mistral)" : "Par règles (IA non configurée)"}</dd></div>
           <div><dt className="text-xs text-slate-500">Vérification</dt><dd>Contrôle déterministe des citations mot pour mot par rapport aux textes officiels enregistrés</dd></div>
           <div><dt className="text-xs text-slate-500">Classement des données</dt><dd>Textes officiels publics uniquement (prototype). Aucun document parlementaire confidentiel.</dd></div>
-          <div><dt className="text-xs text-slate-500">Authentification</dt><dd>{isPublicDemo() ? <><Badge tone="green">Démonstration publique en lecture seule</Badge> – aucun compte ; toute modification désactivée</> : <><Badge tone="blue">Secret link</Badge> – anyone with the link can use the workspace; no accounts</>}</dd></div>
+          <div><dt className="text-xs text-slate-500">Authentification</dt><dd>{isPublicDemo() ? <><Badge tone="green">Démonstration publique en lecture seule</Badge> – aucun compte ; toute modification désactivée</> : <><Badge tone="blue">Lien secret</Badge> – toute personne ayant le lien peut utiliser l’espace de travail ; sans comptes</>}</dd></div>
         </dl>
       </Card>
       {!isPublicDemo() && (

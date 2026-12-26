@@ -42,7 +42,7 @@ export async function runAnalysis(provisionId: number, actorId: string, language
     if (!slot.ok) {
       if (opts.aiOnly) return null;
       useAi = false;
-      extraLimitations.push(`The daily limit of ${slot.limit} AI analyses has been reached; this analysis uses the rule-based engine. The AI engine is available again tomorrow.`);
+      extraLimitations.push(`La limite quotidienne de ${slot.limit} analyses IA a été atteinte ; cette analyse utilise le moteur à règles. Le moteur IA sera de nouveau disponible demain.`);
     }
   }
 
@@ -61,7 +61,7 @@ export async function runAnalysis(provisionId: number, actorId: string, language
         prov.id, "mistral", MISTRAL_MODEL, "failed", Date.now() - started, msg.slice(0, 500), now());
       if (opts.aiOnly) throw new Error(msg);
       output = reasonHeuristically({ provisionText: prov.text, retrieval, language });
-      extraLimitations.push(`The AI engine failed (${msg.slice(0, 160)}); the rule-based analysis is shown instead.`);
+      extraLimitations.push(`Le moteur IA a échoué (${msg.slice(0, 160)}) ; l'analyse par règles est affichée à la place.`);
     }
   } else {
     output = reasonHeuristically({ provisionText: prov.text, retrieval, language });
@@ -70,7 +70,7 @@ export async function runAnalysis(provisionId: number, actorId: string, language
   const verified = verify(output, pack);
   extraLimitations.push(...checkAnalysisProse(output, pack));
   const excluded = verified.filter((f) => f.verification_status === "failed").length;
-  if (excluded) extraLimitations.push(`⚠ ${excluded} finding(s) failed the grounding checks and were excluded from the conclusions.`);
+  if (excluded) extraLimitations.push(`⚠ ${excluded} constat(s) ont échoué aux contrôles d'ancrage et ont été exclus des conclusions.`);
 
   const usable = verified.filter((f) => f.verification_status !== "failed");
   const overall: Classification = usable.length

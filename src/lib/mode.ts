@@ -9,4 +9,4 @@ export function isPublicDemo(): boolean {
 
 export const PUBLIC_DEMO_DB = "data/public/schuman-lex-public.db";
 
-export const READ_ONLY_MESSAGE = "This is a read-only public demo. Importing, analysing and reviewing are disabled.";
+export const READ_ONLY_MESSAGE = "Ceci est une démonstration publique en lecture seule. Importer, analyser et relire sont désactivés.";
