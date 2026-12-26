@@ -100,6 +100,7 @@ export const FR: Record<string, string> = {
   "Changes required": "Modifications demandées",
   "Rejected by reviewer": "Rejeté par le relecteur",
   "Citations verified": "Citations vérifiées",
+  "Text on EUR-Lex": "Texte sur EUR-Lex",
   "Partially verified": "Partiellement vérifié",
   "Unverified – excluded": "Non vérifié – exclu",
   "AI-generated results, published without a human approval step.": "Résultats générés par IA, publiés sans approbation humaine.",

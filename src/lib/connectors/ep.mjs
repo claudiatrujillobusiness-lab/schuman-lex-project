@@ -14,7 +14,7 @@ export function processIdOf(ref) {
 }
 
 const STAGE_LABEL = {
-  RDG1: "First reading", RDG2: "Second reading", RDG3: "Third reading", CNS: "Consultation", CNS_RDG: "Consultation",
+  RDG1: "Première lecture", RDG2: "Deuxième lecture", RDG3: "Troisième lecture", CNS: "Consultation", CNS_RDG: "Consultation",
 };
 export function stageLabel(uri) {
   if (!uri) return null;

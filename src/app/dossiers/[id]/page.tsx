@@ -12,7 +12,7 @@ import { FLAG_SCORE } from "@/lib/analysis/triage";
 import { EuProcedurePanel } from "@/components/eu-procedure-panel";
 import euData from "../../../../data/eu/comparison.json";
 
-type EuItem = { instrument: string; status: string; quote?: string; location?: string; comparison?: string };
+type EuItem = { instrument: string; status: string; quote?: string; location?: string; comparison?: string; url?: string };
 type EuBill = { label: string; in_force: EuItem[]; procedure: EuItem[]; proposal: EuItem[]; leads?: string[]; note?: string };
 const EU = euData as unknown as { reviewed: string; bills: Record<string, EuBill> };
 
@@ -44,6 +44,7 @@ function EuComparison({ uid, lang = "fr" }: { uid: string; lang?: Lang }) {
                     </blockquote>
                   )}
                   {it.comparison && <p className="mt-2 rounded bg-navy-50 px-3 py-2 text-navy-900">{it.comparison}</p>}
+                  {it.url && <p className="mt-2 text-xs"><a href={it.url} target="_blank" rel="noreferrer" className="text-navy-700 underline underline-offset-2 hover:text-navy-900">Texte intégral sur EUR-Lex ↗</a></p>}
                 </div>
               ))}
             </div>
