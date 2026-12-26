@@ -27,10 +27,10 @@ export async function EuProcedurePanel({ uid, dossierId, lang = "fr" }: { uid: s
           if (!demo && (!row || isEuProcedureStale(row.fetched_at))) {
             row = await refreshEuProcedure(p.process_id) ?? row;
           }
-          const s = row ? JSON.parse(row.summary) as { label: string | null; title_en: string | null; current_stage: string | null; last_activity: string | null; in_scope: boolean; events: unknown[] } : null;
+          const s = row ? JSON.parse(row.summary) as { label: string | null; title_en: string | null; title_fr: string | null; current_stage: string | null; last_activity: string | null; in_scope: boolean; events: unknown[] } : null;
           return (
             <li key={p.process_id} className="rounded-md border border-slate-200 px-3 py-2">
-              <p className="font-medium text-navy-900">{s ? `${s.title_en ?? s.label}` : `${t(lang, "Procedure")} ${p.process_id}`}{s?.label ? <span className="font-normal text-slate-500"> · {s.label}</span> : null}</p>
+              <p className="font-medium text-navy-900">{s ? `${s.title_fr ?? s.title_en ?? s.label}` : `${t(lang, "Procedure")} ${p.process_id}`}{s?.label ? <span className="font-normal text-slate-500"> · {s.label}</span> : null}</p>
               <p className="mt-0.5 text-xs text-slate-600">{p.why}</p>
               {s && row ? (
                 <p className="mt-1 text-xs text-slate-600">
