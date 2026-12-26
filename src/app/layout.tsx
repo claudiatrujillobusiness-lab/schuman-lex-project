@@ -13,8 +13,6 @@ import { isPublicDemo } from "@/lib/mode";
 import { GuidedTour } from "@/components/tour";
 import { SCOPE_LABEL } from "@/lib/scope-dates";
 import { BRAND_TAGLINE } from "@/lib/lang";
-import { currentLang } from "@/lib/lang-server";
-import { Nav, NavLinks } from "@/components/nav";
 
 export const metadata: Metadata = {
   title: { default: "Schuman Lex", template: "%s · Schuman Lex" },
@@ -49,10 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <span className="block font-serif text-xl tracking-wide text-white">Schuman <span className="text-gold-500">Lex</span></span>
               <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-navy-100/60">{BRAND_TAGLINE.fr}</span>
             </Link>
-            {/* The public demo is a single page (the dashboard), so it has no navigation tabs. */}
-            <Suspense fallback={<NavLinks />}>
-              <Sidebar publicDemo={isPublicDemo()} />
-            </Suspense>
+            {/* The navigation tabs were removed by design; pages stay reachable by their URLs (/search, /admin, ...). */}
           </aside>
 
             <div role="note" className="border-b border-gold-500/40 bg-gold-100 px-4 py-2 text-xs text-navy-900 sm:px-8">
@@ -82,15 +77,5 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </div>
       </body>
     </html>
-  );
-}
-
-/** Reads the visitor's language: the switch, then the navigation in that language. */
-async function Sidebar({ publicDemo }: { publicDemo: boolean }) {
-  const lang = await currentLang();
-  return (
-    <>
-      {!publicDemo && <Nav lang={lang} />}
-    </>
   );
 }
