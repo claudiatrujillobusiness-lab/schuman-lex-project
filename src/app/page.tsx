@@ -10,13 +10,6 @@ import { LawsList, SearchBox, SearchResults } from "@/components/search-results"
 import { EuCheckPanel } from "@/components/eu-check-panel";
 import { currentLang } from "@/lib/lang-server";
 
-/** Progress-bar fill colour, matching the badge palette for each traffic light. */
-const BAR_FILL: Record<string, string> = {
-  green: "bg-emerald-500",
-  yellow: "bg-amber-400",
-  red: "bg-red-500",
-  grey: "bg-slate-300",
-};
 import { billLight } from "@/lib/concepts";
 import { t, type Lang } from "@/lib/lang";
 
@@ -116,16 +109,8 @@ async function DashboardLights({ lang }: { lang: Lang }) {
                   </span>
                   <span className="shrink-0"><LightBadge light={v.light} lang={lang} detail={`${v.analysed}/${v.total} ${t(lang, "articles analysed")}`} /></span>
                 </Link>
-                <div className="mt-2 flex items-center gap-2" title={`${v.analysed}/${v.total} ${t(lang, "articles analysed")}`}>
-                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
-                    <div className={`h-full rounded-full transition-all ${BAR_FILL[v.light]}`}
-                      style={{ width: `${v.total > 0 ? Math.round((v.analysed / v.total) * 100) : 0}%` }} />
-                  </div>
-                  <span className="w-10 shrink-0 text-right text-[11px] tabular-nums text-slate-500">
-                    {v.total > 0 ? Math.round((v.analysed / v.total) * 100) : 0}%
-                  </span>
-                </div>
                 {articles.length > 0 && (
+
                   <details className="mt-2">
                   <summary className="cursor-pointer text-xs font-medium text-navy-800 hover:underline">Voir les {articles.length} article(s) analysé(s)</summary>
                   <ul className="mt-2 space-y-1.5 border-l-2 border-slate-200 pl-3 text-sm">
