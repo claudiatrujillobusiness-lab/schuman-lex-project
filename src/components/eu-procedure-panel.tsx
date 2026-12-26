@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getEuProcedure } from "@/lib/queries";
+import { isEuProcedureStale, refreshEuProcedure } from "@/lib/eu-procedure";
 import { checkEuProcedure } from "@/app/actions";
 import { isPublicDemo } from "@/lib/mode";
 import { formatDate, formatDateTime } from "@/lib/text";
@@ -7,8 +8,9 @@ import links from "../../data/eu/procedure-links.json";
 import { t, type Lang } from "@/lib/lang";
 
 // EU procedures linked to a French bill (data/eu/procedure-links.json). Shows the stored status
-// from the European Parliament API; a check is made only when asked.
-type EuLink = { process_id: string; why: string };
+// from the European Parliament API, refreshed automatically when it is older than a week (or
+// missing); a manual check stays available. The public demo shows its stored snapshot only.
+type EuLink = { process_id: string; why: string; link?: string };
 const LINKS = (links as unknown as { bills: Record<string, { procedures: EuLink[] }> }).bills;
 
 export async function EuProcedurePanel({ uid, dossierId, lang = "fr" }: { uid: string; dossierId: number; lang?: Lang }) {
@@ -21,7 +23,10 @@ export async function EuProcedurePanel({ uid, dossierId, lang = "fr" }: { uid: s
       <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{t(lang, "EU procedures to check alongside this bill")}</p>
       <ul className="space-y-3">
         {await Promise.all(procedures.map(async (p) => {
-          const row = await getEuProcedure(p.process_id);
+          let row = await getEuProcedure(p.process_id);
+          if (!demo && (!row || isEuProcedureStale(row.fetched_at))) {
+            row = await refreshEuProcedure(p.process_id) ?? row;
+          }
           const s = row ? JSON.parse(row.summary) as { label: string | null; title_en: string | null; current_stage: string | null; last_activity: string | null; in_scope: boolean; events: unknown[] } : null;
           return (
             <li key={p.process_id} className="rounded-md border border-slate-200 px-3 py-2">
@@ -31,6 +36,7 @@ export async function EuProcedurePanel({ uid, dossierId, lang = "fr" }: { uid: s
                 <p className="mt-1 text-xs text-slate-600">
                   {t(lang, "Stage")}: {s.current_stage ?? t(lang, "not stated")} · {t(lang, "Last activity")}: {s.last_activity ? formatDate(s.last_activity) : t(lang, "none")} · {s.in_scope ? t(lang, "in scope") : t(lang, "outside scope")} · {t(lang, "checked")} {formatDateTime(row.fetched_at)}{" "}
                   <Link href={`/?ref=${encodeURIComponent(p.process_id)}#eu`} className="text-navy-700 hover:underline">{t(lang, "Details")}</Link>
+                  {p.link && <>{" · "}<a href={p.link} target="_blank" rel="noreferrer" className="text-navy-700 hover:underline">{t(lang, "Text on EUR-Lex")} ↗</a></>}
                 </p>
               ) : (
                 <p className="mt-1 text-xs text-slate-500">{t(lang, "Not checked yet.")}</p>
