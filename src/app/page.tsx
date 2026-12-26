@@ -45,7 +45,7 @@ async function DashboardMain({ searchParams }: { searchParams: PageProps<"/">["s
         <DashboardLights lang={lang} />
       </Suspense>
       <section id="eu" className="mb-6 scroll-mt-20 space-y-4">
-        <h2 className="font-serif text-xl text-navy-900">{t(lang, "EU procedure check")}</h2>
+        <h2 className="font-serif text-xl font-bold text-navy-900">{t(lang, "EU procedure check")}</h2>
         <p className="text-sm text-slate-600">{t(lang, "Status of EU legislation from the European Parliament API, checked on request. Covers procedures from August 2024 to November 2026. The legal text comes from EUR-Lex.")}</p>
         <Suspense fallback={<Loading />}>
           <DashboardEu searchParams={searchParams} />
@@ -93,7 +93,7 @@ async function DashboardLights({ lang }: { lang: Lang }) {
   const shown = queue.filter((q) => q.status === "approved" || q.status === "screened");
   return (
     <section aria-label={t(lang, "Constitutional lights by bill")} className="mb-6 space-y-3">
-      <h2 className="font-serif text-xl text-navy-900">{t(lang, "Constitutional lights by bill")}</h2>
+      <h2 className="font-serif text-xl font-bold text-navy-900">{t(lang, "Constitutional lights by bill")}</h2>
       <p className="text-sm text-slate-600">{t(lang, "Each light shows the most serious result among the AI-generated analyses of the bill's articles. An unanalysed article limits the light to yellow.")}</p>
       <Card>
         <ul className="divide-y divide-slate-100">

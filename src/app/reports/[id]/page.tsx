@@ -15,7 +15,7 @@ export default function ReportPage(props: PageProps<"/reports/[id]">) {
 }
 
 const H = ({ n, children }: { n: number; children: React.ReactNode }) => (
-  <h2 className="mb-3 mt-10 border-b border-navy-900/15 pb-1 font-serif text-xl text-navy-900">{n}. {children}</h2>
+  <h2 className="mb-3 mt-10 border-b border-navy-900/15 pb-1 font-serif text-xl font-bold text-navy-900">{n}. {children}</h2>
 );
 
 async function Report({ params }: PageProps<"/reports/[id]">) {
@@ -46,7 +46,7 @@ async function Report({ params }: PageProps<"/reports/[id]">) {
 
       <header className="border-b-2 border-gold-500 pb-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-600">Schuman Lex · Note de recherche constitutionnelle</p>
-        <h1 className="mt-2 font-serif text-3xl leading-tight text-navy-900 first-letter:uppercase">{r.dossier.title}</h1>
+        <h1 className="mt-2 font-serif text-3xl font-bold leading-tight text-navy-900 first-letter:uppercase">{r.dossier.title}</h1>
         <p className="mt-2 text-sm text-slate-600">Dossier {r.dossier.dossier_ref} · généré le {formatDateTime(new Date().toISOString())} pour {user.display_name}</p>
         {drafts > 0 && <p className="mt-3 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900"><strong>Résultats générés par IA :</strong> {drafts} article(s) sur {analysed.length} analysé(s) sont publiés sans approbation humaine.</p>}
         <p className="mt-3 text-xs text-slate-500">Outil d'aide à l'examen parlementaire. Il distingue les textes et décisions cités (vérifiés mot pour mot dans les sources officielles) des interprétations produites par le moteur d'analyse. Ce n'est ni un avis juridique ni une prévision de décision du Conseil constitutionnel.</p>

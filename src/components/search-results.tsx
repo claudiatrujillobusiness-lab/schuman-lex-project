@@ -64,7 +64,7 @@ export async function SearchResults({ q, action = "/search", lang = "fr" }: { q:
   return (
     <>
       <section className="mb-8">
-        <h2 className="mb-3 font-serif text-lg text-navy-900">{t(lang, "In Schuman Lex")}</h2>
+        <h2 className="mb-3 font-serif text-lg font-bold text-navy-900">{t(lang, "In Schuman Lex")}</h2>
         {none && <p className="text-sm text-slate-600">{t(lang, "No text in Schuman Lex matches")} “{q}”.</p>}
 
         {local.demonstrations.length > 0 && (
@@ -118,7 +118,7 @@ export async function SearchResults({ q, action = "/search", lang = "fr" }: { q:
       </section>
 
       <section>
-        <h2 className="mb-1 font-serif text-lg text-navy-900">{t(lang, "Assemblée nationale bills")}</h2>
+        <h2 className="mb-1 font-serif text-lg font-bold text-navy-900">{t(lang, "Assemblée nationale bills")}</h2>
         <p className="mb-3 text-xs text-slate-500">{t(lang, "Projets et propositions de loi. Live results from the Tricoteuses Parlement API (Etalab 2.0). Not analysed until imported. To work on a Senate text, import it by its senat.fr URL or UID.")}</p>
         {live.error && <p className="text-sm text-slate-600">{t(lang, "The Tricoteuses service did not answer. Try again later.")}</p>}
         {!live.error && live.hits.length === 0 && <p className="text-sm text-slate-600">{t(lang, "No bill matches")} “{q}”.</p>}

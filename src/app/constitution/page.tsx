@@ -57,7 +57,7 @@ async function Library() {
           let lastSection: string | null = null;
           return (
             <section key={inst.instrument_id} id={`inst-${inst.instrument_id}`} className="scroll-mt-20">
-              <h2 className="font-serif text-xl text-navy-900">{inst.instrument}</h2>
+              <h2 className="font-serif text-xl font-bold text-navy-900">{inst.instrument}</h2>
               <p className="mb-3 text-xs text-slate-500">
                 {inst.version_note ? `Texte ${inst.version_note} · ` : ""}consulté le {formatDate(inst.retrieved_at)} · <a href={inst.url} target="_blank" rel="noreferrer" className="text-navy-700 hover:underline">source ↗</a>
               </p>
