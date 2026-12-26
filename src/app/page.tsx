@@ -101,7 +101,7 @@ async function DashboardLights({ lang }: { lang: Lang }) {
             const v = billLight(b.classes);
             const articles = shown.filter((q) => q.dossier_id === b.id);
             return (
-              <li key={b.id} className="px-5 py-3">
+              <li key={b.id} className="px-5 py-3 transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-slate-50/70">
                 <Link href={`/dossiers/${b.id}`} className="flex items-center justify-between gap-4 hover:underline">
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-medium text-navy-900">{b.short_title || b.title}</span>

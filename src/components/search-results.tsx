@@ -23,8 +23,8 @@ export function SearchBox({ q, action = "/search", lang = "fr" }: { q: string; a
     <form action={action} className="mb-6 flex flex-wrap gap-2">
       <label htmlFor="q" className="sr-only">{t(lang, "Search topics and laws")}</label>
       <input id="q" name="q" defaultValue={q} placeholder="e.g. réseaux sociaux, logement, mineurs…"
-        className="min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm" />
-      <button className="rounded-md bg-navy-900 px-4 py-2 text-sm font-medium text-white hover:bg-navy-800">{t(lang, "Search")}</button>
+        className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm shadow-sm transition focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-navy-700/15" />
+      <button className="rounded-lg bg-navy-900 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-navy-800">{t(lang, "Search")}</button>
     </form>
   );
 }

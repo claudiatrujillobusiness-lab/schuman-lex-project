@@ -25,7 +25,17 @@ body {
   color: #1c2533;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* Titres plus nets : un chasse légèrement resserré, comme les interfaces éditoriales modernes. */
+h1, h2, h3 { letter-spacing: -0.015em; }
+
+::selection { background: var(--color-navy-100); color: var(--color-navy-950); }
+
+:focus-visible { outline: 2px solid var(--color-navy-700); outline-offset: 2px; border-radius: 4px; }
+
+input::placeholder, textarea::placeholder { color: #94a3b8; }
 
 .legal-text {
   font-family: var(--font-serif);
