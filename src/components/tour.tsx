@@ -134,7 +134,9 @@ export function GuidedTour() {
   if (step === -1) {
     return (
       <div role="dialog" aria-label="Visite guidée"
-        className="fixed bottom-4 right-4 z-50 w-[min(26rem,calc(100vw-2rem))] rounded-lg border border-gold-500/50 bg-white p-5 shadow-2xl no-print">
+        className="relative fixed bottom-4 right-4 z-50 w-[min(26rem,calc(100vw-2rem))] rounded-lg border border-gold-500/50 bg-white p-5 shadow-2xl no-print">
+        <button type="button" onClick={finish} aria-label="Fermer la visite guidée"
+          className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full text-lg leading-none text-slate-400 transition hover:bg-navy-50 hover:text-navy-900">×</button>
         <h2 className="font-serif text-lg text-navy-900">Visite guidée</h2>
         <p lang="fr" className="mt-2 text-sm text-slate-700">Suivez une analyse réelle, étape par étape. Aucune nouvelle analyse n&apos;est lancée.</p>
                 <div className="mt-4 flex justify-end gap-2">
@@ -151,10 +153,11 @@ export function GuidedTour() {
 
   return (
     <div role="dialog" aria-modal="false" aria-label="Visite guidée"
-      className="fixed bottom-4 right-4 z-50 w-[min(26rem,calc(100vw-2rem))] rounded-lg border border-gold-500/50 bg-white p-5 shadow-2xl no-print">
+      className="relative fixed bottom-4 right-4 z-50 w-[min(26rem,calc(100vw-2rem))] rounded-lg border border-gold-500/50 bg-white p-5 shadow-2xl no-print">
       <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-gold-600">
         <span>Étape {step + 1} / {STEPS.length}</span>
-        <button type="button" onClick={finish} className="text-slate-500 hover:text-navy-900">Quitter</button>
+        <button type="button" onClick={finish} aria-label="Fermer la visite guidée"
+          className="flex h-6 w-6 items-center justify-center rounded-full text-base leading-none text-slate-400 transition hover:bg-navy-50 hover:text-navy-900">×</button>
       </div>
       <h2 className="mt-2 font-serif text-lg text-navy-900">
         {s.title}
