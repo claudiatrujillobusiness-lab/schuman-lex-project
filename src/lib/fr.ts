@@ -196,4 +196,5 @@ export const FR: Record<string, string> = {
   "Not determined": "Non tranché",
   "European connection": "Raccordement européen",
   "Constitutional screening": "Criblage constitutionnel",
+  "See all analysed texts": "Voir tous les textes analysés",
 };

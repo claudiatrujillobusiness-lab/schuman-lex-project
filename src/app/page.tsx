@@ -6,7 +6,7 @@ import { reviewQueue } from "@/lib/queries";
 import { Card, CardHeader, ClassificationBadge, Empty, LightBadge, Loading, PageHeader } from "@/components/ui";
 import { dossierLights } from "@/lib/queries";
 import { isPublicDemo } from "@/lib/mode";
-import { LawsList, SearchBox, SearchResults } from "@/components/search-results";
+import { SearchBox, SearchResults } from "@/components/search-results";
 import { EuCheckPanel } from "@/components/eu-check-panel";
 import { currentLang } from "@/lib/lang-server";
 
@@ -62,9 +62,6 @@ async function DashboardMain({ searchParams }: { searchParams: PageProps<"/">["s
           <DashboardEu searchParams={searchParams} />
         </Suspense>
       </section>
-      <Suspense fallback={<Loading />}>
-        <LawsList lang={lang} />
-      </Suspense>
     </>
   );
 }
@@ -100,7 +97,7 @@ async function DashboardLights({ lang }: { lang: Lang }) {
   const [loaded, queue] = await Promise.all([dossierLights(), reviewQueue()]);
   // The child-protection bill is shown first and the 2027 finance bill last; the rest keep their order.
   const rank = (ref: string) => (ref === "DLR5L17N53187" ? 0 : ref === "DLR5L17N54629" ? 2 : 1);
-  const bills = [...loaded].sort((a, b) => rank(a.dossier_ref) - rank(b.dossier_ref));
+  const bills = [...loaded].sort((a, b) => rank(a.dossier_ref) - rank(b.dossier_ref)).slice(0, 8);
   const shown = queue.filter((q) => q.status === "approved" || q.status === "screened");
   return (
     <section aria-label={t(lang, "Constitutional lights by bill")} className="mb-14 space-y-5">
@@ -173,6 +170,11 @@ async function DashboardLights({ lang }: { lang: Lang }) {
           </div>
         </aside>
       </div>
+      <p className="text-sm">
+        <Link href="/search#lois" className="font-medium text-navy-800 hover:underline">
+          {t(lang, "See all analysed texts")} →
+        </Link>
+      </p>
     </section>
   );
 }
