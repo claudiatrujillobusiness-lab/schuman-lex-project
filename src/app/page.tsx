@@ -42,9 +42,9 @@ async function DashboardMain({ searchParams }: { searchParams: PageProps<"/">["s
       </PageHeader>
       <DashboardSearch searchParams={searchParams} lang={lang} between={
       <>
-      <Card className="mb-6 bg-[#FFDFB4]! p-5">
+      <Card className="mb-12 bg-[#FFDFB4]! p-6">
         <p className="mb-3 text-xs font-medium uppercase tracking-wide text-slate-500">{t(lang, "Analyses you can request")}</p>
-        <ul className="space-y-2 text-sm">
+        <ul className="space-y-3.5 text-sm">
           <li><Link href="/demo" className="text-navy-700 hover:underline">{t(lang, "Demonstration: Loi n° 2026-813")}</Link> <span className="text-slate-500">{t(lang, "· a worked example with a fictitious amendment")}</span></li>
         </ul>
         {!isPublicDemo() && <p className="mt-3 text-sm"><Link href="/admin" className="text-navy-700 hover:underline">{t(lang, "Administration")}</Link></p>}
@@ -54,8 +54,9 @@ async function DashboardMain({ searchParams }: { searchParams: PageProps<"/">["s
       <Suspense fallback={<Loading />}>
         <DashboardLights lang={lang} />
       </Suspense>
-      <section id="eu" className="mb-6 scroll-mt-20 space-y-4">
-        <h2 className="font-serif text-xl font-bold text-navy-900">{t(lang, "EU procedure check")}</h2>
+      <section id="eu" className="mb-14 scroll-mt-20 space-y-4">
+        <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-600">{t(lang, "European connection")}</p>
+        <h2 className="font-serif text-2xl font-bold tracking-tight text-navy-900">{t(lang, "EU procedure check")}</h2>
         <p className="text-sm text-slate-600">{t(lang, "Status of EU legislation from the European Parliament API, checked on request. Covers procedures from August 2024 to November 2026. The legal text comes from EUR-Lex.")}</p>
         <Suspense fallback={<Loading />}>
           <DashboardEu searchParams={searchParams} />
@@ -102,40 +103,41 @@ async function DashboardLights({ lang }: { lang: Lang }) {
   const bills = [...loaded].sort((a, b) => rank(a.dossier_ref) - rank(b.dossier_ref));
   const shown = queue.filter((q) => q.status === "approved" || q.status === "screened");
   return (
-    <section aria-label={t(lang, "Constitutional lights by bill")} className="mb-6 space-y-3">
+    <section aria-label={t(lang, "Constitutional lights by bill")} className="mb-14 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
-          <h2 className="font-serif text-xl font-bold text-navy-900">{t(lang, "Constitutional lights by bill")}</h2>
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-600">{t(lang, "Constitutional screening")}</p>
+          <h2 className="font-serif text-2xl font-bold tracking-tight text-navy-900">{t(lang, "Constitutional lights by bill")}</h2>
           <p className="mt-1 max-w-xl text-sm text-slate-600">{t(lang, "Each light shows the most serious result among the AI-generated analyses of the bill's articles. An unanalysed article limits the light to yellow, and insufficient information marks the light grey.")}</p>
         </div>
         <LightLegend lang={lang} />
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         {bills.map((b) => {
           const v = billLight(b.classes);
           const articles = shown.filter((q) => q.dossier_id === b.id);
           return (
             <Card key={b.id} className="flex flex-col overflow-hidden">
               <div className={`h-1 w-full ${LIGHT_ACCENT[v.light]}`} aria-hidden />
-              <div className="flex items-start justify-between gap-3 px-5 pb-3 pt-4">
+              <div className="flex items-start justify-between gap-4 px-6 pb-4 pt-5">
                 <div className="min-w-0">
-                  <Link href={`/dossiers/${b.id}`} className="block font-serif text-[17px] font-bold leading-snug text-navy-900 hover:underline">
+                  <Link href={`/dossiers/${b.id}`} className="block font-serif text-[18px] font-bold leading-snug tracking-tight text-navy-900 hover:underline">
                     {b.short_title || b.title}
                   </Link>
-                  <p className="mt-0.5 text-xs text-slate-500">{b.dossier_ref}</p>
+                  <p className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-400">{b.dossier_ref}</p>
                 </div>
                 <span className="shrink-0 pt-0.5"><LightBadge light={v.light} lang={lang} detail={`${v.analysed}/${v.total} ${t(lang, "articles analysed")}`} /></span>
               </div>
-              <div className="flex-1 border-t border-slate-100 px-5 py-4">
+              <div className="flex-1 border-t border-slate-100/80 px-6 py-5">
                 {articles.length > 0 ? (
-                  <ul className="space-y-2 text-sm">
+                  <ul className="space-y-3.5 text-sm">
                     {articles.slice(0, 4).map((q) => {
                       const topic = articleTopic(q.analysis_summary);
                       return (
                         <li key={q.id} className="flex items-start justify-between gap-2">
                           <Link href={`/provisions/${q.provision_id}?analysis=${q.id}`} className="group min-w-0 flex-1">
                             <span className="block text-navy-800 group-hover:underline">{q.label}</span>
-                            {topic && <span className="mt-0.5 block text-xs leading-snug text-slate-500">{topic}</span>}
+                            {topic && <span className="mt-1 block text-[13px] font-normal leading-snug text-slate-500">{topic}</span>}
                           </Link>
                           <span className="shrink-0 pt-0.5"><ClassificationBadge value={q.overall_classification} lang={lang} /></span>
                         </li>
@@ -153,7 +155,7 @@ async function DashboardLights({ lang }: { lang: Lang }) {
                   <Empty>{t(lang, "No published analysis yet for this text.")}</Empty>
                 )}
               </div>
-              <div className="border-t border-slate-100 px-5 py-3">
+              <div className="border-t border-slate-100/80 px-6 py-3.5">
                 <Link href={`/dossiers/${b.id}`} className="text-xs font-medium text-navy-800 hover:underline">
                   {t(lang, "Open the full dossier")} →
                 </Link>
@@ -192,9 +194,9 @@ function LightLegend({ lang }: { lang: Lang }) {
   ];
   return (
     <Card className="w-full max-w-sm shrink-0">
-      <div className="px-4 py-3">
+      <div className="px-5 py-4">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">{t(lang, "How to read the lights")}</p>
-        <ul className="mt-2 space-y-2">
+        <ul className="mt-2.5 space-y-2.5">
           {items.map((it) => (
             <li key={it.title} className="flex items-start gap-2 text-xs leading-snug">
               <span aria-hidden className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${it.dot}`} />
