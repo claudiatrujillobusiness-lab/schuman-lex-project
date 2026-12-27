@@ -2,14 +2,14 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { Card, CardHeader, LightBadge, Loading, PageHeader } from "@/components/ui";
+import { Card, CardHeader, Loading, PageHeader } from "@/components/ui";
 import { dossierLights } from "@/lib/queries";
 import { isPublicDemo } from "@/lib/mode";
 import { SearchBox, SearchResults } from "@/components/search-results";
 import { EuCheckPanel } from "@/components/eu-check-panel";
 import { currentLang } from "@/lib/lang-server";
 
-import { billLight, type Light } from "@/lib/concepts";
+import { billLight, LIGHT_LABEL, type Light } from "@/lib/concepts";
 import { t, type Lang } from "@/lib/lang";
 
 /** Thin accent bar on top of each law box, matching its traffic light. */
@@ -110,14 +110,15 @@ async function DashboardLights({ lang }: { lang: Lang }) {
           return (
             <Card key={b.id} className="flex flex-col overflow-hidden">
               <div className={`h-1 w-full ${LIGHT_ACCENT[v.light]}`} aria-hidden />
-              <div className="flex items-start justify-between gap-4 px-6 pb-4 pt-5">
-                <div className="min-w-0">
-                  <Link href={`/dossiers/${b.id}`} className="block font-serif text-[18px] font-bold leading-snug tracking-tight text-navy-900 hover:underline">
-                    {b.short_title || b.title}
-                  </Link>
-                  <p className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-400">{b.dossier_ref}</p>
-                </div>
-                <span className="shrink-0 pt-0.5"><LightBadge light={v.light} lang={lang} detail={`${v.analysed}/${v.total} ${t(lang, "articles analysed")}`} /></span>
+              <div className="px-6 pb-4 pt-5">
+                <Link href={`/dossiers/${b.id}`} className="block font-serif text-[18px] font-bold leading-snug tracking-tight text-navy-900 hover:underline">
+                  {b.short_title || b.title}
+                </Link>
+                <p className="mt-2 text-sm font-bold text-navy-900">
+                  <span className={`mr-1.5 inline-block h-2 w-2 rounded-full align-middle ${LIGHT_ACCENT[v.light]}`} aria-hidden />
+                  {t(lang, LIGHT_LABEL[v.light])} · {v.analysed}/{v.total} {t(lang, "articles analysed")}
+                </p>
+                <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-400">{b.dossier_ref}</p>
               </div>
               <div className="flex-1 border-t border-slate-100/80 px-6 py-5">
                 <Link href={`/dossiers/${b.id}`} className="text-sm font-medium text-navy-800 hover:underline">
