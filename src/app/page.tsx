@@ -99,7 +99,7 @@ async function DashboardLights({ lang }: { lang: Lang }) {
         <div className="min-w-0 flex-1">
           <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-600">{t(lang, "Constitutional screening")}</p>
           <h2 className="font-serif text-2xl font-bold tracking-tight text-navy-900">{t(lang, "Constitutional lights by bill")}</h2>
-          <p className="mt-1 max-w-xl text-sm text-slate-600">{t(lang, "Each light shows the most serious result among the AI-generated analyses of the bill's articles. An unanalysed article limits the light to yellow, and insufficient information marks the light grey.")}</p>
+          <p className="mt-1 max-w-3xl text-sm text-slate-600">{t(lang, "Each light shows the most serious result among the AI-generated analyses of the bill's articles. An unanalysed article limits the light to yellow, and insufficient information marks the light grey.")}</p>
         </div>
       </div>
       <div className="xl:flex xl:gap-8">
