@@ -3,15 +3,18 @@ import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { reviewQueue } from "@/lib/queries";
-import { Card, CardHeader, ClassificationBadge, LightBadge, Loading, PageHeader } from "@/components/ui";
+import { Card, CardHeader, ClassificationBadge, Empty, LightBadge, Loading, PageHeader } from "@/components/ui";
 import { dossierLights } from "@/lib/queries";
 import { isPublicDemo } from "@/lib/mode";
 import { LawsList, SearchBox, SearchResults } from "@/components/search-results";
 import { EuCheckPanel } from "@/components/eu-check-panel";
 import { currentLang } from "@/lib/lang-server";
 
-import { billLight } from "@/lib/concepts";
+import { billLight, type Light } from "@/lib/concepts";
 import { t, type Lang } from "@/lib/lang";
+
+/** Thin accent bar on top of each law box, matching its traffic light. */
+const LIGHT_ACCENT: Record<Light, string> = { green: "bg-emerald-600", yellow: "bg-gold-500", red: "bg-red-600", grey: "bg-slate-300" };
 
 /** Dashboard: the search, the laws, the constitutionality overview, the EU check and the activity. */
 export default function Dashboard(props: PageProps<"/">) {
@@ -95,40 +98,52 @@ async function DashboardLights({ lang }: { lang: Lang }) {
     <section aria-label={t(lang, "Constitutional lights by bill")} className="mb-6 space-y-3">
       <h2 className="font-serif text-xl font-bold text-navy-900">{t(lang, "Constitutional lights by bill")}</h2>
       <p className="text-sm text-slate-600">{t(lang, "Each light shows the most serious result among the AI-generated analyses of the bill's articles. An unanalysed article limits the light to yellow.")}</p>
-      <Card>
-        <ul className="divide-y divide-slate-100">
-          {bills.map((b) => {
-            const v = billLight(b.classes);
-            const articles = shown.filter((q) => q.dossier_id === b.id);
-            return (
-              <li key={b.id} className="px-5 py-3 transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-slate-50/70">
-                <Link href={`/dossiers/${b.id}`} className="flex items-center justify-between gap-4 hover:underline">
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-medium text-navy-900">{b.short_title || b.title}</span>
-                    <span className="text-xs text-slate-500">{b.dossier_ref}</span>
-                  </span>
-                  <span className="shrink-0"><LightBadge light={v.light} lang={lang} detail={`${v.analysed}/${v.total} ${t(lang, "articles analysed")}`} /></span>
-                </Link>
-                {articles.length > 0 && (
-
-                  <details className="mt-2">
-                  <summary className="cursor-pointer text-xs font-medium text-navy-800 hover:underline">Voir les {articles.length} article(s) analysé(s)</summary>
-                  <ul className="mt-2 space-y-1.5 border-l-2 border-slate-200 pl-3 text-sm">
-                    {articles.slice(0, 8).map((q) => (
-                      <li key={q.id} className="flex flex-wrap items-center gap-2">
-                        <Link href={`/provisions/${q.provision_id}?analysis=${q.id}`} className="text-navy-800 hover:underline">{q.label}</Link>
-                        <ClassificationBadge value={q.overall_classification} lang={lang} />
+      <div className="grid gap-4 lg:grid-cols-2">
+        {bills.map((b) => {
+          const v = billLight(b.classes);
+          const articles = shown.filter((q) => q.dossier_id === b.id);
+          return (
+            <Card key={b.id} className="flex flex-col overflow-hidden">
+              <div className={`h-1 w-full ${LIGHT_ACCENT[v.light]}`} aria-hidden />
+              <div className="flex items-start justify-between gap-3 px-5 pb-3 pt-4">
+                <div className="min-w-0">
+                  <Link href={`/dossiers/${b.id}`} className="block font-serif text-[17px] font-bold leading-snug text-navy-900 hover:underline">
+                    {b.short_title || b.title}
+                  </Link>
+                  <p className="mt-0.5 text-xs text-slate-500">{b.dossier_ref}</p>
+                </div>
+                <span className="shrink-0 pt-0.5"><LightBadge light={v.light} lang={lang} detail={`${v.analysed}/${v.total} ${t(lang, "articles analysed")}`} /></span>
+              </div>
+              <div className="flex-1 border-t border-slate-100 px-5 py-4">
+                {articles.length > 0 ? (
+                  <ul className="space-y-2 text-sm">
+                    {articles.slice(0, 4).map((q) => (
+                      <li key={q.id} className="flex flex-wrap items-center justify-between gap-2">
+                        <Link href={`/provisions/${q.provision_id}?analysis=${q.id}`} className="min-w-0 flex-1 text-navy-800 hover:underline">{q.label}</Link>
+                        <span className="shrink-0"><ClassificationBadge value={q.overall_classification} lang={lang} /></span>
                       </li>
                     ))}
-                    {articles.length > 8 && <li className="text-xs text-slate-500">{t(lang, "and")} {articles.length - 8} {t(lang, "more")}</li>}
+                    {articles.length > 4 && (
+                      <li>
+                        <Link href={`/dossiers/${b.id}`} className="text-xs font-medium text-navy-700 hover:underline">
+                          + {articles.length - 4} {t(lang, "more")}
+                        </Link>
+                      </li>
+                    )}
                   </ul>
-                  </details>
+                ) : (
+                  <Empty>{t(lang, "No published analysis yet for this text.")}</Empty>
                 )}
-              </li>
-            );
-          })}
-        </ul>
-      </Card>
+              </div>
+              <div className="border-t border-slate-100 px-5 py-3">
+                <Link href={`/dossiers/${b.id}`} className="text-xs font-medium text-navy-800 hover:underline">
+                  {t(lang, "Open the full dossier")} →
+                </Link>
+              </div>
+            </Card>
+          );
+        })}
+      </div>
     </section>
   );
 }
