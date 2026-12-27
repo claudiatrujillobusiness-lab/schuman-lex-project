@@ -9,11 +9,10 @@ import { SearchBox, SearchResults } from "@/components/search-results";
 import { EuCheckPanel } from "@/components/eu-check-panel";
 import { currentLang } from "@/lib/lang-server";
 
-import { billLight, LIGHT_LABEL, type Light } from "@/lib/concepts";
+import { billLight, LIGHT_LABEL } from "@/lib/concepts";
+import { LIGHT_ACCENT } from "@/components/legend";
+import { FloatingLegend } from "@/components/floating-legend";
 import { t, type Lang } from "@/lib/lang";
-
-/** Thin accent bar on top of each law box, matching its traffic light. */
-const LIGHT_ACCENT: Record<Light, string> = { green: "bg-emerald-600", yellow: "bg-gold-500", red: "bg-red-600", grey: "bg-slate-300" };
 
 /** Dashboard: the search, the laws, the constitutionality overview, the EU check and the activity. */
 export default function Dashboard(props: PageProps<"/">) {
@@ -102,8 +101,7 @@ async function DashboardLights({ lang }: { lang: Lang }) {
           <p className="mt-1 max-w-3xl text-sm text-slate-600">{t(lang, "Each light shows the most serious result among the AI-generated analyses of the bill's articles. An unanalysed article limits the light to yellow, and insufficient information marks the light grey.")}</p>
         </div>
       </div>
-      <div className="xl:flex xl:gap-8">
-        <div className="min-w-0 flex-1">
+      <FloatingLegend lang={lang} />
       <div className="grid gap-6 lg:grid-cols-2">
         {bills.map((b) => {
           const v = billLight(b.classes);
@@ -129,57 +127,8 @@ async function DashboardLights({ lang }: { lang: Lang }) {
           );
         })}
       </div>
-        </div>
-        <aside className="mt-6 w-full shrink-0 xl:mt-0 xl:w-64" aria-label={t(lang, "How to read the lights")}>
-          {/* Floating legend: pinned 80px below the top bars (xl:top-20 = 80px) while the boxes scroll. */}
-          <div className="xl:sticky xl:top-20">
-            <LightLegend lang={lang} />
-          </div>
-        </aside>
-      </div>
     </section>
   );
 }
 
-/** Compact legend explaining how each bill's traffic light is computed. */
-function LightLegend({ lang }: { lang: Lang }) {
-  const items: { dot: string; title: string; text: string }[] = [
-    {
-      dot: LIGHT_ACCENT.green,
-      title: t(lang, "Green — compatible"),
-      text: t(lang, "Every analysed article is compatible with the Constitution on the evidence reviewed."),
-    },
-    {
-      dot: LIGHT_ACCENT.yellow,
-      title: t(lang, "Yellow — vigilance"),
-      text: t(lang, "At least one potential concern; or all compatible but some articles remain unanalysed."),
-    },
-    {
-      dot: LIGHT_ACCENT.red,
-      title: t(lang, "Red — alert"),
-      text: t(lang, "At least one significant constitutional concern was identified."),
-    },
-    {
-      dot: LIGHT_ACCENT.grey,
-      title: t(lang, "Grey — not determined"),
-      text: t(lang, "Insufficient information to rule on at least one analysed article, or no article analysed yet."),
-    },
-  ];
-  return (
-    <Card className="w-full">
-      <div className="px-5 py-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">{t(lang, "How to read the lights")}</p>
-        <ul className="mt-2.5 space-y-2.5">
-          {items.map((it) => (
-            <li key={it.title} className="flex items-start gap-2 text-xs leading-snug">
-              <span aria-hidden className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${it.dot}`} />
-              <span className="text-slate-600">
-                <strong className="font-semibold text-navy-900">{it.title}</strong>{" — "}{it.text}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Card>
-  );
-}
+
