@@ -181,4 +181,6 @@ export const FR: Record<string, string> = {
   "Public order and security objectives": "Objectifs d'ordre public et de sécurité",
   "No verified quotation from the provision under review.": "Aucune citation vérifiée du texte examiné.",
   "No verified quotation from the constitutional reference.": "Aucune citation vérifiée de la référence constitutionnelle.",
+  "No published analysis yet for this text.": "Pas encore d'analyse publiée pour ce texte.",
+  "Open the full dossier": "Ouvrir le dossier complet",
 };
