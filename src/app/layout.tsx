@@ -44,8 +44,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="sticky top-0 z-30 no-print">
           <aside className="no-print bg-navy-900">
             <Link href="/" className="block px-6 pb-2 pt-5">
-              <h1 className="block font-serif text-2xl font-bold tracking-wide text-white sm:text-3xl">Schuman <span className="text-gold-500">Lex</span></h1>
-              <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-navy-100/60">{BRAND_TAGLINE.fr}</span>
+              <h1 className="block font-serif text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">Schuman <span className="text-gold-500">Lex</span></h1>
+              <span className="mt-0.5 block text-[50px] font-semibold uppercase tracking-[0.18em] text-navy-100/60">{BRAND_TAGLINE.fr}</span>
             </Link>
             <h3 className="px-6 pb-4 text-[11px] leading-relaxed text-navy-100/80">
               <strong className="font-bold text-white">Prototype indépendant.</strong> Schuman Lex n&apos;est affilié, approuvé ni produit ni par l&apos;Assemblée nationale ni par le Conseil constitutionnel.
