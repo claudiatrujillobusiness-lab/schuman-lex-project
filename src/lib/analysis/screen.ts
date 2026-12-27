@@ -14,7 +14,7 @@ import { documentInScope } from "../scope";
 //     (re-import, or "Continue screening") takes the next batch.
 // It never uses the rule-based engine, so no weak analysis is stored in place of a real one.
 
-export const AI_SCREEN_BATCH = Math.max(1, Number(process.env.AI_SCREEN_BATCH ?? 10) || 10);
+export const AI_SCREEN_BATCH = Math.max(1, Number(process.env.AI_SCREEN_BATCH ?? 20) || 10);
 export const SCREEN_ALL = (process.env.AI_SCREEN_SCOPE ?? "all") !== "flagged";
 
 export type ScreenResult = {

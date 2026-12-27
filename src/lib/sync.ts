@@ -15,9 +15,9 @@ import { documentInScope } from "./scope";
 const num = (v: string | undefined, fallback: number) => (Number(v ?? fallback) || fallback);
 
 export const SYNC_ENABLED = (process.env.SYNC_ENABLED ?? "1") !== "0";
-export const SYNC_MAX_IMPORTS = Math.max(1, num(process.env.SYNC_MAX_IMPORTS, 5));
-export const SYNC_DISCOVER = Math.max(1, num(process.env.SYNC_DISCOVER, 25));
-export const SYNC_LOOKBACK_DAYS = Math.max(1, num(process.env.SYNC_LOOKBACK_DAYS, 7));
+export const SYNC_MAX_IMPORTS = Math.max(1, num(process.env.SYNC_MAX_IMPORTS, 10));
+export const SYNC_DISCOVER = Math.max(1, num(process.env.SYNC_DISCOVER, 100));
+export const SYNC_LOOKBACK_DAYS = Math.max(1, num(process.env.SYNC_LOOKBACK_DAYS, 30));
 export const SYNC_SCREEN_VERSIONS = Math.max(0, num(process.env.SYNC_SCREEN_VERSIONS, 3));
 export const SYNC_REFRESH_LIMIT = 20;
 
