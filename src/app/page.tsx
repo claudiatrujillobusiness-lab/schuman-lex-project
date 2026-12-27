@@ -10,8 +10,7 @@ import { EuCheckPanel } from "@/components/eu-check-panel";
 import { currentLang } from "@/lib/lang-server";
 
 import { billLight, LIGHT_LABEL } from "@/lib/concepts";
-import { LIGHT_ACCENT } from "@/components/legend";
-import { FloatingLegend } from "@/components/floating-legend";
+import { LIGHT_ACCENT, LightLegendItems } from "@/components/legend";
 import { t, type Lang } from "@/lib/lang";
 
 /** Dashboard: the search, the laws, the constitutionality overview, the EU check and the activity. */
@@ -98,10 +97,11 @@ async function DashboardLights({ lang }: { lang: Lang }) {
         <div className="min-w-0 flex-1">
           <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-600">{t(lang, "Constitutional screening")}</p>
           <h2 className="font-serif text-2xl font-bold tracking-tight text-navy-900">{t(lang, "Constitutional lights by bill")}</h2>
-          <p className="mt-1 w-full text-sm text-slate-600">{t(lang, "Each light shows the most serious result among the AI-generated analyses of the bill's articles. An unanalysed article limits the light to yellow, and insufficient information marks the light grey.")}</p>
+          <div className="mt-2 w-full">
+            <LightLegendItems lang={lang} />
+          </div>
         </div>
       </div>
-      <FloatingLegend lang={lang} />
       <div className="grid gap-6 lg:grid-cols-2">
         {bills.map((b) => {
           const v = billLight(b.classes);
