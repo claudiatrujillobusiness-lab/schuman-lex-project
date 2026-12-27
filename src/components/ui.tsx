@@ -49,15 +49,15 @@ export function VerificationBadge({ value, lang = "fr" }: { value: string; lang?
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(16,41,77,0.04),0_8px_24px_-16px_rgba(16,41,77,0.10)] ${className}`}>{children}</section>;
+  return <section className={`rounded-2xl border border-slate-200/60 bg-white shadow-[0_1px_2px_rgba(16,41,77,0.03),0_16px_40px_-24px_rgba(16,41,77,0.14)] ${className}`}>{children}</section>;
 }
 
 export function CardHeader({ title, action, subtitle }: { title: ReactNode; action?: ReactNode; subtitle?: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 px-5 py-3.5">
+    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100/80 px-6 py-4">
       <div>
-        <h2 className="font-serif text-[24px] font-bold leading-tight tracking-tight text-navy-900">{title}</h2>
-        {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
+        <h2 className="font-serif text-[22px] font-bold leading-snug tracking-tight text-navy-900">{title}</h2>
+        {subtitle && <p className="mt-1.5 text-[13px] leading-relaxed text-slate-500">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -69,8 +69,8 @@ export function PageHeader({ eyebrow, title, children, actions }: { eyebrow?: Re
     <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0 max-w-3xl">
         {eyebrow && <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-600">{eyebrow}</p>}
-        <h1 className="font-serif text-[30px] font-bold leading-[1.2] text-navy-900 sm:text-[34px]">{title}</h1>
-        {children && <div className="mt-2 text-sm text-slate-600">{children}</div>}
+        <h1 className="font-serif text-[32px] font-bold leading-[1.15] text-navy-900 sm:text-[38px]">{title}</h1>
+        {children && <div className="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-600">{children}</div>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </header>

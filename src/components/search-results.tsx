@@ -36,10 +36,10 @@ export async function LawsList({ lang = "fr" }: { lang?: Lang }) {
     const counts = new Map((await dossierLights()).map((b) => [b.id, billLight(b.classes)]));
     return (
       <>
-        <p className="mb-3 text-sm text-slate-600">{t(lang, "Type a topic, a law or an article keyword to search. Every law in Schuman Lex is listed below.")}</p>
-        <div id="lois" className="scroll-mt-20">
+        <p className="mb-4 max-w-2xl text-[15px] leading-relaxed text-slate-600">{t(lang, "Type a topic, a law or an article keyword to search. Every law in Schuman Lex is listed below.")}</p>
+        <div id="lois" className="mt-8 scroll-mt-20">
         <Card className="p-5">
-          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">{t(lang, "All laws")} ({all.length})</p>
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-600">{t(lang, "All laws")} ({all.length})</p>
           <ul className="space-y-2 text-sm">
             {all.map((d) => (
               <li key={d.id}>
@@ -64,12 +64,12 @@ export async function SearchResults({ q, action = "/search", lang = "fr" }: { q:
   return (
     <>
       <section className="mb-8">
-        <h2 className="mb-3 font-serif text-lg font-bold text-navy-900">{t(lang, "In Schuman Lex")}</h2>
+        <h2 className="mb-2 font-serif text-2xl font-bold tracking-tight text-navy-900">{t(lang, "In Schuman Lex")}</h2>
         {none && <p className="text-sm text-slate-600">{t(lang, "No text in Schuman Lex matches")} “{q}”.</p>}
 
         {local.demonstrations.length > 0 && (
           <Card className="mb-4 p-5">
-            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">{t(lang, "Demonstration")}</p>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-600">{t(lang, "Demonstration")}</p>
             <ul className="space-y-2 text-sm">
               {local.demonstrations.map((d) => (
                 <li key={d.href}><Link className="text-navy-700 hover:underline" href={d.href}>{d.title}</Link> <span className="text-xs text-slate-500">{t(lang, "worked example with an illustrative, fictitious amendment")}</span></li>
@@ -80,7 +80,7 @@ export async function SearchResults({ q, action = "/search", lang = "fr" }: { q:
 
         {local.dossiers.length > 0 && (
           <Card className="mb-4 p-5">
-            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">{t(lang, "Dossiers")}</p>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-600">{t(lang, "Dossiers")}</p>
             <ul className="space-y-2 text-sm">
               {local.dossiers.map((d) => (
                 <li key={d.id}><Link className="text-navy-700 hover:underline" href={`/dossiers/${d.id}`}>{d.short_title || d.title}</Link> <span className="text-xs text-slate-500">{d.dossier_ref}</span></li>
@@ -91,7 +91,7 @@ export async function SearchResults({ q, action = "/search", lang = "fr" }: { q:
 
         {local.documents.length > 0 && (
           <Card className="mb-4 p-5">
-            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">{t(lang, "Texts")}</p>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-600">{t(lang, "Texts")}</p>
             <ul className="space-y-2 text-sm">
               {local.documents.map((d) => (
                 <li key={d.id}><Link className="text-navy-700 hover:underline" href={`/dossiers/${d.dossier_id}`}>{d.title}</Link> <span className="text-xs text-slate-500">{d.document_type} · {d.uid}</span></li>
@@ -102,7 +102,7 @@ export async function SearchResults({ q, action = "/search", lang = "fr" }: { q:
 
         {local.provisions.length > 0 && (
           <Card className="mb-4 p-5">
-            <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">{t(lang, "Articles")}</p>
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-600">{t(lang, "Articles")}</p>
             <ul className="space-y-3 text-sm">
               {local.provisions.map((p) => (
                 <li key={p.id}>
@@ -118,8 +118,8 @@ export async function SearchResults({ q, action = "/search", lang = "fr" }: { q:
       </section>
 
       <section>
-        <h2 className="mb-1 font-serif text-lg font-bold text-navy-900">{t(lang, "Assemblée nationale bills")}</h2>
-        <p className="mb-3 text-xs text-slate-500">{t(lang, "Projets et propositions de loi. Live results from the Tricoteuses Parlement API (Etalab 2.0). Not analysed until imported. To work on a Senate text, import it by its senat.fr URL or UID.")}</p>
+        <h2 className="mb-2 font-serif text-2xl font-bold tracking-tight text-navy-900">{t(lang, "Assemblée nationale bills")}</h2>
+        <p className="mb-4 max-w-2xl text-[13px] leading-relaxed text-slate-500">{t(lang, "Projets et propositions de loi. Live results from the Tricoteuses Parlement API (Etalab 2.0). Not analysed until imported. To work on a Senate text, import it by its senat.fr URL or UID.")}</p>
         {live.error && <p className="text-sm text-slate-600">{t(lang, "The Tricoteuses service did not answer. Try again later.")}</p>}
         {!live.error && live.hits.length === 0 && <p className="text-sm text-slate-600">{t(lang, "No bill matches")} “{q}”.</p>}
         {live.hits.length > 0 && (

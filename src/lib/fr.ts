@@ -194,4 +194,6 @@ export const FR: Record<string, string> = {
   "Grey — not determined": "Gris — non tranché",
   "Insufficient information to rule on at least one analysed article, or no article analysed yet.": "Information insuffisante pour trancher au moins un article analysé, ou aucun article analysé pour l'instant.",
   "Not determined": "Non tranché",
+  "European connection": "Raccordement européen",
+  "Constitutional screening": "Criblage constitutionnel",
 };
