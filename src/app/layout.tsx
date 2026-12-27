@@ -57,7 +57,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 Chaque analyse est générée par IA et publiée sans approbation humaine : elle est signalée comme telle.
               </h3>
               <p className="mt-1">
-                <strong>Périmètre :</strong> les analyses ne couvrent que les textes examinés et/ou modifiés à l&apos;Assemblée nationale {SCOPE_LABEL.fr}. Les textes antérieurs à cette date ne sont pas analysés.
+                <strong>Périmètre :</strong> les analyses ne couvrent que les textes examinés et/ou modifiés à l&apos;Assemblée nationale {SCOPE_LABEL.fr}.
               </p>
             </div>
             <div className="no-print flex items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 py-2.5 backdrop-blur sm:px-8">
