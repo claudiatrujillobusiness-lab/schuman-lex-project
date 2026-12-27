@@ -106,7 +106,7 @@ async function DashboardLights({ lang }: { lang: Lang }) {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <h2 className="font-serif text-xl font-bold text-navy-900">{t(lang, "Constitutional lights by bill")}</h2>
-          <p className="mt-1 max-w-xl text-sm text-slate-600">{t(lang, "Each light shows the most serious result among the AI-generated analyses of the bill's articles. An unanalysed article limits the light to yellow.")}</p>
+          <p className="mt-1 max-w-xl text-sm text-slate-600">{t(lang, "Each light shows the most serious result among the AI-generated analyses of the bill's articles. An unanalysed article limits the light to yellow, and insufficient information marks the light grey.")}</p>
         </div>
         <LightLegend lang={lang} />
       </div>
@@ -177,7 +177,7 @@ function LightLegend({ lang }: { lang: Lang }) {
     {
       dot: LIGHT_ACCENT.yellow,
       title: t(lang, "Yellow — vigilance"),
-      text: t(lang, "At least one potential concern or insufficient information; or all compatible but some articles remain unanalysed."),
+      text: t(lang, "At least one potential concern; or all compatible but some articles remain unanalysed."),
     },
     {
       dot: LIGHT_ACCENT.red,
@@ -186,8 +186,8 @@ function LightLegend({ lang }: { lang: Lang }) {
     },
     {
       dot: LIGHT_ACCENT.grey,
-      title: t(lang, "Grey — not yet analysed"),
-      text: t(lang, "No article of this text has been analysed yet."),
+      title: t(lang, "Grey — not determined"),
+      text: t(lang, "Insufficient information to rule on at least one analysed article, or no article analysed yet."),
     },
   ];
   return (

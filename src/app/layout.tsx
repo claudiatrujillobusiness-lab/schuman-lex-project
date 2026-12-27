@@ -64,6 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <p className="text-xs text-slate-500">
                 <span className="mr-2 rounded bg-gold-100 px-1.5 py-0.5 font-semibold uppercase tracking-wide text-gold-600">Prototype</span>
                 Textes officiels publics uniquement · aide au criblage, non un avis juridique
+                <Link href="/methode" className="ml-2 font-medium text-navy-800 hover:underline">Méthode</Link>
               </p>
               <Suspense fallback={<span className="text-xs text-slate-400">…</span>}>
                 <SessionBar />

@@ -202,19 +202,21 @@ export const SEVERITY: Record<Classification, number> = {
   compatible_on_evidence: 0, insufficient_information: 1, potential_concern: 2, significant_concern: 3,
 };
 
-// Traffic-light verdict (definitions confirmed by the project owner, 23 Nov 2026).
+// Traffic-light verdict.
 // green  = no conflict found on the points checked
 // yellow = a possible conflict, or a ground not examined, that needs legal review
 // red    = a conflict the Conseil constitutionnel has ruled on, or a clear conflict with the constitutional text
+// grey   = cannot rule: the legal material supplied was insufficient (owner decision, 27 Dec 2026), or nothing analysed yet
 export type Light = "green" | "yellow" | "red" | "grey";
-export const LIGHT_OF: Record<Classification, Exclude<Light, "grey">> = {
+export const LIGHT_OF: Record<Classification, Light> = {
   compatible_on_evidence: "green",
-  insufficient_information: "yellow",
+  insufficient_information: "grey",
   potential_concern: "yellow",
   significant_concern: "red",
 };
-export const LIGHT_LABEL: Record<Light, string> = { green: "Green", yellow: "Yellow", red: "Red", grey: "Not yet analysed" };
-const LIGHT_RANK: Record<Light, number> = { grey: -1, green: 0, yellow: 1, red: 2 };
+export const LIGHT_LABEL: Record<Light, string> = { green: "Green", yellow: "Yellow", red: "Red", grey: "Not determined" };
+// Grey ranks above green: an article we cannot rule on prevents a clean green light, but it is less alarming than a potential concern.
+const LIGHT_RANK: Record<Light, number> = { green: 0, grey: 1, yellow: 2, red: 3 };
 
 /**
  * Bill-level light: the worst light among its provisions' latest analyses.
