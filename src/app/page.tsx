@@ -2,8 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { reviewQueue } from "@/lib/queries";
-import { Card, CardHeader, ClassificationBadge, Empty, LightBadge, Loading, PageHeader } from "@/components/ui";
+import { Card, CardHeader, LightBadge, Loading, PageHeader } from "@/components/ui";
 import { dossierLights } from "@/lib/queries";
 import { isPublicDemo } from "@/lib/mode";
 import { SearchBox, SearchResults } from "@/components/search-results";
@@ -15,13 +14,6 @@ import { t, type Lang } from "@/lib/lang";
 
 /** Thin accent bar on top of each law box, matching its traffic light. */
 const LIGHT_ACCENT: Record<Light, string> = { green: "bg-emerald-600", yellow: "bg-gold-500", red: "bg-red-600", grey: "bg-slate-300" };
-
-/** Short topic line for an article, taken from the first sentence of its analysis summary. */
-function articleTopic(summary: string | null | undefined): string {
-  if (!summary) return "";
-  const first = summary.split(/(?<=[.!?…])\s+(?=[A-ZÀ-Þ«"])/)[0] ?? summary;
-  return first.length > 110 ? `${first.slice(0, 107).trimEnd()}…` : first;
-}
 
 /** Dashboard: the search, the laws, the constitutionality overview, the EU check and the activity. */
 export default function Dashboard(props: PageProps<"/">) {
@@ -94,11 +86,13 @@ async function DashboardSearch({ searchParams, lang, between }: { searchParams: 
 /** Each tracked bill's traffic light, and the analyses behind it. */
 async function DashboardLights({ lang }: { lang: Lang }) {
   await connection();
-  const [loaded, queue] = await Promise.all([dossierLights(), reviewQueue()]);
+  const loaded = await dossierLights();
   // The child-protection bill is shown first and the 2027 finance bill last; the rest keep their order.
-  const rank = (ref: string) => (ref === "DLR5L17N53187" ? 0 : ref === "DLR5L17N54629" ? 2 : 1);
-  const bills = [...loaded].sort((a, b) => rank(a.dossier_ref) - rank(b.dossier_ref)).slice(0, 8);
-  const shown = queue.filter((q) => q.status === "approved" || q.status === "screened");
+  const rank = (b: { dossier_ref: string; short_title: string | null; title: string }) =>
+    b.dossier_ref === "DLR5L17N53187" ? 0
+    : b.dossier_ref === "DLR5L17N54629" || `${b.short_title ?? ""} ${b.title}`.includes("2027") ? 2
+    : 1;
+  const bills = [...loaded].sort((a, b) => rank(a) - rank(b));
   return (
     <section aria-label={t(lang, "Constitutional lights by bill")} className="mb-14 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -113,7 +107,6 @@ async function DashboardLights({ lang }: { lang: Lang }) {
       <div className="grid gap-6 lg:grid-cols-2">
         {bills.map((b) => {
           const v = billLight(b.classes);
-          const articles = shown.filter((q) => q.dossier_id === b.id);
           return (
             <Card key={b.id} className="flex flex-col overflow-hidden">
               <div className={`h-1 w-full ${LIGHT_ACCENT[v.light]}`} aria-hidden />
@@ -127,35 +120,8 @@ async function DashboardLights({ lang }: { lang: Lang }) {
                 <span className="shrink-0 pt-0.5"><LightBadge light={v.light} lang={lang} detail={`${v.analysed}/${v.total} ${t(lang, "articles analysed")}`} /></span>
               </div>
               <div className="flex-1 border-t border-slate-100/80 px-6 py-5">
-                {articles.length > 0 ? (
-                  <ul className="space-y-3.5 text-sm">
-                    {articles.slice(0, 4).map((q) => {
-                      const topic = articleTopic(q.analysis_summary);
-                      return (
-                        <li key={q.id} className="flex items-start justify-between gap-2">
-                          <Link href={`/provisions/${q.provision_id}?analysis=${q.id}`} className="group min-w-0 flex-1">
-                            <span className="block text-navy-800 group-hover:underline">{q.label}</span>
-                            {topic && <span className="mt-1 block text-[13px] font-normal leading-snug text-slate-500">{topic}</span>}
-                          </Link>
-                          <span className="shrink-0 pt-0.5"><ClassificationBadge value={q.overall_classification} lang={lang} /></span>
-                        </li>
-                      );
-                    })}
-                    {articles.length > 4 && (
-                      <li>
-                        <Link href={`/dossiers/${b.id}`} className="text-xs font-medium text-navy-700 hover:underline">
-                          + {articles.length - 4} {t(lang, "more")}
-                        </Link>
-                      </li>
-                    )}
-                  </ul>
-                ) : (
-                  <Empty>{t(lang, "No published analysis yet for this text.")}</Empty>
-                )}
-              </div>
-              <div className="border-t border-slate-100/80 px-6 py-3.5">
-                <Link href={`/dossiers/${b.id}`} className="text-xs font-medium text-navy-800 hover:underline">
-                  {t(lang, "Open the full dossier")} →
+                <Link href={`/dossiers/${b.id}`} className="text-sm font-medium text-navy-800 hover:underline">
+                  {t(lang, "See all articles")} →
                 </Link>
               </div>
             </Card>
@@ -170,11 +136,6 @@ async function DashboardLights({ lang }: { lang: Lang }) {
           </div>
         </aside>
       </div>
-      <p className="text-sm">
-        <Link href="/search#lois" className="font-medium text-navy-800 hover:underline">
-          {t(lang, "See all analysed texts")} →
-        </Link>
-      </p>
     </section>
   );
 }

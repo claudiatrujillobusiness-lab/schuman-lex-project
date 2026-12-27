@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { Card } from "@/components/ui";
-import { browseDossiers, searchTexts } from "@/lib/text-search";
-import { dossierLights } from "@/lib/queries";
-import { billLight } from "@/lib/concepts";
+import { searchTexts } from "@/lib/text-search";
 import { searchTricoteuses } from "@/lib/tricoteuses-search";
 import { formatDate } from "@/lib/text";
 import { t, type Lang } from "@/lib/lang";
@@ -27,32 +25,6 @@ export function SearchBox({ q, action = "/search", lang = "fr" }: { q: string; a
       <button className="rounded-lg bg-navy-900 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-navy-800">{t(lang, "Search")}</button>
     </form>
   );
-}
-
-export async function LawsList({ lang = "fr" }: { lang?: Lang }) {
-
-    // Empty search: every law held in Schuman Lex, the same laws as the Reports page.
-    const all = await browseDossiers();
-    const counts = new Map((await dossierLights()).map((b) => [b.id, billLight(b.classes)]));
-    return (
-      <>
-        <p className="mb-4 max-w-2xl text-[15px] leading-relaxed text-slate-600">{t(lang, "Type a topic, a law or an article keyword to search. Every law in Schuman Lex is listed below.")}</p>
-        <div id="lois" className="mt-8 scroll-mt-20">
-        <Card className="p-5">
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-600">{t(lang, "All laws")} ({all.length})</p>
-          <ul className="space-y-2 text-sm">
-            {all.map((d) => (
-              <li key={d.id}>
-                <Link className="text-navy-700 hover:underline" href={`/dossiers/${d.id}`}>{d.short_title || d.title}</Link>{" "}
-                <span className="text-xs text-slate-500">{d.dossier_ref}</span>
-                {counts.get(d.id) && <span className="ml-2 text-xs text-slate-600">· {counts.get(d.id)!.analysed}/{counts.get(d.id)!.total} articles analysés</span>}
-              </li>
-            ))}
-          </ul>
-        </Card>
-        </div>
-      </>
-    );
 }
 
 export async function SearchResults({ q, action = "/search", lang = "fr" }: { q: string; action?: string; lang?: Lang }) {
