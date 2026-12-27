@@ -43,20 +43,20 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <div>
           <div className="sticky top-0 z-30 no-print">
           <aside className="no-print bg-navy-900">
-            <Link href="/" className="block px-6 pb-4 pt-5">
+            <Link href="/" className="block px-6 pb-2 pt-5">
               <h1 className="block font-serif text-2xl font-bold tracking-wide text-white sm:text-3xl">Schuman <span className="text-gold-500">Lex</span></h1>
               <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-navy-100/60">{BRAND_TAGLINE.fr}</span>
             </Link>
+            <h3 className="px-6 pb-4 text-[11px] leading-relaxed text-navy-100/80">
+              <strong className="font-bold text-white">Prototype indépendant.</strong> Schuman Lex n&apos;est affilié, approuvé ni produit ni par l&apos;Assemblée nationale ni par le Conseil constitutionnel.
+              Il réutilise leurs données ouvertes publiques. Les analyses sont des outils d&apos;aide à l&apos;examen, et non des avis juridiques ni des prédictions de décision.
+              Chaque analyse est générée par IA et publiée sans approbation humaine : elle est signalée comme telle.
+            </h3>
             {/* The navigation tabs were removed by design; pages stay reachable by their URLs (/search, /admin, ...). */}
           </aside>
 
             <div role="note" className="border-b border-gold-500/40 bg-gold-100 px-4 py-2 text-xs text-navy-900 sm:px-8">
-              <h3>
-                <strong>Prototype indépendant.</strong> Schuman Lex n&apos;est affilié, approuvé ni produit ni par l&apos;Assemblée nationale ni par le Conseil constitutionnel.
-                Il réutilise leurs données ouvertes publiques. Les analyses sont des outils d&apos;aide à l&apos;examen, et non des avis juridiques ni des prédictions de décision.
-                Chaque analyse est générée par IA et publiée sans approbation humaine : elle est signalée comme telle.
-              </h3>
-              <p className="mt-1">
+              <p>
                 <strong>Périmètre :</strong> les analyses ne couvrent que les textes examinés et/ou modifiés à l&apos;Assemblée nationale {SCOPE_LABEL.fr}.
               </p>
             </div>
