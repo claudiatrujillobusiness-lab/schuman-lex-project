@@ -27,9 +27,18 @@ export type SyncResult = {
   refreshedNewVersions: number;
   discovered: number;
   imported: number;
+  backfilled: number;
   screensRun: number;
   analysed: number;
   errors: string[];
+};
+
+export type SyncOptions = {
+  // One-off catch-up: import specific official text URLs (AN/Sénat), outside the
+  // rolling look-back window. Bounded to 10 URLs per call; idempotent by checksum.
+  backfillUrls?: string[];
+  // Temporary discovery look-back override (days, 1-365) for a wider catch-up run.
+  lookbackDays?: number;
 };
 
 let running = false;
@@ -53,10 +62,10 @@ async function discoverNewDocuments(): Promise<DiscoveredDoc[]> {
   }
 }
 
-export async function runSync(actorId: string): Promise<SyncResult> {
+export async function runSync(actorId: string, opts: SyncOptions = {}): Promise<SyncResult> {
   const result: SyncResult = {
     stopped: "ok", refreshed: 0, refreshedNewVersions: 0, discovered: 0,
-    imported: 0, screensRun: 0, analysed: 0, errors: [],
+    imported: 0, backfilled: 0, screensRun: 0, analysed: 0, errors: [],
   };
   if (!SYNC_ENABLED) {
     result.stopped = "disabled";
@@ -69,6 +78,29 @@ export async function runSync(actorId: string): Promise<SyncResult> {
   running = true;
   const conn = await db();
   try {
+    // Phase 0: targeted backfill of specific official texts (URLs), e.g. laws older
+    // than the discovery look-back window. Same pipeline as a manual import; the
+    // AI daily budget applies exactly as to a human click.
+    const backfill = (opts.backfillUrls ?? []).map((u) => u.trim()).filter(Boolean).slice(0, 10);
+    for (const url of backfill) {
+      try {
+        const fetched = (await fetchBillText(url)) as { text: AnText; sourceId: string };
+        const stored = await storeText(fetched.text, {
+          sourceId: fetched.sourceId || "an-opendata",
+          actorId,
+        });
+        if (stored.created) {
+          result.backfilled++;
+          result.screensRun++;
+          const screen = await screenVersion(stored.versionId, actorId);
+          result.analysed += screen.analysedNow;
+          if (screen.stopped === "daily_limit" || screen.stopped === "no_ai_engine") break;
+        }
+      } catch (e) {
+        result.errors.push(`backfill ${url}: ${e instanceof Error ? e.message : String(e)}`);
+      }
+    }
+
     // Phase 1: re-fetch the followed texts; an unchanged checksum stores nothing,
     // a changed text stores a new immutable version and is screened again.
     const followed = await conn.all<{ id: number; uid: string; source_id: string | null }>(
@@ -100,7 +132,8 @@ export async function runSync(actorId: string): Promise<SyncResult> {
     // propositions de loi), within the look-back window, not yet in the corpus.
     try {
       const docs = await discoverNewDocuments();
-      const cutoff = new Date(Date.now() - SYNC_LOOKBACK_DAYS * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      const lookback = Math.min(365, Math.max(1, opts.lookbackDays ?? SYNC_LOOKBACK_DAYS));
+      const cutoff = new Date(Date.now() - lookback * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
       const recent = docs.filter((d) => d.uid && d.dateDepot && d.dateDepot.slice(0, 10) >= cutoff);
       result.discovered = recent.length;
       const known = await conn.all<{ uid: string }>(
