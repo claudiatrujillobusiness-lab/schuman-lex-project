@@ -50,15 +50,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </Link>
               <nav aria-label="Navigation principale" className="shrink-0 pt-2">
                 <Link href="/methode"
-                  className="inline-flex items-center gap-2 rounded-lg border border-gold-500/70 bg-gold-500/15 px-4 py-2.5 text-sm font-semibold text-gold-300 transition hover:bg-gold-500/30 hover:text-gold-200">
+                  className="inline-flex items-center gap-2 rounded-lg border border-gold-500/70 bg-gold-500/15 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-gold-500/30 hover:text-gold-100">
                   <span aria-hidden>📘</span> Méthode
                 </Link>
               </nav>
             </div>
-            <h3 className="px-6 pb-4 text-[11px] leading-relaxed text-navy-100/80">
-              <strong className="font-bold text-white">Prototype indépendant.</strong> Schuman Lex n&apos;est affilié, approuvé ni produit ni par l&apos;Assemblée nationale ni par le Conseil constitutionnel.
-              Il réutilise leurs données ouvertes publiques. Les analyses sont des outils d&apos;aide à l&apos;examen, et non des avis juridiques ni des prédictions de décision.
-              Chaque analyse est générée par IA et publiée sans approbation humaine : elle est signalée comme telle.
+            <h3 className="px-6 pb-4 text-[13px] leading-relaxed text-navy-100/80">
+              <strong className="font-bold text-white">Prototype indépendant.</strong> Sans affiliation avec l&apos;Assemblée nationale ni le Conseil constitutionnel ; réutilise leurs données ouvertes publiques. Analyses générées par IA sans validation humaine : des aides à l&apos;examen, ni avis juridiques ni prédictions de décision — signalées comme telles.
             </h3>
           </aside>
 
