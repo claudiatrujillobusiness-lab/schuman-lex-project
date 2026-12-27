@@ -16,6 +16,13 @@ import { t, type Lang } from "@/lib/lang";
 /** Thin accent bar on top of each law box, matching its traffic light. */
 const LIGHT_ACCENT: Record<Light, string> = { green: "bg-emerald-600", yellow: "bg-gold-500", red: "bg-red-600", grey: "bg-slate-300" };
 
+/** Short topic line for an article, taken from the first sentence of its analysis summary. */
+function articleTopic(summary: string | null | undefined): string {
+  if (!summary) return "";
+  const first = summary.split(/(?<=[.!?…])\s+(?=[A-ZÀ-Þ«"])/)[0] ?? summary;
+  return first.length > 110 ? `${first.slice(0, 107).trimEnd()}…` : first;
+}
+
 /** Dashboard: the search, the laws, the constitutionality overview, the EU check and the activity. */
 export default function Dashboard(props: PageProps<"/">) {
   return (
@@ -96,8 +103,13 @@ async function DashboardLights({ lang }: { lang: Lang }) {
   const shown = queue.filter((q) => q.status === "approved" || q.status === "screened");
   return (
     <section aria-label={t(lang, "Constitutional lights by bill")} className="mb-6 space-y-3">
-      <h2 className="font-serif text-xl font-bold text-navy-900">{t(lang, "Constitutional lights by bill")}</h2>
-      <p className="text-sm text-slate-600">{t(lang, "Each light shows the most serious result among the AI-generated analyses of the bill's articles. An unanalysed article limits the light to yellow.")}</p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0 flex-1">
+          <h2 className="font-serif text-xl font-bold text-navy-900">{t(lang, "Constitutional lights by bill")}</h2>
+          <p className="mt-1 max-w-xl text-sm text-slate-600">{t(lang, "Each light shows the most serious result among the AI-generated analyses of the bill's articles. An unanalysed article limits the light to yellow, and insufficient information marks the light grey.")}</p>
+        </div>
+        <LightLegend lang={lang} />
+      </div>
       <div className="grid gap-4 lg:grid-cols-2">
         {bills.map((b) => {
           const v = billLight(b.classes);
@@ -117,12 +129,18 @@ async function DashboardLights({ lang }: { lang: Lang }) {
               <div className="flex-1 border-t border-slate-100 px-5 py-4">
                 {articles.length > 0 ? (
                   <ul className="space-y-2 text-sm">
-                    {articles.slice(0, 4).map((q) => (
-                      <li key={q.id} className="flex flex-wrap items-center justify-between gap-2">
-                        <Link href={`/provisions/${q.provision_id}?analysis=${q.id}`} className="min-w-0 flex-1 text-navy-800 hover:underline">{q.label}</Link>
-                        <span className="shrink-0"><ClassificationBadge value={q.overall_classification} lang={lang} /></span>
-                      </li>
-                    ))}
+                    {articles.slice(0, 4).map((q) => {
+                      const topic = articleTopic(q.analysis_summary);
+                      return (
+                        <li key={q.id} className="flex items-start justify-between gap-2">
+                          <Link href={`/provisions/${q.provision_id}?analysis=${q.id}`} className="group min-w-0 flex-1">
+                            <span className="block text-navy-800 group-hover:underline">{q.label}</span>
+                            {topic && <span className="mt-0.5 block text-xs leading-snug text-slate-500">{topic}</span>}
+                          </Link>
+                          <span className="shrink-0 pt-0.5"><ClassificationBadge value={q.overall_classification} lang={lang} /></span>
+                        </li>
+                      );
+                    })}
                     {articles.length > 4 && (
                       <li>
                         <Link href={`/dossiers/${b.id}`} className="text-xs font-medium text-navy-700 hover:underline">
@@ -145,5 +163,48 @@ async function DashboardLights({ lang }: { lang: Lang }) {
         })}
       </div>
     </section>
+  );
+}
+
+/** Compact legend explaining how each bill's traffic light is computed. */
+function LightLegend({ lang }: { lang: Lang }) {
+  const items: { dot: string; title: string; text: string }[] = [
+    {
+      dot: LIGHT_ACCENT.green,
+      title: t(lang, "Green — compatible"),
+      text: t(lang, "Every analysed article is compatible with the Constitution on the evidence reviewed."),
+    },
+    {
+      dot: LIGHT_ACCENT.yellow,
+      title: t(lang, "Yellow — vigilance"),
+      text: t(lang, "At least one potential concern; or all compatible but some articles remain unanalysed."),
+    },
+    {
+      dot: LIGHT_ACCENT.red,
+      title: t(lang, "Red — alert"),
+      text: t(lang, "At least one significant constitutional concern was identified."),
+    },
+    {
+      dot: LIGHT_ACCENT.grey,
+      title: t(lang, "Grey — not determined"),
+      text: t(lang, "Insufficient information to rule on at least one analysed article, or no article analysed yet."),
+    },
+  ];
+  return (
+    <Card className="w-full max-w-sm shrink-0">
+      <div className="px-4 py-3">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">{t(lang, "How to read the lights")}</p>
+        <ul className="mt-2 space-y-2">
+          {items.map((it) => (
+            <li key={it.title} className="flex items-start gap-2 text-xs leading-snug">
+              <span aria-hidden className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${it.dot}`} />
+              <span className="text-slate-600">
+                <strong className="font-semibold text-navy-900">{it.title}</strong>{" — "}{it.text}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Card>
   );
 }
