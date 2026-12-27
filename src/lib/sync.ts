@@ -11,6 +11,11 @@ import { documentInScope } from "./scope";
 // automatic constitutional screen where it stopped (daily AI limit, batch size).
 // Reuses the same connectors and the same screen pipeline as a manual import, so
 // the AI daily budget applies to the sync exactly as to a human click.
+//
+// STRICTLY ADDITIVE GUARANTEE: the sync never deletes or rewrites anything.
+// Existing dossiers, documents, versions and analyses are kept untouched —
+// storeText reuses them by dossier_ref/uid, skips texts whose checksum is
+// unchanged, and only adds a new immutable version when a text actually changed.
 
 const num = (v: string | undefined, fallback: number) => (Number(v ?? fallback) || fallback);
 
