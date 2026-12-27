@@ -145,8 +145,8 @@ export async function getAnalysis(id: number) {
 }
 
 export async function reviewQueue() {
-  return (await db()).all<{ id: number; status: string; overall_classification: string; created_at: string; engine: string; provision_id: number; label: string; doc_title: string; dossier_id: number; number: string | null; version_number: number; findings: number }>(
-    `SELECT a.id, a.status, a.overall_classification, a.created_at, a.engine, p.id AS provision_id, p.label, d.title AS doc_title, d.dossier_id, d.number, v.version_number,
+  return (await db()).all<{ id: number; status: string; overall_classification: string; created_at: string; engine: string; provision_id: number; label: string; doc_title: string; dossier_id: number; number: string | null; version_number: number; findings: number; analysis_summary: string | null }>(
+    `SELECT a.id, a.status, a.overall_classification, a.created_at, a.engine, p.id AS provision_id, p.label, d.title AS doc_title, d.dossier_id, d.number, v.version_number, a.summary AS analysis_summary,
       (SELECT COUNT(*) FROM analysis_findings f WHERE f.analysis_id = a.id) AS findings
     FROM legal_analyses a JOIN legal_provisions p ON p.id = a.provision_id JOIN document_versions v ON v.id = p.version_id JOIN legal_documents d ON d.id = v.document_id
     ORDER BY CASE a.status WHEN 'screened' THEN 0 WHEN 'verification_failed' THEN 1 WHEN 'changes_required' THEN 2 ELSE 3 END, a.id DESC`);

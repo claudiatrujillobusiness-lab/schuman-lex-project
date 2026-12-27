@@ -16,6 +16,13 @@ import { t, type Lang } from "@/lib/lang";
 /** Thin accent bar on top of each law box, matching its traffic light. */
 const LIGHT_ACCENT: Record<Light, string> = { green: "bg-emerald-600", yellow: "bg-gold-500", red: "bg-red-600", grey: "bg-slate-300" };
 
+/** Short topic line for an article, taken from the first sentence of its analysis summary. */
+function articleTopic(summary: string | null | undefined): string {
+  if (!summary) return "";
+  const first = summary.split(/(?<=[.!?…])\s+(?=[A-ZÀ-Þ«"])/)[0] ?? summary;
+  return first.length > 110 ? `${first.slice(0, 107).trimEnd()}…` : first;
+}
+
 /** Dashboard: the search, the laws, the constitutionality overview, the EU check and the activity. */
 export default function Dashboard(props: PageProps<"/">) {
   return (
@@ -117,12 +124,18 @@ async function DashboardLights({ lang }: { lang: Lang }) {
               <div className="flex-1 border-t border-slate-100 px-5 py-4">
                 {articles.length > 0 ? (
                   <ul className="space-y-2 text-sm">
-                    {articles.slice(0, 4).map((q) => (
-                      <li key={q.id} className="flex flex-wrap items-center justify-between gap-2">
-                        <Link href={`/provisions/${q.provision_id}?analysis=${q.id}`} className="min-w-0 flex-1 text-navy-800 hover:underline">{q.label}</Link>
-                        <span className="shrink-0"><ClassificationBadge value={q.overall_classification} lang={lang} /></span>
-                      </li>
-                    ))}
+                    {articles.slice(0, 4).map((q) => {
+                      const topic = articleTopic(q.analysis_summary);
+                      return (
+                        <li key={q.id} className="flex items-start justify-between gap-2">
+                          <Link href={`/provisions/${q.provision_id}?analysis=${q.id}`} className="group min-w-0 flex-1">
+                            <span className="block text-navy-800 group-hover:underline">{q.label}</span>
+                            {topic && <span className="mt-0.5 block text-xs leading-snug text-slate-500">{topic}</span>}
+                          </Link>
+                          <span className="shrink-0 pt-0.5"><ClassificationBadge value={q.overall_classification} lang={lang} /></span>
+                        </li>
+                      );
+                    })}
                     {articles.length > 4 && (
                       <li>
                         <Link href={`/dossiers/${b.id}`} className="text-xs font-medium text-navy-700 hover:underline">
