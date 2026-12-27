@@ -67,10 +67,10 @@ export function CardHeader({ title, action, subtitle }: { title: ReactNode; acti
 export function PageHeader({ eyebrow, title, children, actions }: { eyebrow?: ReactNode; title: ReactNode; children?: ReactNode; actions?: ReactNode }) {
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <div className="min-w-0 max-w-3xl">
+      <div className="w-full min-w-0">
         {eyebrow && <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-600">{eyebrow}</p>}
         <h1 className="font-serif text-[32px] font-bold leading-[1.15] text-navy-900 sm:text-[38px]">{title}</h1>
-        {children && <div className="mt-3 max-w-3xl text-[15px] leading-relaxed text-slate-600">{children}</div>}
+        {children && <div className="mt-3 w-full text-[15px] leading-relaxed text-slate-600">{children}</div>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </header>

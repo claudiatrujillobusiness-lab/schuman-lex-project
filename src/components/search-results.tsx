@@ -91,7 +91,7 @@ export async function SearchResults({ q, action = "/search", lang = "fr" }: { q:
 
       <section>
         <h2 className="mb-2 font-serif text-2xl font-bold tracking-tight text-navy-900">{t(lang, "Assemblée nationale bills")}</h2>
-        <p className="mb-4 max-w-3xl text-[13px] leading-relaxed text-slate-500">{t(lang, "Projets et propositions de loi. Live results from the Tricoteuses Parlement API (Etalab 2.0). Not analysed until imported. To work on a Senate text, import it by its senat.fr URL or UID.")}</p>
+        <p className="mb-4 w-full text-[13px] leading-relaxed text-slate-500">{t(lang, "Projets et propositions de loi. Live results from the Tricoteuses Parlement API (Etalab 2.0). Not analysed until imported. To work on a Senate text, import it by its senat.fr URL or UID.")}</p>
         {live.error && <p className="text-sm text-slate-600">{t(lang, "The Tricoteuses service did not answer. Try again later.")}</p>}
         {!live.error && live.hits.length === 0 && <p className="text-sm text-slate-600">{t(lang, "No bill matches")} “{q}”.</p>}
         {live.hits.length > 0 && (

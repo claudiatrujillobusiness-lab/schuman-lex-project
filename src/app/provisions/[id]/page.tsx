@@ -115,7 +115,7 @@ function AnalysisView({ detail, canReview }: { detail: NonNullable<Awaited<Retur
             <ClassificationBadge value={a.overall_classification} />
             <StatusBadge value={a.status} />
           </div>
-          <div className="reading-body mt-3 max-w-[740px] text-slate-800">{sentenceParagraphs(a.summary).map((para, i) => <p key={i}>{para}</p>)}</div>
+          <div className="reading-body mt-3 w-full text-slate-800">{sentenceParagraphs(a.summary).map((para, i) => <p key={i}>{para}</p>)}</div>
           {a.limitations.filter((l) => l.startsWith("⚠")).map((w) => (
             <p key={w} role="alert" className="mt-2 rounded-md bg-red-50 px-3 py-2 text-sm text-red-800">{w}</p>
           ))}
@@ -232,7 +232,7 @@ function FindingCard({ f, index, compact }: { f: FindingRow; index: number; comp
         <div className="flex flex-wrap gap-1.5"><ClassificationBadge value={f.classification} /><RelationshipBadge value={f.relationship} /><VerificationBadge value={f.verification_status} /></div>
       </div>
       <div className="space-y-4 px-5 py-4 text-sm">
-        <div className="reading-body max-w-[740px] text-slate-800">{sentenceParagraphs(f.reasoning).map((para, i) => <p key={i}>{para}</p>)}</div>
+        <div className="reading-body w-full text-slate-800">{sentenceParagraphs(f.reasoning).map((para, i) => <p key={i}>{para}</p>)}</div>
         {!compact && (
           <>
             <div className="grid gap-4 md:grid-cols-2">
