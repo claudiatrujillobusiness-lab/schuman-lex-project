@@ -25,7 +25,7 @@ export function FloatingLegend({ lang }: { lang: Lang }) {
   if (!ready || closed) return null;
   return (
     <div role="note" aria-label={t(lang, "How to read the lights")}
-      className="fixed bottom-4 left-4 z-40 w-[min(22rem,calc(100vw-2rem))] rounded-lg border border-gold-500/50 bg-white p-5 shadow-2xl no-print">
+      className="fixed right-4 top-20 z-40 w-[min(22rem,calc(100vw-2rem))] rounded-lg border border-gold-500/50 bg-white p-5 shadow-2xl no-print">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">{t(lang, "How to read the lights")}</p>
         <button type="button" onClick={close} aria-label="Fermer la légende"
