@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { Loading, PageHeader, Card, CardHeader } from "@/components/ui";
-import { LawsList, SearchBox, SearchResults } from "@/components/search-results";
+import { SearchBox, SearchResults } from "@/components/search-results";
 import { ImportForm, PasteForm } from "@/components/forms";
 import { currentLang } from "@/lib/lang-server";
 import { t } from "@/lib/lang";
@@ -30,7 +30,6 @@ async function Results({ searchParams }: PageProps<"/search">) {
       <SearchBox q={q} lang={lang} />
       <ImportSection lang={lang} />
       <SearchResults q={q} lang={lang} />
-      {!q && <LawsList lang={lang} />}
     </>
   );
 }

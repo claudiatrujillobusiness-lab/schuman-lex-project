@@ -183,6 +183,7 @@ export const FR: Record<string, string> = {
   "No verified quotation from the constitutional reference.": "Aucune citation vérifiée de la référence constitutionnelle.",
   "No published analysis yet for this text.": "Pas encore d'analyse publiée pour ce texte.",
   "Open the full dossier": "Ouvrir le dossier complet",
+  "See all articles": "Voir tous les articles",
   "How to read the lights": "Comment lire les feux",
   "Each light shows the most serious result among the AI-generated analyses of the bill's articles. An unanalysed article limits the light to yellow, and insufficient information marks the light grey.": "Chaque feu reflète le résultat le plus sérieux parmi les analyses IA des articles du texte. Un article non analysé limite le feu au jaune, et une information insuffisante marque le feu en gris.",
   "Green — compatible": "Vert — conforme",
@@ -196,5 +197,4 @@ export const FR: Record<string, string> = {
   "Not determined": "Non tranché",
   "European connection": "Raccordement européen",
   "Constitutional screening": "Criblage constitutionnel",
-  "See all analysed texts": "Voir tous les textes analysés",
 };
