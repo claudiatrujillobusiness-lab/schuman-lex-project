@@ -185,7 +185,6 @@ export const FR: Record<string, string> = {
   "Open the full dossier": "Ouvrir le dossier complet",
   "See all articles": "Voir tous les articles",
   "How to read the lights": "Comment lire les feux",
-  "Each light shows the most serious result among the AI-generated analyses of the bill's articles. An unanalysed article limits the light to yellow, and insufficient information marks the light grey.": "Chaque feu reflète le résultat le plus sérieux parmi les analyses IA des articles du texte. Un article non analysé limite le feu au jaune, et une information insuffisante marque le feu en gris.",
   "Green — compatible": "Vert — conforme",
   "Every analysed article is compatible with the Constitution on the evidence reviewed.": "Tous les articles analysés sont compatibles avec la Constitution au vu des éléments examinés.",
   "Yellow — vigilance": "Jaune — vigilance",
