@@ -43,16 +43,23 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <div>
           <div className="sticky top-0 z-30 no-print">
           <aside className="no-print bg-navy-900">
-            <Link href="/" className="block px-6 pb-2 pt-5">
-              <h1 className="block font-serif text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">Schuman <span className="text-gold-500">Lex</span></h1>
-              <span className="mt-0.5 block text-[50px] font-semibold uppercase tracking-[0.18em] text-navy-100/60">{BRAND_TAGLINE.fr}</span>
-            </Link>
+            <div className="flex items-start justify-between gap-6 px-6 pt-5">
+              <Link href="/" className="block pb-2">
+                <h1 className="block font-serif text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">Schuman <span className="text-gold-500">Lex</span></h1>
+                <span className="mt-0.5 block text-[20px] font-semibold uppercase tracking-[0.18em] text-navy-100/60">{BRAND_TAGLINE.fr}</span>
+              </Link>
+              <nav aria-label="Navigation principale" className="shrink-0 pt-2">
+                <Link href="/methode"
+                  className="inline-flex items-center gap-2 rounded-lg border border-gold-500/70 bg-gold-500/15 px-4 py-2.5 text-sm font-semibold text-gold-300 transition hover:bg-gold-500/30 hover:text-gold-200">
+                  <span aria-hidden>📘</span> Méthode
+                </Link>
+              </nav>
+            </div>
             <h3 className="px-6 pb-4 text-[11px] leading-relaxed text-navy-100/80">
               <strong className="font-bold text-white">Prototype indépendant.</strong> Schuman Lex n&apos;est affilié, approuvé ni produit ni par l&apos;Assemblée nationale ni par le Conseil constitutionnel.
               Il réutilise leurs données ouvertes publiques. Les analyses sont des outils d&apos;aide à l&apos;examen, et non des avis juridiques ni des prédictions de décision.
               Chaque analyse est générée par IA et publiée sans approbation humaine : elle est signalée comme telle.
             </h3>
-            {/* The navigation tabs were removed by design; pages stay reachable by their URLs (/search, /admin, ...). */}
           </aside>
 
             <div role="note" className="border-b border-gold-500/40 bg-gold-100 px-4 py-2 text-xs text-navy-900 sm:px-8">
@@ -64,7 +71,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <p className="text-xs text-slate-500">
                 <span className="mr-2 rounded bg-gold-100 px-1.5 py-0.5 font-semibold uppercase tracking-wide text-gold-600">Prototype</span>
                 Textes officiels publics uniquement · aide au criblage, non un avis juridique
-                <Link href="/methode" className="ml-2 font-medium text-navy-800 hover:underline">Méthode</Link>
               </p>
               <Suspense fallback={<span className="text-xs text-slate-400">…</span>}>
                 <SessionBar />
