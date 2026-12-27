@@ -103,8 +103,13 @@ async function DashboardLights({ lang }: { lang: Lang }) {
   const shown = queue.filter((q) => q.status === "approved" || q.status === "screened");
   return (
     <section aria-label={t(lang, "Constitutional lights by bill")} className="mb-6 space-y-3">
-      <h2 className="font-serif text-xl font-bold text-navy-900">{t(lang, "Constitutional lights by bill")}</h2>
-      <p className="text-sm text-slate-600">{t(lang, "Each light shows the most serious result among the AI-generated analyses of the bill's articles. An unanalysed article limits the light to yellow.")}</p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0 flex-1">
+          <h2 className="font-serif text-xl font-bold text-navy-900">{t(lang, "Constitutional lights by bill")}</h2>
+          <p className="mt-1 max-w-xl text-sm text-slate-600">{t(lang, "Each light shows the most serious result among the AI-generated analyses of the bill's articles. An unanalysed article limits the light to yellow.")}</p>
+        </div>
+        <LightLegend lang={lang} />
+      </div>
       <div className="grid gap-4 lg:grid-cols-2">
         {bills.map((b) => {
           const v = billLight(b.classes);
@@ -158,5 +163,48 @@ async function DashboardLights({ lang }: { lang: Lang }) {
         })}
       </div>
     </section>
+  );
+}
+
+/** Compact legend explaining how each bill's traffic light is computed. */
+function LightLegend({ lang }: { lang: Lang }) {
+  const items: { dot: string; title: string; text: string }[] = [
+    {
+      dot: LIGHT_ACCENT.green,
+      title: t(lang, "Green — compatible"),
+      text: t(lang, "Every analysed article is compatible with the Constitution on the evidence reviewed."),
+    },
+    {
+      dot: LIGHT_ACCENT.yellow,
+      title: t(lang, "Yellow — vigilance"),
+      text: t(lang, "At least one potential concern or insufficient information; or all compatible but some articles remain unanalysed."),
+    },
+    {
+      dot: LIGHT_ACCENT.red,
+      title: t(lang, "Red — alert"),
+      text: t(lang, "At least one significant constitutional concern was identified."),
+    },
+    {
+      dot: LIGHT_ACCENT.grey,
+      title: t(lang, "Grey — not yet analysed"),
+      text: t(lang, "No article of this text has been analysed yet."),
+    },
+  ];
+  return (
+    <Card className="w-full max-w-sm shrink-0">
+      <div className="px-4 py-3">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">{t(lang, "How to read the lights")}</p>
+        <ul className="mt-2 space-y-2">
+          {items.map((it) => (
+            <li key={it.title} className="flex items-start gap-2 text-xs leading-snug">
+              <span aria-hidden className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${it.dot}`} />
+              <span className="text-slate-600">
+                <strong className="font-semibold text-navy-900">{it.title}</strong>{" — "}{it.text}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Card>
   );
 }

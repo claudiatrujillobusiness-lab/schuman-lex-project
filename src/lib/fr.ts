@@ -183,4 +183,13 @@ export const FR: Record<string, string> = {
   "No verified quotation from the constitutional reference.": "Aucune citation vérifiée de la référence constitutionnelle.",
   "No published analysis yet for this text.": "Pas encore d'analyse publiée pour ce texte.",
   "Open the full dossier": "Ouvrir le dossier complet",
+  "How to read the lights": "Comment lire les feux",
+  "Green — compatible": "Vert — conforme",
+  "Every analysed article is compatible with the Constitution on the evidence reviewed.": "Tous les articles analysés sont compatibles avec la Constitution au vu des éléments examinés.",
+  "Yellow — vigilance": "Jaune — vigilance",
+  "At least one potential concern or insufficient information; or all compatible but some articles remain unanalysed.": "Au moins une préoccupation potentielle ou une information insuffisante ; ou tout est conforme mais des articles restent non analysés.",
+  "Red — alert": "Rouge — alerte",
+  "At least one significant constitutional concern was identified.": "Au moins une préoccupation constitutionnelle sérieuse a été identifiée.",
+  "Grey — not yet analysed": "Gris — pas encore analysé",
+  "No article of this text has been analysed yet.": "Aucun article de ce texte n'a encore été analysé.",
 };
