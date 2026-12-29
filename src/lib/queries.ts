@@ -188,6 +188,17 @@ export async function getDecision(id: string) {
 }
 
 /** The stored EU procedure status (see the EU procedure check), if it has been checked. */
+export type EuAnalysisRow = {
+  id: number; celex: string; instrument_title: string; relation: string; classification: string;
+  summary: string; reasoning: string | null; evidence: string; verified: number; limitations: string; created_at: string;
+};
+
+/** Stored EU frame analysis (EUR-Lex) of a dossier, latest run first. */
+export async function listEuAnalyses(dossierId: number): Promise<EuAnalysisRow[]> {
+  return (await db()).all<EuAnalysisRow>(
+    "SELECT id, celex, instrument_title, relation, classification, summary, reasoning, evidence, verified, limitations, created_at FROM eu_analyses WHERE dossier_id = ? ORDER BY id DESC", dossierId);
+}
+
 export async function getEuProcedure(processId: string) {
   return (await db()).get<{ summary: string; fetched_at: string; in_scope: number }>(
     "SELECT summary, fetched_at, in_scope FROM eu_procedures WHERE process_id = ?", processId);

@@ -4,6 +4,8 @@ import { fetchBillText } from "./connectors/bills.mjs";
 import { fetchAnText } from "./connectors/an.mjs";
 import { BILL_TYPE_CODES, getJson } from "./connectors/tricoteuses.mjs";
 import { screenVersion } from "./analysis/screen";
+import { mistralConfigured } from "./analysis/mistral";
+import { runEuAnalysis } from "./analysis/eu";
 import { documentInScope } from "./scope";
 
 // Scheduled sync of the legislative corpus: refresh the texts already followed,
@@ -24,6 +26,7 @@ export const SYNC_MAX_IMPORTS = Math.max(1, num(process.env.SYNC_MAX_IMPORTS, 10
 export const SYNC_DISCOVER = Math.max(1, num(process.env.SYNC_DISCOVER, 100));
 export const SYNC_LOOKBACK_DAYS = Math.max(1, num(process.env.SYNC_LOOKBACK_DAYS, 30));
 export const SYNC_SCREEN_VERSIONS = Math.max(0, num(process.env.SYNC_SCREEN_VERSIONS, 3));
+export const SYNC_EU_DOSSIERS = Math.max(0, num(process.env.SYNC_EU_DOSSIERS, 2));
 export const SYNC_REFRESH_LIMIT = 20;
 
 export type SyncResult = {
@@ -35,6 +38,7 @@ export type SyncResult = {
   backfilled: number;
   screensRun: number;
   analysed: number;
+  euAnalysed: number;
   errors: string[];
 };
 
@@ -70,7 +74,19 @@ async function discoverNewDocuments(): Promise<DiscoveredDoc[]> {
 export async function runSync(actorId: string, opts: SyncOptions = {}): Promise<SyncResult> {
   const result: SyncResult = {
     stopped: "ok", refreshed: 0, refreshedNewVersions: 0, discovered: 0,
-    imported: 0, backfilled: 0, screensRun: 0, analysed: 0, errors: [],
+    imported: 0, backfilled: 0, screensRun: 0, analysed: 0, euAnalysed: 0, errors: [],
+  };
+
+  /** EU frame analysis for a freshly stored version (skipped for the PLF 2027 and reruns). */
+  const euAfterStore = async (stored: { dossierId: number; created: boolean }) => {
+    if (!stored.created) return;
+    try {
+      const eu = await runEuAnalysis(stored.dossierId, actorId);
+      result.euAnalysed += eu.added;
+      result.errors.push(...eu.errors);
+    } catch (e) {
+      result.errors.push(`eu_analysis ${stored.dossierId}: ${e instanceof Error ? e.message : String(e)}`);
+    }
   };
   if (!SYNC_ENABLED) {
     result.stopped = "disabled";
@@ -100,6 +116,7 @@ export async function runSync(actorId: string, opts: SyncOptions = {}): Promise<
           const screen = await screenVersion(stored.versionId, actorId);
           result.analysed += screen.analysedNow;
           if (screen.stopped === "daily_limit" || screen.stopped === "no_ai_engine") break;
+          await euAfterStore(stored);
         }
       } catch (e) {
         result.errors.push(`backfill ${url}: ${e instanceof Error ? e.message : String(e)}`);
@@ -157,6 +174,7 @@ export async function runSync(actorId: string, opts: SyncOptions = {}): Promise<
             const screen = await screenVersion(stored.versionId, actorId);
             result.analysed += screen.analysedNow;
             if (screen.stopped === "daily_limit" || screen.stopped === "no_ai_engine") break;
+            await euAfterStore(stored);
           }
         } catch (e) {
           result.errors.push(`import ${doc.uid}: ${e instanceof Error ? e.message : String(e)}`);
@@ -194,6 +212,32 @@ export async function runSync(actorId: string, opts: SyncOptions = {}): Promise<
         }
       }
     }
+    // Phase 4: EU frame analysis (EUR-Lex) catch-up — dossiers that have a stored
+    // version but no EU analysis yet, oldest first, PLF 2027 excluded inside
+    // runEuAnalysis. One AI call per dossier; the quota caps the spend.
+    if (SYNC_EU_DOSSIERS > 0 && mistralConfigured()) {
+      const euCandidates = await conn.all<{ id: number }>(
+        `SELECT d.id FROM legislative_dossiers d
+         JOIN legal_documents doc ON doc.dossier_id = d.id
+         JOIN document_versions v ON v.document_id = doc.id AND v.is_demo = 0
+         WHERE doc.uid IS NOT NULL
+         GROUP BY d.id
+         HAVING (SELECT COUNT(*) FROM eu_analyses e
+                 WHERE e.dossier_id = d.id
+                   AND e.version_id = (SELECT MAX(v2.id) FROM document_versions v2 JOIN legal_documents d2 ON d2.id = v2.document_id WHERE d2.dossier_id = d.id)) = 0
+         ORDER BY d.id LIMIT ?`, SYNC_EU_DOSSIERS);
+      for (const c of euCandidates) {
+        try {
+          const eu = await runEuAnalysis(c.id, actorId);
+          result.euAnalysed += eu.added;
+          result.errors.push(...eu.errors);
+          if (eu.skipped === "daily_limit") break;
+        } catch (e) {
+          result.errors.push(`eu_analysis ${c.id}: ${e instanceof Error ? e.message : String(e)}`);
+        }
+      }
+    }
+
   } finally {
     running = false;
   }
