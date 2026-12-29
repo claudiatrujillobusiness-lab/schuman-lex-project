@@ -2,7 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { audit, db, now } from "../db";
 import { fetchOfficialText } from "../connectors/eurlex.mjs";
-import { strictSchema, mistralConfigured, MISTRAL_MODEL } from "./mistral";
+import { mistralChat, mistralConfigured } from "./mistral";
 import { reserveAiSlot } from "./quota";
 
 // EU frame analysis (EUR-Lex): screens a whole French law — not article by
@@ -99,35 +99,18 @@ export async function runEuAnalysis(dossierId: number, actorId: string): Promise
 
   const user = `<loi titre="${dossier.title}" dossier="${dossier.dossier_ref ?? dossierId}">\n${promptArticles}\n</loi>\n\nIdentifie les instruments de l'Union européenne engagés par cette loi et évalue leur relation avec elle.`;
 
-  const res = await fetch("https://api.mistral.ai/v1/chat/completions", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.MISTRAL_API_KEY}` },
-    body: JSON.stringify({
-      model: MISTRAL_MODEL,
-      max_tokens: 12000,
-      messages: [
-        { role: "system", content: SYSTEM },
-        { role: "user", content: user },
-      ],
-      response_format: { type: "json_schema", json_schema: { name: "eu_analysis_output", strict: true, schema: strictSchema(EuAnalysisOutputSchema) } },
-    }),
-    signal: AbortSignal.timeout(600_000),
+  const r = await mistralChat({
+    system: SYSTEM, user, schemaName: "eu_analysis_output", schema: EuAnalysisOutputSchema, maxTokens: 12000,
   });
-  if (!res.ok) {
-    errors.push(`Mistral API error ${res.status}: ${(await res.text()).slice(0, 200)}`);
-    return { dossierId, added: 0, skipped: null, errors };
-  }
-  const body = (await res.json()) as { model: string; choices: { message: { content: string | null } }[] };
   let output: EuAnalysisOutput;
   try {
-    const check = EuAnalysisOutputSchema.safeParse(JSON.parse(body.choices[0]?.message?.content ?? ""));
+    const check = EuAnalysisOutputSchema.safeParse(JSON.parse(r.content));
     if (!check.success) throw new Error(check.error.issues[0]?.message ?? "schema");
     output = check.data;
   } catch (e) {
     errors.push(`réponse IA invalide: ${e instanceof Error ? e.message : String(e)}`);
     return { dossierId, added: 0, skipped: null, errors };
   }
-
   let added = 0;
   for (const inst of output.instruments) {
     // Grounding: the CELEX must resolve to an official EUR-Lex document.
@@ -153,7 +136,7 @@ export async function runEuAnalysis(dossierId: number, actorId: string): Promise
         `INSERT OR IGNORE INTO eu_analyses (dossier_id, version_id, celex, instrument_title, relation, classification, summary, reasoning, evidence, verified, engine, model_version, limitations, created_by, created_at)
          VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
         dossierId, version.id, inst.celex, inst.title, inst.relation, inst.classification, inst.summary, inst.reasoning,
-        JSON.stringify(evidence), verified, "mistral", body.model, JSON.stringify(rowLimitations), actorId, now());
+        JSON.stringify(evidence), verified, "mistral", r.model, JSON.stringify(rowLimitations), actorId, now());
       added++;
     } catch (e) {
       errors.push(`stockage ${inst.celex}: ${e instanceof Error ? e.message : String(e)}`);
