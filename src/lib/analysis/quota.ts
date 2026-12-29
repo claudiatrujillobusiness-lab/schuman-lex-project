@@ -5,7 +5,7 @@ import { db } from "../db";
 // everyone who has the link (default 30). The slot is taken before the call
 // and kept even if the call fails, so retries cannot bypass the limit.
 
-export const DAILY_LIMIT = Math.max(0, Number(process.env.DAILY_AI_LIMIT ?? 100) || 0);
+export const DAILY_LIMIT = Math.max(0, Number(process.env.DAILY_AI_LIMIT ?? 300) || 0);
 
 export async function reserveAiSlot(): Promise<{ ok: true; used: number; limit: number } | { ok: false; used: number; limit: number }> {
   const day = new Date().toISOString().slice(0, 10);
