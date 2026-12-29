@@ -13,7 +13,7 @@ const DOT: Record<string, string> = {
   insufficient_information: "bg-slate-300",
 };
 
-const RELATION_LABEL: Record<string, { en: string; fr: string }> = {
+export const RELATION_LABEL: Record<string, { en: string; fr: string }> = {
   implementation: { en: "Implementation", fr: "Mise en œuvre" },
   complementary: { en: "Complementary", fr: "Complémentaire" },
   potential_conflict: { en: "Potential conflict", fr: "Tension à examiner" },

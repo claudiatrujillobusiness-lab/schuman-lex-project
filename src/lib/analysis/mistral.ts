@@ -8,6 +8,11 @@ import type { SourcePack } from "./pack";
 // platform is not tied to a single model (spec §6.8).
 
 export const MISTRAL_MODEL = process.env.LEX_MODEL || "mistral-large-latest";
+// Some subscription tiers no longer serve the default model (HTTP 403
+// tier_not_allowed). When that happens the caller retries down this list, so
+// analysis keeps working on cheaper tiers. Override with LEX_MODEL_FALLBACKS.
+export const MODEL_FALLBACKS = (process.env.LEX_MODEL_FALLBACKS ?? "mistral-medium-latest,mistral-small-latest")
+  .split(",").map((s) => s.trim()).filter(Boolean);
 const MISTRAL_API = "https://api.mistral.ai/v1/chat/completions";
 const MAX_TOKENS = 16000;
 
@@ -55,6 +60,46 @@ export function strictSchema(schema: z.ZodType): Record<string, unknown> {
   return walk(z.toJSONSchema(schema)) as Record<string, unknown>;
 }
 
+/** One structured chat completion, retrying down the model list on 403 tier_not_allowed. */
+export async function mistralChat(input: { system: string; user: string; schemaName: string; schema: z.ZodType; maxTokens?: number }): Promise<{ content: string; model: string; inputTokens: number; outputTokens: number }> {
+  const candidates = [MISTRAL_MODEL, ...MODEL_FALLBACKS];
+  let lastError: unknown = new Error("no model candidate");
+  for (const model of candidates) {
+    const res = await fetch(MISTRAL_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.MISTRAL_API_KEY}` },
+      body: JSON.stringify({
+        model,
+        max_tokens: input.maxTokens ?? MAX_TOKENS,
+        messages: [
+          { role: "system", content: input.system },
+          { role: "user", content: input.user },
+        ],
+        response_format: { type: "json_schema", json_schema: { name: input.schemaName, strict: true, schema: strictSchema(input.schema) } },
+      }),
+      signal: AbortSignal.timeout(600_000),
+    });
+    if (res.status === 403) {
+      // Tier does not serve this model: try the next candidate.
+      lastError = new Error(`Mistral API error 403 (model ${model} not available in this subscription tier)`);
+      continue;
+    }
+    if (!res.ok) throw new Error(`Mistral API error ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    const body = (await res.json()) as {
+      model: string;
+      choices: { finish_reason: string; message: { content: string | null } }[];
+      usage?: { prompt_tokens: number; completion_tokens: number };
+    };
+    const choice = body.choices?.[0];
+    if (!choice) throw new Error("The Mistral API returned no answer.");
+    if (choice.finish_reason === "length" || choice.finish_reason === "model_length") throw new Error("The model's answer was cut off (max_tokens).");
+    if (choice.finish_reason === "error") throw new Error("The model declined this request or failed (finish_reason=error).");
+    if (!choice.message?.content) throw new Error("The model's answer was empty.");
+    return { content: choice.message.content, model: body.model, inputTokens: body.usage?.prompt_tokens ?? 0, outputTokens: body.usage?.completion_tokens ?? 0 };
+  }
+  throw lastError instanceof Error ? lastError : new Error(String(lastError));
+}
+
 /** The request is built from the source pack only — nothing else reaches the model. */
 export async function reasonWithMistral(input: {
   pack: SourcePack; conceptLabels: string[]; language: "en" | "fr";
@@ -85,43 +130,10 @@ Concepts detected by the retrieval step: ${input.conceptLabels.join("; ") || "no
 
 Write the research note for the provision above. Write all prose fields in ${input.language === "fr" ? "French" : "English"}; keep quotations in the original French.${process.env.LEX_BRIEF === "1" ? " Keep the note short: at most three findings, each prose field at most two sentences, and at most two quotations per finding." : ""}`;
 
-  const res = await fetch(MISTRAL_API, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.MISTRAL_API_KEY}`,
-    },
-    body: JSON.stringify({
-      model: MISTRAL_MODEL,
-      max_tokens: MAX_TOKENS,
-      messages: [
-        { role: "system", content: SYSTEM },
-        { role: "user", content: user },
-      ],
-      response_format: {
-        type: "json_schema",
-        json_schema: { name: "analysis_output", strict: true, schema: strictSchema(AnalysisOutputSchema) },
-      },
-    }),
-    signal: AbortSignal.timeout(600_000),
-  });
-  if (!res.ok) {
-    const detail = (await res.text()).slice(0, 300);
-    throw new Error(`Mistral API error ${res.status}: ${detail}`);
-  }
-  const body = (await res.json()) as {
-    model: string;
-    choices: { finish_reason: string; message: { content: string | null } }[];
-    usage?: { prompt_tokens: number; completion_tokens: number };
-  };
-  const choice = body.choices?.[0];
-  if (!choice) throw new Error("The Mistral API returned no answer.");
-  if (choice.finish_reason === "length" || choice.finish_reason === "model_length") throw new Error("The model's answer was cut off (max_tokens).");
-  if (choice.finish_reason === "error") throw new Error("The model declined this request or failed (finish_reason=error).");
-  if (!choice.message?.content) throw new Error("The model's answer was empty.");
+  const r = await mistralChat({ system: SYSTEM, user, schemaName: "analysis_output", schema: AnalysisOutputSchema });
   let parsed: unknown;
   try {
-    parsed = JSON.parse(choice.message.content);
+    parsed = JSON.parse(r.content);
   } catch {
     throw new Error("The model's answer was not valid JSON.");
   }
@@ -129,8 +141,8 @@ Write the research note for the provision above. Write all prose fields in ${inp
   if (!check.success) throw new Error(`The model's answer did not match the required schema: ${check.error.issues[0]?.message ?? "unknown"}`);
   return {
     output: check.data,
-    model: body.model,
-    inputTokens: body.usage?.prompt_tokens ?? 0,
-    outputTokens: body.usage?.completion_tokens ?? 0,
+    model: r.model,
+    inputTokens: r.inputTokens,
+    outputTokens: r.outputTokens,
   };
 }

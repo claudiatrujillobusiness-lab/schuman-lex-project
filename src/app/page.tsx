@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { Card, CardHeader, Loading, PageHeader } from "@/components/ui";
-import { dossierLights } from "@/lib/queries";
+import { dossierLights, euComparison } from "@/lib/queries";
+import { RELATION_LABEL } from "@/components/eu-frame-panel";
 import { isPublicDemo } from "@/lib/mode";
 import { SearchBox, SearchResults } from "@/components/search-results";
 import { EuCheckPanel } from "@/components/eu-check-panel";
@@ -51,6 +52,13 @@ async function DashboardMain({ searchParams }: { searchParams: PageProps<"/">["s
         <Suspense fallback={<Loading />}>
           <DashboardEu searchParams={searchParams} />
         </Suspense>
+        <div className="pt-4">
+          <h3 className="font-serif text-lg font-bold text-navy-900">{t(lang, "EU comparison by law")}</h3>
+          <p className="mt-1 text-sm text-slate-600">{t(lang, "For each current law (2027 finance bill excluded): the EU instruments covering the same topic, identified by AI and verified on EUR-Lex.")}</p>
+          <Suspense fallback={<Loading />}>
+            <EuComparisonTable lang={lang} />
+          </Suspense>
+        </div>
       </section>
     </>
   );
@@ -65,6 +73,43 @@ async function DashboardEu({ searchParams }: { searchParams: PageProps<"/">["sea
   const raw = typeof sp.ref === "string" ? sp.ref : "";
   const error = typeof sp.error === "string" ? sp.error : "";
   return <EuCheckPanel raw={raw} error={error} />;
+}
+
+/** Law-by-law EU comparison (EUR-Lex), latest stored version per dossier. */
+async function EuComparisonTable({ lang }: { lang: Lang }) {
+  await connection();
+  const rows = await euComparison();
+  if (rows.length === 0) return null;
+  return (
+    <div className="mt-4 space-y-2">
+      {rows.map((r) => (
+        <Card key={r.dossierId} className="px-5 py-4">
+          <Link href={`/dossiers/${r.dossierId}`} className="font-serif font-semibold text-navy-900 hover:underline">
+            {r.shortTitle || r.title}
+          </Link>
+          {r.instruments.length === 0 ? (
+            <p className="mt-1.5 text-sm text-slate-500">
+              <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-slate-300 align-middle" aria-hidden />
+              {t(lang, "EU analysis pending — the next synchronisation will cover this law")}
+            </p>
+          ) : (
+            <ul className="mt-2 space-y-1.5">
+              {r.instruments.map((i) => (
+                <li key={i.celex} className="flex flex-wrap items-center gap-2 text-sm">
+                  <span className={`inline-block h-2 w-2 rounded-full ${i.classification === "significant_concern" ? "bg-red-600" : i.classification === "potential_concern" ? "bg-gold-500" : i.classification === "compatible_on_evidence" ? "bg-emerald-600" : "bg-slate-300"}`} aria-hidden />
+                  <span className="text-navy-900">{i.instrument_title}</span>
+                  <span className="rounded bg-navy-50 px-1.5 py-0.5 text-xs text-navy-800">{RELATION_LABEL[i.relation]?.[lang] ?? i.relation}</span>
+                  <a href={`https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:${i.celex}`} target="_blank" rel="noreferrer" className="text-xs text-navy-700 underline underline-offset-2 hover:text-navy-900">
+                    CELEX {i.celex} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      ))}
+    </div>
+  );
 }
 
 /** The dashboard search: the same box and results as the Search page. */
