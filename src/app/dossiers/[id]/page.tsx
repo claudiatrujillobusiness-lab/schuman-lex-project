@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { getDossier, getTricoteusesRecord, listProvisions, type TricoteusesRecord } from "@/lib/queries";
+import { getDossier, getTricoteusesRecord, listEuAnalyses, listProvisions, type TricoteusesRecord } from "@/lib/queries";
+import { EuFramePanel } from "@/components/eu-frame-panel";
 import { Badge, ButtonLink, Card, CardHeader, ClassificationBadge, LightBadge, Loading, PageHeader, StatusBadge } from "@/components/ui";
 import { billLight } from "@/lib/concepts";
 import { currentLang } from "@/lib/lang-server";
@@ -137,6 +138,7 @@ async function Dossier({ params, searchParams }: PageProps<"/dossiers/[id]">) {
       ?? [...doc.versions].reverse().find((v) => !v.is_demo) ?? doc.versions[doc.versions.length - 1];
     if (selected) provisionsByVersion.set(selected.id, await listProvisions(selected.id));
   }
+  const euRows = await listEuAnalyses(dossier.id);
   const triByDoc = new Map<string, TricoteusesRecord | null>();
   for (const doc of documents) triByDoc.set(doc.uid, await getTricoteusesRecord(doc.uid));
   return (
@@ -210,6 +212,7 @@ async function Dossier({ params, searchParams }: PageProps<"/dossiers/[id]">) {
               </ul>
               <LegislativeSteps record={triByDoc.get(doc.uid) ?? null} lang={lang} />
               <EuProcedurePanel uid={doc.uid} dossierId={dossier.id} lang={lang} />
+              <EuFramePanel rows={euRows} lang={lang} />
               <EuComparison uid={doc.uid} lang={lang} />
               {doc.memorandum && (
                 <details className="border-t border-slate-100 px-5 py-3 text-sm">

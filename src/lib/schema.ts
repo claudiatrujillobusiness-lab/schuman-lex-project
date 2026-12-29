@@ -136,6 +136,30 @@ CREATE TABLE IF NOT EXISTS triage_results (
 );
 CREATE INDEX IF NOT EXISTS idx_triage_version ON triage_results(version_id, score);
 
+-- EU frame analysis (EUR-Lex): dossier-level screening of a French law against
+-- the EU legal order (directives, regulations, treaties, Charter), grounded in
+-- the official EUR-Lex text fetched through the Cellar connector.
+CREATE TABLE IF NOT EXISTS eu_analyses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  dossier_id INTEGER NOT NULL REFERENCES legislative_dossiers(id),
+  version_id INTEGER NOT NULL REFERENCES document_versions(id),
+  celex TEXT NOT NULL,
+  instrument_title TEXT NOT NULL,
+  relation TEXT NOT NULL,
+  classification TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  reasoning TEXT,
+  evidence TEXT NOT NULL DEFAULT '[]',
+  verified INTEGER NOT NULL DEFAULT 0,
+  engine TEXT NOT NULL,
+  model_version TEXT,
+  limitations TEXT NOT NULL DEFAULT '[]',
+  created_by TEXT,
+  created_at TEXT NOT NULL,
+  UNIQUE(dossier_id, version_id, celex)
+);
+CREATE INDEX IF NOT EXISTS idx_eu_analyses_dossier ON eu_analyses(dossier_id);
+
 -- EU procedure status from the European Parliament Open Data API, stored on request (see connectors/ep.mjs).
 CREATE TABLE IF NOT EXISTS eu_procedures (
   process_id TEXT PRIMARY KEY, label TEXT, title_en TEXT, title_fr TEXT, procedure_type TEXT,

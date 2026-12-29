@@ -40,7 +40,7 @@ Grounding rules — the supplied material is the only legal source you may use:
 - Only report references that are genuinely engaged; omit weak candidates. Order findings by importance.`;
 
 /** Mistral strict mode rejects extra keywords and wants every object closed. */
-function strictSchema(schema: z.ZodType): Record<string, unknown> {
+export function strictSchema(schema: z.ZodType): Record<string, unknown> {
   const walk = (node: unknown): unknown => {
     if (Array.isArray(node)) return node.map(walk);
     if (!node || typeof node !== "object") return node;
