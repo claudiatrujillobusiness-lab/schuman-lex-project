@@ -199,6 +199,45 @@ export async function listEuAnalyses(dossierId: number): Promise<EuAnalysisRow[]
     "SELECT id, celex, instrument_title, relation, classification, summary, reasoning, evidence, verified, limitations, created_at FROM eu_analyses WHERE dossier_id = ? ORDER BY id DESC", dossierId);
 }
 
+export type EuInstrumentRow = { celex: string; instrument_title: string; relation: string; classification: string };
+export type EuComparisonRow = {
+  dossierId: number; title: string; shortTitle: string | null; dossierRef: string;
+  instruments: EuInstrumentRow[]; pending: boolean;
+};
+
+/** Law-by-law comparison against EU law (EUR-Lex): which EU instruments cover the same topic.
+ *  The 2027 finance bill is excluded (owner decision). */
+export async function euComparison(): Promise<EuComparisonRow[]> {
+  const rows = await (await db()).all<{
+    dossier_id: number; title: string; short_title: string | null; dossier_ref: string;
+    celex: string | null; instrument_title: string | null; relation: string | null; classification: string | null;
+  }>(
+    `SELECT d.id AS dossier_id, d.title, d.short_title, d.dossier_ref,
+            e.celex, e.instrument_title, e.relation, e.classification
+     FROM legislative_dossiers d
+     JOIN legal_documents doc ON doc.dossier_id = d.id AND doc.uid IS NOT NULL
+     LEFT JOIN eu_analyses e ON e.dossier_id = d.id
+       AND e.version_id = (SELECT MAX(v2.id) FROM document_versions v2 JOIN legal_documents d2 ON d2.id = v2.document_id WHERE d2.dossier_id = d.id)
+     ORDER BY d.id, e.id`);
+  const byDossier = new Map<number, EuComparisonRow>();
+  for (const r of rows) {
+    let entry = byDossier.get(r.dossier_id);
+    if (!entry) {
+      entry = { dossierId: r.dossier_id, title: r.title, shortTitle: r.short_title, dossierRef: r.dossier_ref, instruments: [], pending: false };
+      byDossier.set(r.dossier_id, entry);
+    }
+    if (r.celex && r.instrument_title && !entry.instruments.some((i) => i.celex === r.celex)) {
+      entry.instruments.push({ celex: r.celex, instrument_title: r.instrument_title, relation: r.relation ?? "insufficient_information", classification: r.classification ?? "insufficient_information" });
+    }
+  }
+  const out = [...byDossier.values()];
+  for (const row of out) {
+    const excluded = row.dossierRef === "DLR5L17N54629" || /2027/.test(row.title);
+    row.pending = !excluded && row.instruments.length === 0;
+  }
+  return out.filter((row) => !(row.dossierRef === "DLR5L17N54629" || /2027/.test(row.title)));
+}
+
 export async function getEuProcedure(processId: string) {
   return (await db()).get<{ summary: string; fetched_at: string; in_scope: number }>(
     "SELECT summary, fetched_at, in_scope FROM eu_procedures WHERE process_id = ?", processId);
