@@ -9,6 +9,17 @@ export function proxy(request: NextRequest) {
   const key = process.env.ACCESS_KEY!;
   const url = request.nextUrl;
 
+  // The scheduled sync endpoint must stay reachable behind the lock screen:
+  // Vercel Cron cannot present the access cookie, it authenticates with
+  // `Authorization: Bearer $CRON_SECRET` (timing-safe compared here). The
+  // endpoint itself re-checks the same secret, so this only forwards callers
+  // that already carry valid cron credentials.
+  if (url.pathname === "/api/sync") {
+    const cronSecret = process.env.CRON_SECRET;
+    const given = request.headers.get("authorization") ?? "";
+    if (cronSecret && sameSecret(given, `Bearer ${cronSecret}`)) return NextResponse.next();
+  }
+
   const given = url.searchParams.get("key");
   if (given !== null && sameSecret(given, key)) {
     url.searchParams.delete("key");
