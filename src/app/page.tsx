@@ -105,6 +105,7 @@ async function DashboardLights({ lang }: { lang: Lang }) {
       <div className="grid gap-6 lg:grid-cols-2">
         {bills.map((b) => {
           const v = billLight(b.classes);
+          const remaining = v.total - v.analysed;
           return (
             <Card key={b.id} className="flex flex-col overflow-hidden">
               <div className={`h-1 w-full ${LIGHT_ACCENT[v.light]}`} aria-hidden />
@@ -114,8 +115,13 @@ async function DashboardLights({ lang }: { lang: Lang }) {
                 </Link>
                 <p className="mt-2 text-sm font-bold text-navy-900">
                   <span className={`mr-1.5 inline-block h-2 w-2 rounded-full align-middle ${LIGHT_ACCENT[v.light]}`} aria-hidden />
-                  {t(lang, LIGHT_LABEL[v.light])} · {v.analysed}/{v.total} {t(lang, "articles analysed")}
+                  {t(lang, LIGHT_LABEL[v.light])}
                 </p>
+                <label className="mt-2 block text-sm text-slate-700">
+                  {t(lang, "Articles analysed:")} {v.analysed}/{v.total}
+                  {remaining > 0 && <> · {remaining} {t(lang, "left to analyse")}</>}
+                  <progress className="mt-1 block h-2 w-full accent-navy-800" value={v.analysed} max={v.total} />
+                </label>
                 <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-400">{b.dossier_ref}</p>
               </div>
               <div className="flex-1 border-t border-slate-100/80 px-6 py-5">
