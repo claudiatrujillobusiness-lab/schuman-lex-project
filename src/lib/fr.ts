@@ -126,6 +126,8 @@ export const FR: Record<string, string> = {
   "Triage": "Tri",
   "Versions (immutable)": "Versions (figées)",
   "articles analysed": "articles analysés",
+  "Articles analysed:": "Articles analysés :",
+  "left to analyse": "à analyser",
   "checked": "vérifié le",
   "collected": "collecté le",
   "demo": "démo",
